@@ -413,7 +413,7 @@ bool SliderChrono(const char* label, void* p_data, const void* p_min, const void
 		liveColor,
 		radius * State.RoundingRadiusMultiplier);
 	SameLine(0.0f * State.dpiScale, 18.f * State.dpiScale);
-	Text(i18n::Tr("Live"));
+	Text(i18n::Tr("Live preview"));
 
 
 	IMGUI_TEST_ENGINE_ITEM_INFO(id, label, window->DC.ItemFlags);
