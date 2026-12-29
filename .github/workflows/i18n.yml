@@ -1,17 +1,15 @@
 name: 同步正式版与简体中文
 on:
-  schedule:
-    - cron: '0 1 * * *'
   workflow_dispatch:
 
 permissions: {}
 concurrency:
-  group: i18n-release
+  group: i18n-simulation
   cancel-in-progress: false
 
 jobs:
   check:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.ref == 'refs/heads/test/i18n-sync-5c4a276'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -27,6 +25,8 @@ jobs:
         run: |
           set -euo pipefail
           tag=$(gh api repos/g0aty/SickoMenu/releases/latest --jq '.tag_name')
+          echo "Actual latest release is $tag. Simulating an update."
+          tag="v5.2-simulation-$GITHUB_RUN_ID"
           [[ "$tag" =~ ^v[0-9][0-9A-Za-z._-]*$ ]]
           git check-ref-format "refs/tags/$tag"
           if [[ "$tag" != "$(cat locales/upstream.txt)" ]]; then
@@ -43,7 +43,7 @@ jobs:
       pull-requests: write
     env:
       TAG: ${{ needs.check.outputs.release }}
-      BASE: ${{ github.event.repository.default_branch }}
+      BASE: test/i18n-sync-5c4a276
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -63,7 +63,18 @@ jobs:
           cp scripts/*.py "$RUNNER_TEMP/trusted/"
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git fetch --no-tags https://github.com/g0aty/SickoMenu.git "refs/tags/$TAG"
+          fixture="$RUNNER_TEMP/upstream"
+          git clone --quiet --local . "$fixture"
+          (
+            cd "$fixture"
+            git switch --detach 5c4a276e642a48cbec371a53367a18d50445f963
+            sed -i 's/i18n::Tr("Live")/i18n::Tr("Live preview")/' gui/gui-helpers.cpp
+            printf '%s\n' '#include "pch-il2cpp.h"' 'void TranslationFixture() { ImGui::Text("Preview count: %d", 1); }' > gui/translation_fixture.cpp
+            git add gui
+            git -c user.name=Fixture -c user.email=fixture@example.invalid commit -m "test: simulate upstream UI changes"
+            git tag "$TAG"
+          )
+          git fetch --no-tags "$fixture" "refs/tags/$TAG"
           if git merge-base --is-ancestor FETCH_HEAD HEAD; then exit 0; fi
           git switch -c "$branch"
           if ! git merge --no-edit --no-ff FETCH_HEAD; then
@@ -81,18 +92,44 @@ jobs:
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - if: steps.merge.outputs.ready == 'true'
         env:
-          ENABLE_AI: ${{ vars.I18N_ENABLE_AI }}
-          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
-          OPENAI_API_KEY: ${{ vars.I18N_ENABLE_AI == 'true' && secrets.OPENAI_API_KEY || '' }}
+          ENABLE_AI: 'true'
+          OPENAI_BASE_URL: http://127.0.0.1:18142/v1
+          OPENAI_MODEL: fixture
         run: |
           set -euo pipefail
+          export OPENAI_API_KEY="$(openssl rand -hex 16)"
+          python3 -I - <<'PY' &
+          import json, http.server
+          class Mock(http.server.BaseHTTPRequestHandler):
+              def do_POST(self):
+                  assert self.path == '/v1/chat/completions'
+                  req=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+                  assert json.loads(req['messages'][1]['content']) == ['Live preview','Preview count: %d']
+                  result={'Live preview':'实时预览','Preview count: %d':'预览数量：%d'}
+                  self.send_response(200)
+                  self.end_headers()
+                  self.wfile.write(json.dumps({'choices':[{'message':{'content':json.dumps(result)}}]}).encode())
+          http.server.HTTPServer(('127.0.0.1',18142),Mock).handle_request()
+          PY
+          server=$!
+          sleep 1
           flags=()
           if [[ "$ENABLE_AI" == true ]]; then flags+=(--ai); fi
           python3 -E -s "$RUNNER_TEMP/trusted/sync_translations.py" --root candidate --mark "${flags[@]}"
+          wait "$server"
+          python3 -I - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          old=json.loads(subprocess.check_output(['git','-C','candidate','show','HEAD^1:locales/zh-CN.json']))
+          d=Path('candidate/locales')
+          assert json.loads((d/'obsolete.json').read_text())['Live']==old.pop('Live')
+          assert json.loads((d/'zh-CN.json').read_text())==dict(old, **{'Live preview':'实时预览','Preview count: %d':'预览数量：%d'})
+          assert 'i18n::Tr("Preview count: %d")' in Path('candidate/gui/translation_fixture.cpp').read_text()
+          print('PASS: previous translations, retirement, changed and new labels')
+          PY
       - if: steps.merge.outputs.ready == 'true'
         run: |
-          python3 -E -s "$RUNNER_TEMP/trusted/validate_translations.py" --root candidate
+          python3 -E -s "$RUNNER_TEMP/trusted/validate_translations.py" --root candidate --strict
           head -n 3 candidate/i18n-report.md >> "$GITHUB_STEP_SUMMARY"
       - if: steps.merge.outputs.ready == 'true'
         working-directory: candidate
@@ -103,5 +140,5 @@ jobs:
           git add -u -- gui events user hooks locales
           git commit -m "i18n: 同步 $TAG 并更新语言包"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/i18n/$TAG"
-          gh pr create --repo "$GITHUB_REPOSITORY" --base "$BASE" --head "i18n/$TAG" \
-            --title "同步上游 $TAG 与简体中文" --body-file i18n-report.md
+          gh pr create --draft --repo "$GITHUB_REPOSITORY" --base "$BASE" --head "i18n/$TAG" \
+            --title "[模拟验证，请勿合并] 同步 $TAG 与简体中文" --body-file i18n-report.md
