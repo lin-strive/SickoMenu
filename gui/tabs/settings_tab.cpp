@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "settings_tab.h"
 #include "utility.h"
 #include "gui-helpers.hpp"
@@ -60,6 +61,16 @@ namespace SettingsTab {
 
 		ImGui::BeginChild("###Settings", ImVec2(500 * State.dpiScale, 0), true, ImGuiWindowFlags_NoBackground);
 		if (openGeneral) {
+			if (i18n::Available()) {
+				int language = State.ChineseUI ? 1 : 0;
+				ImGui::SetNextItemWidth(150 * State.dpiScale);
+				if (ImGui::Combo(i18n::Label("Language"), &language, "English\0简体中文\0")) {
+					State.ChineseUI = language == 1;
+					State.Save();
+				}
+			} else {
+				ImGui::TextDisabled(i18n::Tr("Chinese unavailable (check font and language pack)"));
+			}
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 			if (ToggleButton("Allow Activating Keybinds while Chatting", &State.KeybindsWhileChatting)) {
 				State.Save();
@@ -82,7 +93,7 @@ namespace SettingsTab {
 			}
 
 			if (ImGui::IsItemHovered()) {
-				ImGui::SetTooltip("Type \"/help\" in chat to see all available commands.");
+				ImGui::SetTooltip(i18n::Tr("Type \"/help\" in chat to see all available commands."));
 			}
 			ImGui::Dummy(ImVec2(7, 7) * State.dpiScale);
 			ImGui::Separator();
@@ -138,7 +149,7 @@ namespace SettingsTab {
 			}*/
 #pragma endregion
 
-			InputString("Config Name", &State.selectedConfig);
+			InputString(i18n::Label("Config Name"), &State.selectedConfig);
 
 			if (CheckConfigExists(State.selectedConfig) && AnimatedButton("Load Config"))
 			{
@@ -152,7 +163,7 @@ namespace SettingsTab {
 				State.Save();
 			}
 			if (!CheckConfigExists(State.selectedConfig)) {
-				ImGui::Text("Config name not found!");
+				ImGui::Text(i18n::Tr("Config name not found!"));
 				ImGui::SameLine();
 			}
 
@@ -177,7 +188,7 @@ namespace SettingsTab {
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-			if (ImGui::InputInt("FPS", &State.GameFPS)) {
+			if (ImGui::InputInt(i18n::Label("FPS"), &State.GameFPS)) {
 				State.GameFPS = std::clamp(State.GameFPS, 10, 100000);
 			}
 
@@ -188,7 +199,7 @@ namespace SettingsTab {
 			}
 			ImGui::SameLine();
 			ImGui::PushItemWidth(80 * State.dpiScale);
-			ImGui::InputInt("Minimum FPS", &State.minFpsThreshold);
+			ImGui::InputInt(i18n::Label("Minimum FPS"), &State.minFpsThreshold);
 			if (State.minFpsThreshold < 0)
 				State.minFpsThreshold = 0;
 			ImGui::PopItemWidth();
@@ -206,17 +217,17 @@ namespace SettingsTab {
 				if (InputString("Username", &State.userName)) State.Save();
 				ImGui::PopStyleColor();
 			}
-			else */InputString("Username", &State.userName);
+			else */InputString(i18n::Label("Username"), &State.userName);
 
 			if (!IsNameValid(State.userName) && !IsHost() && State.SafeMode) {
 				if (State.userName == "")
-					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Empty username gets detected by anticheat. This name will be ignored.");
+					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Empty username gets detected by anticheat. This name will be ignored."));
 				if (State.userName.length() > (size_t)10)
-					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username is too long, gets detected by anticheat. This name will be ignored.");
+					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Username is too long, gets detected by anticheat. This name will be ignored."));
 				else if (!IsNameValid(State.userName))
-					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username contains characters blocked by anticheat. This name will be ignored.");
+					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Username contains characters blocked by anticheat. This name will be ignored."));
 				else
-					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username gets detected by anticheat. This name will be ignored.");
+					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Username gets detected by anticheat. This name will be ignored."));
 			}
 
 			// you can only join a lobby if you have the same name as what your requested name is, when trying to join it
@@ -243,7 +254,7 @@ namespace SettingsTab {
 				}
 			}
 
-			InputString("Custom Code", &State.customCode);
+			InputString(i18n::Label("Custom Code"), &State.customCode);
 
 			if (ToggleButton("Replace Streamer Mode Lobby Code", &State.HideCode)) {
 				State.Save();
@@ -310,7 +321,7 @@ namespace SettingsTab {
 
 				bool isFriendCodeValid = State.NewFriendCode.find(" ") == std::string::npos && State.NewFriendCode.length() <= 10;
 				if (!isFriendCodeValid) ImGui::PushStyleColor(ImGuiCol_FrameBg, ImVec4(0.5f, 0.f, 0.f, State.MenuThemeColor.w));
-				InputString("Friend Code (For New/Guest Account ONLY)", &State.NewFriendCode);
+				InputString(i18n::Label("Friend Code (For New/Guest Account ONLY)"), &State.NewFriendCode);
 				if (!isFriendCodeValid) ImGui::PopStyleColor();
 
 				auto friendCodeValidText = "This new friend code should be <= 10 characters long and cannot have spaces.\nLeave this blank to generate a random friend code.";
@@ -318,7 +329,7 @@ namespace SettingsTab {
 				else ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), friendCodeValidText);
 
 				if (State.SpoofGuestAccount)
-					ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "Note: Other players cannot see your guest account's friend code in game.");
+					ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), i18n::Tr("Note: Other players cannot see your guest account's friend code in game."));
 			}
 			if (ToggleButton("Spoof Level", &State.SpoofLevel)) {
 				State.Save();
@@ -326,10 +337,10 @@ namespace SettingsTab {
 			if (State.SpoofLevel) {
 				ImGui::SameLine();
 				ImGui::SetNextItemWidth(120.f * State.dpiScale);
-				ImGui::InputInt("Level", &State.FakeLevel);
+				ImGui::InputInt(i18n::Label("Level"), &State.FakeLevel);
 
 				if (State.SafeMode && (State.FakeLevel <= 0 || State.FakeLevel > 100001))
-					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Level will be detected by anticheat, your level will be between 0 and 100001.");
+					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Level will be detected by anticheat, your level will be between 0 and 100001."));
 			}
 
 			if (ToggleButton("Spoof Platform", &State.SpoofPlatform)) {
@@ -349,7 +360,7 @@ namespace SettingsTab {
 				{
 					ImGui::SameLine();
 					ImGui::SetNextItemWidth(150 * State.dpiScale);
-					ImGui::InputScalar("Fake PSN ID", ImGuiDataType_U64, &State.FakePsnId);
+					ImGui::InputScalar(i18n::Label("Fake PSN ID"), ImGuiDataType_U64, &State.FakePsnId);
 
 					if (AnimatedButton("Random PSN ID")) {
 						GeneratePlatformId();
@@ -365,7 +376,7 @@ namespace SettingsTab {
 				{
 					ImGui::SameLine();
 					ImGui::SetNextItemWidth(150 * State.dpiScale);
-					ImGui::InputScalar("Fake Xbox ID", ImGuiDataType_U64, &State.FakeXboxId);
+					ImGui::InputScalar(i18n::Label("Fake Xbox ID"), ImGuiDataType_U64, &State.FakeXboxId);
 
 					if (AnimatedButton("Random Xbox ID")) {
 						GeneratePlatformId();
@@ -380,7 +391,7 @@ namespace SettingsTab {
 			{
 				ImGui::SameLine();
 				ImGui::SetNextItemWidth(150 * State.dpiScale);
-				InputString("Platform Name", &State.FakePlName);
+				InputString(i18n::Label("Platform Name"), &State.FakePlName);
 			}
 
 			static bool dhaWarnState = false;
@@ -399,16 +410,16 @@ namespace SettingsTab {
 			}
 
 			if (dhaWarnState) {
-				BoldText("Warning", ImVec4(1.f, 0.f, 0.f, 1.f));
-				ImGui::Text("By turning on Reduce Anticheat While Hosting (+25 Mode),");
-				ImGui::Text("your lobby can ONLY be discovered by other users with mods,");
-				ImGui::Text("or users with the lobby code.");
+				BoldText(i18n::Tr("Warning"), ImVec4(1.f, 0.f, 0.f, 1.f));
+				ImGui::Text(i18n::Tr("By turning on Reduce Anticheat While Hosting (+25 Mode),"));
+				ImGui::Text(i18n::Tr("your lobby can ONLY be discovered by other users with mods,"));
+				ImGui::Text(i18n::Tr("or users with the lobby code."));
 				ImGui::Text(" ");
-				ImGui::Text("Your lobby will now have a reduced anticheat for everyone,");
-				ImGui::Text("meaning anyone can perform most actions that are usually detected");
-				ImGui::Text("by the anticheat!");
+				ImGui::Text(i18n::Tr("Your lobby will now have a reduced anticheat for everyone,"));
+				ImGui::Text(i18n::Tr("meaning anyone can perform most actions that are usually detected"));
+				ImGui::Text(i18n::Tr("by the anticheat!"));
 				ImGui::Text(" ");
-				ImGui::Text("Are you sure that you want to turn it on?");
+				ImGui::Text(i18n::Tr("Are you sure that you want to turn it on?"));
 
 				if (ColoredButton(ImVec4(0.f, 1.f, 0.f, 1.f), "Yes")) {
 					dhaWarnState = false;
@@ -434,20 +445,20 @@ namespace SettingsTab {
 			}
 
 			if (cssWarnState) {
-				BoldText("Warning", ImVec4(1.f, 0.f, 0.f, 1.f));
-				ImGui::Text("\"Custom Server Settings\" feature forces all newly created lobbies");
-				ImGui::Text("to use specified Innersloth IP address and port of the server.");
+				BoldText(i18n::Tr("Warning"), ImVec4(1.f, 0.f, 0.f, 1.f));
+				ImGui::Text(i18n::Tr("\"Custom Server Settings\" feature forces all newly created lobbies"));
+				ImGui::Text(i18n::Tr("to use specified Innersloth IP address and port of the server."));
 				ImGui::Text(" ");
-				ImGui::Text("Last 4 letters of the lobby code are automatically generated");
-				ImGui::Text("based on the IP address and port you set.");
+				ImGui::Text(i18n::Tr("Last 4 letters of the lobby code are automatically generated"));
+				ImGui::Text(i18n::Tr("based on the IP address and port you set."));
 				ImGui::Text(" ");
-				ImGui::Text("While active, you cannot join other servers or use the");
-				ImGui::Text("\"Reduce Anticheat While Hosting (+25 Mode)\" feature.");
+				ImGui::Text(i18n::Tr("While active, you cannot join other servers or use the"));
+				ImGui::Text(i18n::Tr("\"Reduce Anticheat While Hosting (+25 Mode)\" feature."));
 				ImGui::Text(" ");
-				ImGui::Text("To find the required IP and port, enable \"Show Lobby Info\"");
-				ImGui::Text("and check lobbies in Matchmaking.");
+				ImGui::Text(i18n::Tr("To find the required IP and port, enable \"Show Lobby Info\""));
+				ImGui::Text(i18n::Tr("and check lobbies in Matchmaking."));
 				ImGui::Text(" ");
-				ImGui::Text("Are you sure you want to enable this?");
+				ImGui::Text(i18n::Tr("Are you sure you want to enable this?"));
 
 				if (ColoredButton(ImVec4(0.f, 1.f, 0.f, 1.f), "Yes")) {
 					cssWarnState = false;
@@ -467,12 +478,12 @@ namespace SettingsTab {
 					strncpy_s(ipBuffer, State.CustomServerIp.c_str(), sizeof(ipBuffer));
 				}
 
-				if (ImGui::InputText("Server IP", ipBuffer, sizeof(ipBuffer))) {
+				if (ImGui::InputText(i18n::Label("Server IP"), ipBuffer, sizeof(ipBuffer))) {
 					State.CustomServerIp = ipBuffer;
 				}
 
 				int port = static_cast<int>(State.CustomServerPort);
-				if (ImGui::InputInt("Server Port", &port, 1, 100)) {
+				if (ImGui::InputInt(i18n::Label("Server Port"), &port, 1, 100)) {
 					if (port < 1) port = 1;
 					if (port > 65535) port = 65535;
 					State.CustomServerPort = static_cast<uint16_t>(port);
@@ -509,16 +520,16 @@ namespace SettingsTab {
 			}
 
 			if (!State.GradientMenuTheme) {
-				if (ImGui::ColorEdit3("Menu Theme Color", (float*)&State.MenuThemeColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
+				if (ImGui::ColorEdit3(i18n::Label("Menu Theme Color"), (float*)&State.MenuThemeColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
 					State.Save();
 				}
 			}
 			else {
-				if (ImGui::ColorEdit3("Gradient Color 1", (float*)&State.MenuGradientColor1, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
+				if (ImGui::ColorEdit3(i18n::Label("Gradient Color 1"), (float*)&State.MenuGradientColor1, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
 					State.Save();
 				}
 				ImGui::SameLine();
-				if (ImGui::ColorEdit3("Gradient Color 2", (float*)&State.MenuGradientColor2, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
+				if (ImGui::ColorEdit3(i18n::Label("Gradient Color 2"), (float*)&State.MenuGradientColor2, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
 					State.Save();
 				}
 			}
@@ -543,7 +554,7 @@ namespace SettingsTab {
 				State.Save();
 			}
 
-			SteppedSliderFloat("Opacity", (float*)&State.MenuThemeColor.w, 0.1f, 1.f, 0.01f, "%.2f", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+			SteppedSliderFloat(i18n::Label("Opacity"), (float*)&State.MenuThemeColor.w, 0.1f, 1.f, 0.01f, "%.2f", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
 
 
 			ImGui::Dummy(ImVec2(4.f, 4.f) * State.dpiScale);
@@ -581,12 +592,12 @@ namespace SettingsTab {
 			}
 
 			if (State.CustomGameTheme) {
-				if (ImGui::ColorEdit3("Background Color", (float*)&State.GameBgColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
+				if (ImGui::ColorEdit3(i18n::Label("Background Color"), (float*)&State.GameBgColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
 					State.Save();
 					State.MIG_ThemeChanged = true;
 				}
 				ImGui::SameLine();
-				if (ImGui::ColorEdit3("Text Color", (float*)&State.GameTextColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview))
+				if (ImGui::ColorEdit3(i18n::Label("Text Color"), (float*)&State.GameTextColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview))
 					State.Save();
 			}
 			if (ToggleButton("Change Chat Font", &State.ChatFont)) {
@@ -601,7 +612,7 @@ namespace SettingsTab {
 
 			ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
-			ImGui::Text("Show/Hide Next to Ping:");
+			ImGui::Text(i18n::Tr("Show/Hide Next to Ping:"));
 			if (ToggleButton("Show FPS", &State.ShowFps)) {
 				State.Save();
 			}
@@ -613,7 +624,7 @@ namespace SettingsTab {
 			if (State.ShowTime) {
 				static int hours = State.TimeOffsetMinutes / 60, minutes = State.TimeOffsetMinutes % 60;
 				static int timeOffsetChoice = State.NegativeTimeOffset;
-				ImGui::Text("Time Offset (from UTC)");
+				ImGui::Text(i18n::Tr("Time Offset (from UTC)"));
 				ImGui::SameLine();
 				if (CustomListBoxInt("  ", &timeOffsetChoice, TIME_OFFSETS, 20.f * State.dpiScale)) {
 					State.NegativeTimeOffset = (bool)timeOffsetChoice;
@@ -636,9 +647,9 @@ namespace SettingsTab {
 				}
 			}
 
-			if (ImGui::CollapsingHeader("Time Format")) {
-				ImGui::Text(("Time Preview: " +
-					GetTimeString(State.UseLeadingZeroForHours, State.ShowSeconds)).c_str());
+			if (ImGui::CollapsingHeader(i18n::Label("Time Format"))) {
+				ImGui::Text("%s%s", i18n::Tr("Time Preview: "),
+					GetTimeString(State.UseLeadingZeroForHours, State.ShowSeconds).c_str());
 
 				if (ToggleButton("Use 12-Hour Format", &State.Use12HourFormat)) State.Save();
 
@@ -648,82 +659,82 @@ namespace SettingsTab {
 
 				if (State.Use12HourFormat) {
 					ImGui::SetNextItemWidth(100 * State.dpiScale);
-					InputString("AM String", &State.AmString);
+					InputString(i18n::Label("AM String"), &State.AmString);
 					ImGui::SameLine();
 					ImGui::SetNextItemWidth(100 * State.dpiScale);
-					InputString("PM String", &State.PmString);
+					InputString(i18n::Label("PM String"), &State.PmString);
 				}
 			}
 
 			ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
-			if (ImGui::CollapsingHeader("GUI")) {
+			if (ImGui::CollapsingHeader(i18n::Label("GUI"))) {
 				if (ToggleButton("Light Mode", &State.LightMode)) State.Save();
 				ImGui::SameLine();
 				if (ToggleButton("Show UI Borders", &State.ShowUiBorders)) State.Save();
 
 				ImGui::SetNextItemWidth(50 * State.dpiScale);
-				if (ImGui::InputFloat("Menu Scale", &State.dpiScale)) {
+				if (ImGui::InputFloat(i18n::Label("Menu Scale"), &State.dpiScale)) {
 					State.dpiScale = std::clamp(State.dpiScale, 0.5f, 3.f);
 					State.dpiChanged = true;
 				}
 				if (ToggleButton("Disable Animations", &State.DisableAnimations))
 					State.Save();
-				if (ImGui::InputFloat("Animation Speed", &State.AnimationSpeed)) {
+				if (ImGui::InputFloat(i18n::Label("Animation Speed"), &State.AnimationSpeed)) {
 					if (State.AnimationSpeed <= 0) State.AnimationSpeed = 1.f;
 				}
-				SteppedSliderFloat("Rounding Radius Multiplier", &State.RoundingRadiusMultiplier, 0.f, 2.f, 0.01f, "%.2f", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+				SteppedSliderFloat(i18n::Label("Rounding Radius Multiplier"), &State.RoundingRadiusMultiplier, 0.f, 2.f, 0.01f, "%.2f", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
 
-				ImGui::Text("Toast Notification Alignment:");
+				ImGui::Text(i18n::Tr("Toast Notification Alignment:"));
 				ImGui::SameLine();
 				static int toastsOnTopSelector = (int)State.ToastsOnTop;
-				if (CustomListBoxInt(" ", &toastsOnTopSelector, { "Bottom", "Top" }, 50.f * State.dpiScale)) {
+				if (CustomListBoxInt(" ", &toastsOnTopSelector, { i18n::Label("Bottom"), i18n::Label("Top") }, 50.f * State.dpiScale)) {
 					State.ToastsOnTop = (bool)toastsOnTopSelector;
 					State.Save();
 				}
 				ImGui::SameLine();
-				if (CustomListBoxInt("    ", &State.ToastPositionX, { "Left", "Center", "Right" }, 50.f * State.dpiScale)) {
+				if (CustomListBoxInt("    ", &State.ToastPositionX, { i18n::Label("Left"), i18n::Label("Center"), i18n::Label("Right") }, 50.f * State.dpiScale)) {
 					State.Save();
 				}
 
 				ImGui::SetNextItemWidth(60.f * State.dpiScale);
-				if (ImGui::InputInt("Max Toasts to Show at Once", &State.MaxToasts)) {
+				if (ImGui::InputInt(i18n::Label("Max Toasts to Show at Once"), &State.MaxToasts)) {
 					State.MaxToasts = std::clamp(State.MaxToasts, 1, 6);
 				}
 
-				SteppedSliderFloat("Time to Show Toasts For", &State.ToastMaxDuration, 0.5f, 10.0f, 0.5f, "%.1f s", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+				SteppedSliderFloat(i18n::Label("Time to Show Toasts For"), &State.ToastMaxDuration, 0.5f, 10.0f, 0.5f, "%.1f s", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
 			}
 
-			if (ImGui::CollapsingHeader("Role Colors")) {
-				ImGui::ColorEdit4("Crewmate", (float*)&State.CrewmateColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+			if (ImGui::CollapsingHeader(i18n::Label("Role Colors"))) {
+				ImGui::ColorEdit4(i18n::Label("Crewmate"), (float*)&State.CrewmateColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
-				ImGui::ColorEdit4("Scientist", (float*)&State.ScientistColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Scientist"), (float*)&State.ScientistColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(300.f * State.dpiScale);
-				ImGui::ColorEdit4("Engineer", (float*)&State.EngineerColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Engineer"), (float*)&State.EngineerColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				
-				ImGui::ColorEdit4("Noisemaker", (float*)&State.NoisemakerColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Noisemaker"), (float*)&State.NoisemakerColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
-				ImGui::ColorEdit4("Tracker", (float*)&State.TrackerColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Tracker"), (float*)&State.TrackerColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(300.f * State.dpiScale);
-				ImGui::ColorEdit4("Detective", (float*)&State.DetectiveColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Detective"), (float*)&State.DetectiveColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 
-				ImGui::ColorEdit4("Judge", (float*)&State.JudgeColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Judge"), (float*)&State.JudgeColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
-				ImGui::ColorEdit4("Impostor", (float*)&State.ImpostorColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Impostor"), (float*)&State.ImpostorColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(300.f * State.dpiScale);
-				ImGui::ColorEdit4("Shapeshifter", (float*)&State.ShapeshifterColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Shapeshifter"), (float*)&State.ShapeshifterColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				
-				ImGui::ColorEdit4("Phantom", (float*)&State.PhantomColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Phantom"), (float*)&State.PhantomColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
-				ImGui::ColorEdit4("Viper", (float*)&State.ViperColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Viper"), (float*)&State.ViperColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(300.f * State.dpiScale);
-				ImGui::ColorEdit4("Impostor Ghost", (float*)&State.ImpostorGhostColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Impostor Ghost"), (float*)&State.ImpostorGhostColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				
-				ImGui::ColorEdit4("Guardian Angel", (float*)&State.GuardianAngelColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Guardian Angel"), (float*)&State.GuardianAngelColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
-				ImGui::ColorEdit4("Influencer", (float*)&State.InfluencerColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Influencer"), (float*)&State.InfluencerColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(300.f * State.dpiScale);
-				ImGui::ColorEdit4("Crewmate Ghost", (float*)&State.CrewmateGhostColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Crewmate Ghost"), (float*)&State.CrewmateGhostColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 
 				if (AnimatedButton("Reset Role Colors")) {
 					State.CrewmateGhostColor = ImVec4(0.482f, 0.741f, 0.580f, 0.5f);
@@ -745,28 +756,28 @@ namespace SettingsTab {
 				}
 			}
 
-			if (ImGui::CollapsingHeader("Other Colors")) {
-				ImGui::ColorEdit4("Lobby Host", (float*)&State.HostColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+			if (ImGui::CollapsingHeader(i18n::Label("Other Colors"))) {
+				ImGui::ColorEdit4(i18n::Label("Lobby Host"), (float*)&State.HostColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
-				ImGui::ColorEdit4("Player ID", (float*)&State.PlayerIdColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Player ID"), (float*)&State.PlayerIdColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(300.f * State.dpiScale);
-				ImGui::ColorEdit4("Player Level", (float*)&State.LevelColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Player Level"), (float*)&State.LevelColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 
-				ImGui::ColorEdit4("Platform", (float*)&State.PlatformColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Platform"), (float*)&State.PlatformColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
-				ImGui::ColorEdit4("Mod Usage", (float*)&State.ModUsageColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Mod Usage"), (float*)&State.ModUsageColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(300.f * State.dpiScale);
-				ImGui::ColorEdit4("Name-Checker", (float*)&State.NameCheckerColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Name-Checker"), (float*)&State.NameCheckerColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 
-				ImGui::ColorEdit4("Friend Code", (float*)&State.FriendCodeColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Friend Code"), (float*)&State.FriendCodeColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
-				ImGui::ColorEdit4("Dater Names", (float*)&State.DaterNamesColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Dater Names"), (float*)&State.DaterNamesColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(300.f * State.dpiScale);
-				ImGui::ColorEdit4("Lobby Code", (float*)&State.LobbyCodeColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Lobby Code"), (float*)&State.LobbyCodeColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				
-				ImGui::ColorEdit4("Lobby Age", (float*)&State.AgeColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Lobby Age"), (float*)&State.AgeColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
-				ImGui::ColorEdit4("Server IP", (float*)&State.IpColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+				ImGui::ColorEdit4(i18n::Label("Server IP"), (float*)&State.IpColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 
 				if (AnimatedButton("Reset Other Colors")) {
 					State.HostColor = ImVec4(0.475f, 1.f, 1.f, 1.f);
@@ -790,73 +801,73 @@ namespace SettingsTab {
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Menu));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Show/Hide Menu");
+			ImGui::Text(i18n::Tr("Show/Hide Menu"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Console));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Show/Hide Console");
+			ImGui::Text(i18n::Tr("Show/Hide Console"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Radar));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Show/Hide Radar");
+			ImGui::Text(i18n::Tr("Show/Hide Radar"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Replay));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Show/Hide Replay");
+			ImGui::Text(i18n::Tr("Show/Hide Replay"));
 
 			ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_ChatAlwaysActive));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Toggle Always Show Chat Button");
+			ImGui::Text(i18n::Tr("Toggle Always Show Chat Button"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_ReadGhostMessages));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Read Ghost Messages");
+			ImGui::Text(i18n::Tr("Read Ghost Messages"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Sicko));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Panic Mode");
+			ImGui::Text(i18n::Tr("Panic Mode"));
 
 			ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Leave_Game));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Leave Game");
+			ImGui::Text(i18n::Tr("Leave Game"));
 
 			ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Hud));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Enable/Disable HUD");
+			ImGui::Text(i18n::Tr("Enable/Disable HUD"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Freecam));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Freecam");
+			ImGui::Text(i18n::Tr("Freecam"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Zoom));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Zoom");
+			ImGui::Text(i18n::Tr("Zoom"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Noclip));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("NoClip");
+			ImGui::Text(i18n::Tr("NoClip"));
 
 			/*ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
@@ -868,43 +879,43 @@ namespace SettingsTab {
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Reset_Appearance));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Reset Appearance");
+			ImGui::Text(i18n::Tr("Reset Appearance"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Randomize_Appearance));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Confuse Now");
+			ImGui::Text(i18n::Tr("Confuse Now"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Repair_Sabotage));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Repair All Sabotages");
+			ImGui::Text(i18n::Tr("Repair All Sabotages"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Close_All_Doors));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Close All Doors");
+			ImGui::Text(i18n::Tr("Close All Doors"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Close_Current_Room_Door));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Close Current Room Door");
+			ImGui::Text(i18n::Tr("Close Current Room Door"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Complete_Tasks));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Complete All Tasks");
+			ImGui::Text(i18n::Tr("Complete All Tasks"));
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Cancel_Start));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Cancel Start Game");
+			ImGui::Text(i18n::Tr("Cancel Start Game"));
 		}
 		ImGui::EndChild();
 		ImGui::EndChild();

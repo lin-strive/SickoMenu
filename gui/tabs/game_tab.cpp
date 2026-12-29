@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "game_tab.h"
 #include "game.h"
 #include "gui-helpers.hpp"
@@ -88,17 +89,17 @@ namespace GameTab {
 
         static int selectedWarnView = 0;
         const char* warnViewModes[WarnView_COUNT] = {
-            "List View",
-            "Manual Warn"
+            i18n::Label("List View"),
+            i18n::Label("Manual Warn")
         };
 
         ImGui::BeginChild("###Game", ImVec2(500 * State.dpiScale, 0), true, ImGuiWindowFlags_NoBackground);
         if (openGeneral) {
             ImGui::Dummy(ImVec2(2, 2) * State.dpiScale);
-            if (SteppedSliderFloat("Player Speed Multiplier", &State.PlayerSpeed, 0.f, 10.f, 0.05f, "%.2fx", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput)) {
+            if (SteppedSliderFloat(i18n::Label("Player Speed Multiplier"), &State.PlayerSpeed, 0.f, 10.f, 0.05f, "%.2fx", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput)) {
                 State.PrevPlayerSpeed = State.PlayerSpeed;
             }
-            if (SteppedSliderFloat("Kill Distance", &State.KillDistance, 0.f, 20.f, 0.1f, "%.1f m", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput)) {
+            if (SteppedSliderFloat(i18n::Label("Kill Distance"), &State.KillDistance, 0.f, 20.f, 0.1f, "%.1f m", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput)) {
                 State.PrevKillDistance = State.KillDistance;
             }
             /*if (GameOptions().GetGameMode() == GameModes__Enum::Normal) {
@@ -438,7 +439,7 @@ namespace GameTab {
                         State.Save();
                     }
 
-                    InputString("Username", &State.hostUserName);
+                    InputString(i18n::Label("Username"), &State.hostUserName);
 
                     if (AnimatedButton("Set Color for Everyone")) {
                         for (auto p : GetAllPlayerControl()) {
@@ -460,7 +461,7 @@ namespace GameTab {
             bool msgAllowed = IsChatValid(State.chatMessage);
 
             if (!msgAllowed) ImGui::PushStyleColor(ImGuiCol_FrameBg, ImVec4(0.5f, 0.f, 0.f, State.MenuThemeColor.w));
-            InputStringMultiline("\n\n\n\n\nChat Message", &State.chatMessage);
+            InputStringMultiline(i18n::Label("\n\n\n\n\nChat Message"), &State.chatMessage);
             if (!msgAllowed) ImGui::PopStyleColor();
 
             if (!State.chatMessage.empty()) {
@@ -506,11 +507,11 @@ namespace GameTab {
             }
 
             if (!(IsHost() || !State.SafeMode) && State.chatMessage.size() > 120) {
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Message will be detected by anticheat.");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Message will be detected by anticheat."));
             }
 
             ImGui::Dummy(ImVec2(0, 4) * State.dpiScale);
-            if (ImGui::CollapsingHeader("Chat Presets", ImGuiTreeNodeFlags_DefaultOpen)) {
+            if (ImGui::CollapsingHeader(i18n::Label("Chat Presets"), ImGuiTreeNodeFlags_DefaultOpen)) {
                 ImGui::Dummy(ImVec2(0, 2) * State.dpiScale);
                 static std::string newChatPresetName = "MyPreset";
                 static int lastRenameIndex = -1;
@@ -553,7 +554,7 @@ namespace GameTab {
                     }
                 }
                 else {
-                    ImGui::TextDisabled("No presets saved.");
+                    ImGui::TextDisabled(i18n::Tr("No presets saved."));
                 }
 
                 ImGui::Dummy(ImVec2(0, 4) * State.dpiScale);
@@ -561,9 +562,9 @@ namespace GameTab {
                 ImGui::SetNextItemWidth(160 * State.dpiScale);
                 InputString("##PresetNameInput", &newChatPresetName);
                 ImGui::SameLine();
-                ImGui::TextUnformatted("Preset Name");
+                ImGui::TextUnformatted(i18n::Tr("Preset Name"));
                 if (ImGui::IsItemHovered())
-                    ImGui::SetTooltip("Preset names can't contain spaces to be usable with /cmd (e.g. /rules).");
+                    ImGui::SetTooltip(i18n::Tr("Preset names can't contain spaces to be usable with /cmd (e.g. /rules)."));
                 ImGui::SameLine();
                 if (AnimatedButton("Save Current##chatpreset")) {
                     std::string sanitizedName = newChatPresetName;
@@ -583,7 +584,7 @@ namespace GameTab {
                     }
                 }
                 if (ImGui::BeginPopup("ChatPresetNameTaken")) {
-                    ImGui::Text("A preset with that name already exists.");
+                    ImGui::Text(i18n::Tr("A preset with that name already exists."));
                     ImGui::EndPopup();
                 }
                 if (!State.ChatPresets.empty()) {
@@ -611,7 +612,7 @@ namespace GameTab {
                     if (State.ChatPresets[i].Messages.size() <= 1) combinableIndices.push_back(i);
                 }
 
-                if (combinableIndices.size() >= 2 && ImGui::CollapsingHeader("Combine Presets")) {
+                if (combinableIndices.size() >= 2 && ImGui::CollapsingHeader(i18n::Label("Combine Presets"))) {
                     ImGui::Dummy(ImVec2(0, 2)* State.dpiScale);
                     static std::vector<std::pair<const char*, bool>> combineList;
                     static std::vector<std::string> combineNamesCache;
@@ -647,7 +648,7 @@ namespace GameTab {
                     ImGui::Dummy(ImVec2(0, 4) * State.dpiScale);
                     static std::string combinedPresetName = "CombinedPreset";
                     ImGui::SetNextItemWidth(160 * State.dpiScale);
-                    InputString("Combined Preset Name", &combinedPresetName);
+                    InputString(i18n::Label("Combined Preset Name"), &combinedPresetName);
                     ImGui::SameLine();
                     if (AnimatedButton("Combine as New Preset") && combineSelectionOrder.size() >= 2) {
                         std::string sanitizedName = combinedPresetName;
@@ -682,20 +683,20 @@ namespace GameTab {
         if (openAnticheat) {
             if (ToggleButton("Enable Anticheat (SMAC)", &State.Enable_SMAC)) State.Save();
             ImGui::Dummy(ImVec2(0, 1)* State.dpiScale);
-            if (ImGui::CollapsingHeader("Action on Detection##smacoverride")) {
+            if (ImGui::CollapsingHeader(i18n::Label("Action on Detection##smacoverride"))) {
                 bool changed = false;
 
-                ImGui::TextDisabled("Default action taken when a detection isn't specifically overridden below.");
+                ImGui::TextDisabled(i18n::Tr("Default action taken when a detection isn't specifically overridden below."));
                 changed = changed || CustomListBoxInt("", &State.SMAC_HostPunishment, SMAC_HOST_PUNISHMENTS, 85.0f * State.dpiScale);
                 ImGui::SameLine();
-                ImGui::Text("Host Action");
+                ImGui::Text(i18n::Tr("Host Action"));
                 ImGui::SameLine();
                 changed = changed || CustomListBoxInt("  ", &State.SMAC_Punishment, SMAC_PUNISHMENTS, 85.0f * State.dpiScale);
                 ImGui::SameLine();
-                ImGui::Text("Regular Action");
+                ImGui::Text(i18n::Tr("Regular Action"));
 
                 ImGui::Dummy(ImVec2(0, 1) * State.dpiScale);
-                ImGui::TextDisabled("Override the action for a specific detection.");
+                ImGui::TextDisabled(i18n::Tr("Override the action for a specific detection."));
 
                 static const std::vector<const char*> SMAC_CATEGORIES = {
                     "Known Cheat Usage", "SickoMenu Usage", "Abnormal Names", "Abnormal Set Color",
@@ -725,11 +726,11 @@ namespace GameTab {
 
                 changed = changed || CustomListBoxInt(" ", &hostOverrides[catKey], SMAC_HOST_PUNISHMENTS, 85.0f * State.dpiScale);
                 ImGui::SameLine();
-                ImGui::Text("Host Override");
+                ImGui::Text(i18n::Tr("Host Override"));
                 ImGui::SameLine();
                 changed = changed || CustomListBoxInt("   ", &overrides[catKey], SMAC_PUNISHMENTS, 85.0f * State.dpiScale);
                 ImGui::SameLine();
-                ImGui::Text("Regular Override");
+                ImGui::Text(i18n::Tr("Regular Override"));
                 if (changed) State.Save();
             }
             ImGui::Dummy(ImVec2(0, 2)* State.dpiScale);
@@ -739,23 +740,23 @@ namespace GameTab {
             ImGui::SameLine();
             if (ToggleButton("Ignore Whitelist", &State.SMAC_IgnoreWhitelist)) State.Save();
 
-            ImGui::Text("Blacklist");
+            ImGui::Text(i18n::Tr("Blacklist"));
             if (State.BlacklistFriendCodes.empty())
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No users in blacklist!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("No users in blacklist!"));
             else {
                 ImGui::SameLine(0.f, 0.f);
-                ImGui::Text(" (%d Users Blacklisted)", State.BlacklistFriendCodes.size());
+                ImGui::Text(i18n::Tr(" (%d Users Blacklisted)"), State.BlacklistFriendCodes.size());
             }
             static std::string newBFriendCode = "";
             bool isInBlacklistAlready = std::find(State.BlacklistFriendCodes.begin(), State.BlacklistFriendCodes.end(), newBFriendCode) != State.BlacklistFriendCodes.end();
             bool isWhitelisted = std::find(State.WhitelistFriendCodes.begin(), State.WhitelistFriendCodes.end(), newBFriendCode) != State.WhitelistFriendCodes.end();
             bool canBeBlacklisted = newBFriendCode != "" && !isInBlacklistAlready && !isWhitelisted;
 
-            InputString("New Friend Code", &newBFriendCode, ImGuiInputTextFlags_EnterReturnsTrue);
+            InputString(i18n::Label("New Friend Code"), &newBFriendCode, ImGuiInputTextFlags_EnterReturnsTrue);
             if (isInBlacklistAlready)
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "This user is already blacklisted!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("This user is already blacklisted!"));
             else if (isWhitelisted)
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "This user is whitelisted!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("This user is whitelisted!"));
             if (canBeBlacklisted) ImGui::SameLine();
             if (canBeBlacklisted && AnimatedButton("Add")) {
                 State.BlacklistFriendCodes.push_back(newBFriendCode);
@@ -776,23 +777,23 @@ namespace GameTab {
                     State.BlacklistFriendCodes.erase(State.BlacklistFriendCodes.begin() + selectedBCodeIndex);
             }
 
-            ImGui::Text("Whitelist");
+            ImGui::Text(i18n::Tr("Whitelist"));
             if (State.WhitelistFriendCodes.empty())
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No users in whitelist!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("No users in whitelist!"));
             else {
                 ImGui::SameLine(0.f, 0.f);
-                ImGui::Text(" (%d Users Whitelisted)", State.WhitelistFriendCodes.size());
+                ImGui::Text(i18n::Tr(" (%d Users Whitelisted)"), State.WhitelistFriendCodes.size());
             }
             static std::string newWFriendCode = "";
             bool isInWhitelistAlready = std::find(State.WhitelistFriendCodes.begin(), State.WhitelistFriendCodes.end(), newWFriendCode) != State.WhitelistFriendCodes.end();
             bool isBlacklisted = std::find(State.BlacklistFriendCodes.begin(), State.BlacklistFriendCodes.end(), newWFriendCode) != State.BlacklistFriendCodes.end();
             bool canBeWhitelisted = newWFriendCode != "" && !isInWhitelistAlready && !isBlacklisted;
 
-            InputString("New Friend Code\n", &newWFriendCode, ImGuiInputTextFlags_EnterReturnsTrue);
+            InputString(i18n::Label("New Friend Code\n"), &newWFriendCode, ImGuiInputTextFlags_EnterReturnsTrue);
             if (isInWhitelistAlready)
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "This user is already whitelisted!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("This user is already whitelisted!"));
             else if (isBlacklisted)
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "This user is blacklisted!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("This user is blacklisted!"));
             if (canBeWhitelisted) ImGui::SameLine();
             if (canBeWhitelisted && AnimatedButton("Add\n")) {
                 State.WhitelistFriendCodes.push_back(newWFriendCode);
@@ -813,7 +814,7 @@ namespace GameTab {
                     State.WhitelistFriendCodes.erase(State.WhitelistFriendCodes.begin() + selectedWCodeIndex);
             }
 
-            ImGui::Text("Detect Actions:");
+            ImGui::Text(i18n::Tr("Detect Actions:"));
             if (ToggleButton("Known Cheat Usage", &State.SMAC_CheckOtherCheats)) State.Save();
             ImGui::SameLine();
             if (ToggleButton("SickoMenu Usage", &State.SMAC_CheckSicko)) State.Save();
@@ -857,16 +858,16 @@ namespace GameTab {
             if (ToggleButton("Abnormal Player Levels (0 to ignore)", &State.SMAC_CheckLevel)) State.Save();
 
             if (State.SMAC_CheckLevel) {
-                ImGui::InputInt("Level >=", &State.SMAC_HighLevel);
-                ImGui::InputInt("Level <=", &State.SMAC_LowLevel);
+                ImGui::InputInt(i18n::Label("Level >="), &State.SMAC_HighLevel);
+                ImGui::InputInt(i18n::Label("Level <="), &State.SMAC_LowLevel);
             }
             if (ToggleButton("Blocked Words", &State.SMAC_CheckBadWords)) State.Save();
             if (State.SMAC_CheckBadWords) {
                 static const std::vector<const char*> SMAC_DETECTION_MODES = { "Default Detection", "Strict Detection" };
                 if (State.SMAC_BadWords.empty())
-                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No bad words added!");
+                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("No bad words added!"));
                 static std::string newWord = "";
-                InputString("New Word", &newWord, ImGuiInputTextFlags_EnterReturnsTrue);
+                InputString(i18n::Label("New Word"), &newWord, ImGuiInputTextFlags_EnterReturnsTrue);
                 ImGui::SameLine();
                 if (AnimatedButton("Add Word")) {
                     std::string newWordLower = strToLower(newWord);
@@ -904,13 +905,13 @@ namespace GameTab {
             if (State.SMAC_CheckStartWords) {
                 static const std::vector<const char*> SMAC_DETECTION_MODES = { "Default Detection", "Strict Detection" };
                 ImGui::SetNextItemWidth(70.0f * State.dpiScale);
-                if (ImGui::InputInt("Violations Before Action", &State.SMAC_StartWordsThreshold)) {
+                if (ImGui::InputInt(i18n::Label("Violations Before Action"), &State.SMAC_StartWordsThreshold)) {
                     State.SMAC_StartWordsThreshold = std::clamp(State.SMAC_StartWordsThreshold, 1, 10);
                 }
                 if (State.SMAC_StartWords.empty())
-                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No start words added!");
+                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("No start words added!"));
                 static std::string newStartWord = "";
-                InputString("New W\u043Erd", &newStartWord, ImGuiInputTextFlags_EnterReturnsTrue);
+                InputString(i18n::Label("New W\u043Erd"), &newStartWord, ImGuiInputTextFlags_EnterReturnsTrue);
                 ImGui::SameLine();
                 if (AnimatedButton("Add Word##StartWord")) {
                     std::string newStartWordLower = strToLower(newStartWord);
@@ -994,7 +995,7 @@ namespace GameTab {
                 if (ToggleButton("Kick Everyone", &State.KickEveryone)) {
                     State.Save();
                 }
-                SteppedSliderFloat("Kick/Ban Delay", &State.AutoPunishDelay, 0.f, 10.f, 0.1f, "%.1f", ImGuiSliderFlags_NoInput);
+                SteppedSliderFloat(i18n::Label("Kick/Ban Delay"), &State.AutoPunishDelay, 0.f, 10.f, 0.1f, "%.1f", ImGuiSliderFlags_NoInput);
                 ImGui::Dummy(ImVec2(7, 7) * State.dpiScale);
                 const char* buttonLabel = IsInGame() ? "Kick AFK Players" : "Kick AFK Players [GAME ONLY]";
                 if (ToggleButton(buttonLabel, &State.KickAFK)) {
@@ -1014,13 +1015,13 @@ namespace GameTab {
                 ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
                 if (State.KickAFK && ImGui::CollapsingHeader(header.c_str()))
                 {
-                    SteppedSliderFloat("Time Before Kick", &State.TimerAFK, 40.f, 350.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
+                    SteppedSliderFloat(i18n::Label("Time Before Kick"), &State.TimerAFK, 40.f, 350.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
                     if (State.SecondChance) {
-                        SteppedSliderFloat("Extra Time", &State.AddExtraTime, 15.f, 120.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
-                        SteppedSliderFloat("Min Time Before Adding", &State.ExtraTimeThreshold, 5.f, 60.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
+                        SteppedSliderFloat(i18n::Label("Extra Time"), &State.AddExtraTime, 15.f, 120.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
+                        SteppedSliderFloat(i18n::Label("Min Time Before Adding"), &State.ExtraTimeThreshold, 5.f, 60.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
                     }
                     if (State.NotificationsAFK) {
-                        SteppedSliderFloat("Warn-AFK Notifications Time", &State.NotificationTimeWarn, 5.f, 60.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
+                        SteppedSliderFloat(i18n::Label("Warn-AFK Notifications Time"), &State.NotificationTimeWarn, 5.f, 60.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
                     }
                 }
                 ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
@@ -1038,9 +1039,9 @@ namespace GameTab {
                     State.Save();
                 }
                 ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
-                if (ImGui::CollapsingHeader("BRRP ~ Advanced Options"))
+                if (ImGui::CollapsingHeader(i18n::Label("BRRP ~ Advanced Options")))
                 {
-                    SteppedSliderFloat("Maximum Rejoins", &State.LeaveCount, 1.f, 15.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
+                    SteppedSliderFloat(i18n::Label("Maximum Rejoins"), &State.LeaveCount, 1.f, 15.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
                     ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
                     if (ToggleButton("Blacklist Repeatedly Rejoining Players", &State.BL_AutoLeavers)) {
                         State.Save();
@@ -1057,11 +1058,11 @@ namespace GameTab {
                     State.Save();
                 }
                 if (State.KickByLockedName) {
-                    ImGui::Text("Blocked Names");
+                    ImGui::Text(i18n::Tr("Blocked Names"));
                     if (State.LockedNames.empty())
-                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No users in Name-Checker!");
+                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("No users in Name-Checker!"));
                     static std::string newName = "";
-                    InputString("New Nickname", &newName, ImGuiInputTextFlags_EnterReturnsTrue);
+                    InputString(i18n::Label("New Nickname"), &newName, ImGuiInputTextFlags_EnterReturnsTrue);
                     if (newName != "") ImGui::SameLine();
                     if (newName != "" && AnimatedButton("Add")) {
                         newName = strToLower(newName);
@@ -1098,7 +1099,7 @@ namespace GameTab {
                 ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
 
                 ImGui::PushItemWidth(80);
-                ImGui::InputInt("Max Warns", &State.MaxWarns);
+                ImGui::InputInt(i18n::Label("Max Warns"), &State.MaxWarns);
                 if (State.MaxWarns < 1)
                     State.MaxWarns = 1;
                 ImGui::PopItemWidth();
@@ -1108,13 +1109,13 @@ namespace GameTab {
             ImGui::BeginGroup();
             ImGui::PushItemWidth(150);
             if (!IsHost()) ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
-            ImGui::Combo("Warn View Mode", &selectedWarnView, warnViewModes, WarnView_COUNT);
+            ImGui::Combo(i18n::Label("Warn View Mode"), &selectedWarnView, warnViewModes, WarnView_COUNT);
             ImGui::PopItemWidth();
 
 
             if (selectedWarnView == WarnView_List) {
                 if (!State.WarnedFriendCodes.empty()) {
-                    ImGui::Text("Warned Players");
+                    ImGui::Text(i18n::Tr("Warned Players"));
 
                     std::string localFC = "";
                     if (Game::pLocalPlayer && *Game::pLocalPlayer) {
@@ -1144,7 +1145,7 @@ namespace GameTab {
                         ImGui::PopItemWidth();
 
                         ImGui::SameLine();
-                        if (ImGui::Button("Remove")) {
+                        if (ImGui::Button(i18n::Label("Remove"))) {
                             if (selectedWarned >= 0 && selectedWarned < (int)fcKeys.size()) {
                                 std::string fc = fcKeys[selectedWarned];
                                 State.WarnedFriendCodes.erase(fc);
@@ -1158,7 +1159,7 @@ namespace GameTab {
                         auto& warnReasons = State.WarnReasons[selectedFc];
 
                         if (!warnReasons.empty()) {
-                            ImGui::Text("Warn Reasons:");
+                            ImGui::Text(i18n::Tr("Warn Reasons:"));
 
                             static int selectedReason = 0;
                             selectedReason = std::clamp(selectedReason, 0, (int)warnReasons.size() - 1);
@@ -1177,7 +1178,7 @@ namespace GameTab {
                             ImGui::PopItemWidth();
 
                             ImGui::SameLine();
-                            if (ImGui::Button("Delete")) {
+                            if (ImGui::Button(i18n::Label("Delete"))) {
                                 if (selectedReason >= 0 && selectedReason < (int)warnReasons.size()) {
                                     warnReasons.erase(warnReasons.begin() + selectedReason);
                                     selectedReason = 0;
@@ -1194,7 +1195,7 @@ namespace GameTab {
                         }
                     }
                     else {
-                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "No warned players.");
+                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), i18n::Tr("No warned players."));
                     }
                 }
             }
@@ -1203,11 +1204,11 @@ namespace GameTab {
                 static std::string warnReason;
 
                 ImGui::PushItemWidth(200);
-                InputString("FriendCode##warn", &friendCodeToWarn);
-                InputString("Reason", &warnReason);
+                InputString(i18n::Label("FriendCode##warn"), &friendCodeToWarn);
+                InputString(i18n::Label("Reason"), &warnReason);
                 ImGui::PopItemWidth();
 
-                if (ImGui::Button("Submit Warn") && !friendCodeToWarn.empty() && !warnReason.empty()) {
+                if (ImGui::Button(i18n::Label("Submit Warn")) && !friendCodeToWarn.empty() && !warnReason.empty()) {
                     State.WarnedFriendCodes[friendCodeToWarn]++;
                     State.WarnReasons[friendCodeToWarn].push_back(warnReason);
                     State.Save();
@@ -1226,21 +1227,21 @@ namespace GameTab {
             if (ToggleButton("Enable Temp-Ban System", &State.TempBanEnabled)) {
                 State.Save();
             }
-            if (State.TempBanEnabled && ImGui::CollapsingHeader("Temp-Ban System")) {
+            if (State.TempBanEnabled && ImGui::CollapsingHeader(i18n::Label("Temp-Ban System"))) {
                 static std::string friendCodeToTempBan;
                 static int banDays = 0, banHours = 0, banMinutes = 0, banSeconds = 0;
 
                 ImGui::BeginGroup();
                 ImGui::PushItemWidth(150);
-                InputString("Friend Code", &friendCodeToTempBan);
+                InputString(i18n::Label("Friend Code"), &friendCodeToTempBan);
 
-                ImGui::InputInt("Days", &banDays);     banDays = std::max<int>(0, banDays);
-                ImGui::InputInt("Hours", &banHours);   banHours = std::clamp(banHours, 0, 23);
-                ImGui::InputInt("Minutes", &banMinutes); banMinutes = std::clamp(banMinutes, 0, 59);
-                ImGui::InputInt("Seconds", &banSeconds); banSeconds = std::clamp(banSeconds, 0, 59);
+                ImGui::InputInt(i18n::Label("Days"), &banDays);     banDays = std::max<int>(0, banDays);
+                ImGui::InputInt(i18n::Label("Hours"), &banHours);   banHours = std::clamp(banHours, 0, 23);
+                ImGui::InputInt(i18n::Label("Minutes"), &banMinutes); banMinutes = std::clamp(banMinutes, 0, 59);
+                ImGui::InputInt(i18n::Label("Seconds"), &banSeconds); banSeconds = std::clamp(banSeconds, 0, 59);
                 ImGui::PopItemWidth();
 
-                if (!friendCodeToTempBan.empty() && ImGui::Button("Submit Temp-Ban")) {
+                if (!friendCodeToTempBan.empty() && ImGui::Button(i18n::Label("Submit Temp-Ban"))) {
                     std::string selfFC;
                     if (Game::pLocalPlayer && *Game::pLocalPlayer) {
                         selfFC = convert_from_string((*Game::pLocalPlayer)->fields.FriendCode);
@@ -1284,11 +1285,11 @@ namespace GameTab {
                 ImGui::SameLine();
 
                 ImGui::BeginGroup();
-                ImGui::Text("Temp-Banned Players:");
+                ImGui::Text(i18n::Tr("Temp-Banned Players:"));
 
                 auto now = std::chrono::system_clock::now();
                 if (State.TempBannedFCs.empty()) {
-                    ImGui::TextColored(ImVec4(1, 0, 0, 1), "No players are temporarily banned.");
+                    ImGui::TextColored(ImVec4(1, 0, 0, 1), i18n::Tr("No players are temporarily banned."));
                 }
                 else {
                     static int selectedTempBanIndex = 0;
@@ -1316,7 +1317,7 @@ namespace GameTab {
                     selectedTempBanIndex = std::clamp(selectedTempBanIndex, 0, (int)displayCStrs.size() - 1);
                     CustomListBoxInt("Select TempBan", &selectedTempBanIndex, displayCStrs);
 
-                    if (ImGui::Button("Unban")) {
+                    if (ImGui::Button(i18n::Label("Unban"))) {
                         if (selectedTempBanIndex >= 0 && selectedTempBanIndex < (int)friendCodeList.size()) {
                             std::string targetFC = friendCodeList[selectedTempBanIndex];
                             State.TempBannedFCs.erase(targetFC);
@@ -1326,23 +1327,23 @@ namespace GameTab {
                 }
 
                 ImGui::Dummy(ImVec2(10, 10) * State.dpiScale);
-                ImGui::TextColored(ImVec4(1, 0, 0, 1), "Note: Temporary Ban Features\nWorks as Host Only!");
+                ImGui::TextColored(ImVec4(1, 0, 0, 1), i18n::Tr("Note: Temporary Ban Features\nWorks as Host Only!"));
                 ImGui::EndGroup();
             }
         }
 
         if (openHistory) {
             ImGui::Dummy(ImVec2(0, 3)* State.dpiScale);
-            if (ImGui::CollapsingHeader("Player History", ImGuiTreeNodeFlags_DefaultOpen)) {
-                ImGui::Text("Last 100 players:");
+            if (ImGui::CollapsingHeader(i18n::Label("Player History"), ImGuiTreeNodeFlags_DefaultOpen)) {
+                ImGui::Text(i18n::Tr("Last 100 players:"));
 
             static std::string historySearchBuf = "";
             ImGui::SetNextItemWidth(200);
             InputString("##HistorySearch", &historySearchBuf);
             ImGui::SameLine();
-            ImGui::TextDisabled("Search");
+            ImGui::TextDisabled(i18n::Tr("Search"));
             if (ImGui::IsItemHovered())
-                ImGui::SetTooltip("Filter by name, friend code, or PUID");
+                ImGui::SetTooltip(i18n::Tr("Filter by name, friend code, or PUID"));
 
             static int selectedIndex = -1;
 
@@ -1419,14 +1420,14 @@ namespace GameTab {
                     ImGui::SameLine();
                     ImGui::BeginGroup();
 
-                    ImGui::Text("Is using Modified Client: %s", p.IsModded ? "Yes" : "No");
-                    if (p.IsModded && !p.ModClient.empty()) ImGui::Text("Client Name: %s", p.ModClient.c_str());
+                    ImGui::Text(i18n::Tr("Is using Modified Client: %s"), p.IsModded ? i18n::Tr("Yes") : i18n::Tr("No"));
+                    if (p.IsModded && !p.ModClient.empty()) ImGui::Text(i18n::Tr("Client Name: %s"), p.ModClient.c_str());
                     ImGui::NewLine();
-                    ImGui::Text("Friend Code: %s", p.FriendCode.c_str());
-                    ImGui::Text("PUID: %s", p.Puid.c_str());
-                    ImGui::Text("Level: %d", p.Level);
-                    ImGui::Text("Platform: %s", p.Platform.c_str());
-                    ImGui::Text("Name-Checker: %s", p.NameCheck ? "Yes" : "None");
+                    ImGui::Text(i18n::Tr("Friend Code: %s"), p.FriendCode.c_str());
+                    ImGui::Text(i18n::Tr("PUID: %s"), p.Puid.c_str());
+                    ImGui::Text(i18n::Tr("Level: %d"), p.Level);
+                    ImGui::Text(i18n::Tr("Platform: %s"), p.Platform.c_str());
+                    ImGui::Text(i18n::Tr("Name-Checker: %s"), p.NameCheck ? i18n::Tr("Yes") : i18n::Tr("None"));
                     ImGui::NewLine();
 
                     if (AnimatedButton("Copy Info"))
@@ -1518,7 +1519,7 @@ namespace GameTab {
             ImGui::Separator();
             ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
 
-            if (ImGui::Button("Clear History"))
+            if (ImGui::Button(i18n::Label("Clear History")))
             {
                 for (auto& pp : State.PlayerHistory) State.RemovedPlayers.insert(pp.FriendCode);
                 State.PlayerHistory.clear();
@@ -1526,7 +1527,7 @@ namespace GameTab {
                 State.Save();
             }
             ImGui::SameLine(0, 20);
-            if (ImGui::Button("Update Player History"))
+            if (ImGui::Button(i18n::Label("Update Player History")))
             {
                 bool changed = false;
                 for (auto pctrl : GetAllPlayerControl())
@@ -1578,7 +1579,7 @@ namespace GameTab {
 
             ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
 
-            if (ImGui::CollapsingHeader("Platform Filters"))
+            if (ImGui::CollapsingHeader(i18n::Label("Platform Filters")))
             {
                 ImGui::Columns(2, NULL, false);
 
@@ -1596,21 +1597,21 @@ namespace GameTab {
             ImGui::Dummy(ImVec2(5, 5)* State.dpiScale);
             }
 
-            if (ImGui::CollapsingHeader("Lobby History", ImGuiTreeNodeFlags_DefaultOpen)) {
+            if (ImGui::CollapsingHeader(i18n::Label("Lobby History"), ImGuiTreeNodeFlags_DefaultOpen)) {
                 if (State.LobbyHistory.empty()) {
-                    ImGui::TextDisabled("No lobbies visited yet.");
+                    ImGui::TextDisabled(i18n::Tr("No lobbies visited yet."));
                 }
                 else {
-                    SliderIntV2("Lobbies to Show", &State.LobbyHistoryLimit, 1, 50, "%d", ImGuiSliderFlags_NoInput);
+                    SliderIntV2(i18n::Label("Lobbies to Show"), &State.LobbyHistoryLimit, 1, 50, "%d", ImGuiSliderFlags_NoInput);
                     int displayCount = (int)State.LobbyHistory.size() < State.LobbyHistoryLimit ? (int)State.LobbyHistory.size() : State.LobbyHistoryLimit;
-                    ImGui::Text("Last %d/%d lobbies:", displayCount, State.LobbyHistoryLimit);
+                    ImGui::Text(i18n::Tr("Last %d/%d lobbies:"), displayCount, State.LobbyHistoryLimit);
                     ImGui::Columns(3, "lobbyHistoryCols", false);
                     ImGui::SetColumnWidth(0, 80 * State.dpiScale);
                     ImGui::SetColumnWidth(1, 120 * State.dpiScale);
                     ImGui::SetColumnWidth(2, 160 * State.dpiScale);
 
-                    ImGui::TextDisabled("Code"); ImGui::NextColumn();
-                    ImGui::TextDisabled("Host"); ImGui::NextColumn();
+                    ImGui::TextDisabled(i18n::Tr("Code")); ImGui::NextColumn();
+                    ImGui::TextDisabled(i18n::Tr("Host")); ImGui::NextColumn();
                     ImGui::NextColumn();
                     ImGui::Separator();
 
@@ -1657,34 +1658,34 @@ namespace GameTab {
                     auto allPlayers = GetAllPlayerControl();
                     RoleRates roleRates = RoleRates(options, (int)allPlayers.size());
                     // this should be all the major ones. if people want more they're simple enough to add.
-                    ImGui::Text("Visual Tasks: %s", (options.GetBool(app::BoolOptionNames__Enum::VisualTasks) ? "On" : "Off"));
+                    ImGui::Text(i18n::Tr("Visual Tasks: %s"), (options.GetBool(app::BoolOptionNames__Enum::VisualTasks) ? i18n::Tr("On") : i18n::Tr("Off")));
                     switch (options.GetInt(app::Int32OptionNames__Enum::TaskBarMode)) {
                     case 0:
-                        ImGui::Text("Task Bar Updates: Always");
+                        ImGui::Text(i18n::Tr("Task Bar Updates: Always"));
                         break;
                     case 1:
-                        ImGui::Text("Task Bar Updates: Meetings");
+                        ImGui::Text(i18n::Tr("Task Bar Updates: Meetings"));
                         break;
                     case 2:
-                        ImGui::Text("Task Bar Updates: Never");
+                        ImGui::Text(i18n::Tr("Task Bar Updates: Never"));
                         break;
                     default:
-                        ImGui::Text("Task Bar Updates: Other");
+                        ImGui::Text(i18n::Tr("Task Bar Updates: Other"));
                         break;
                     }
-                    ImGui::Text("Confirm Ejects: %s", (options.GetBool(app::BoolOptionNames__Enum::ConfirmImpostor) ? "On" : "Off"));
+                    ImGui::Text(i18n::Tr("Confirm Ejects: %s"), (options.GetBool(app::BoolOptionNames__Enum::ConfirmImpostor) ? i18n::Tr("On") : i18n::Tr("Off")));
                     switch (options.GetInt(app::Int32OptionNames__Enum::KillDistance)) {
                     case 0:
-                        ImGui::Text("Kill Distance: Short");
+                        ImGui::Text(i18n::Tr("Kill Distance: Short"));
                         break;
                     case 1:
-                        ImGui::Text("Kill Distance: Medium");
+                        ImGui::Text(i18n::Tr("Kill Distance: Medium"));
                         break;
                     case 2:
-                        ImGui::Text("Kill Distance: Long");
+                        ImGui::Text(i18n::Tr("Kill Distance: Long"));
                         break;
                     default:
-                        ImGui::Text("Kill Distance: Other");
+                        ImGui::Text(i18n::Tr("Kill Distance: Other"));
                         break;
                     }
 
@@ -1692,126 +1693,126 @@ namespace GameTab {
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Engineers: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Engineer));
-                    ImGui::Text("Engineer Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Engineer));
-                    ImGui::Text("Engineer Vent Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::EngineerCooldown, 1.0F));
-                    ImGui::Text("Engineer Duration in Vent: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::EngineerInVentMaxTime, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Engineers: %d"), roleRates.GetRoleCount(app::RoleTypes__Enum::Engineer));
+                    ImGui::Text(i18n::Tr("Engineer Chance: %d%%"), options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Engineer));
+                    ImGui::Text(i18n::Tr("Engineer Vent Cooldown: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::EngineerCooldown, 1.0F));
+                    ImGui::Text(i18n::Tr("Engineer Duration in Vent: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::EngineerInVentMaxTime, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Scientists: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Scientist));
-                    ImGui::Text("Scientist Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Scientist));
-                    ImGui::Text("Scientist Vitals Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ScientistCooldown, 1.0F));
-                    ImGui::Text("Scientist Battery Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ScientistBatteryCharge, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Scientists: %d"), roleRates.GetRoleCount(app::RoleTypes__Enum::Scientist));
+                    ImGui::Text(i18n::Tr("Scientist Chance: %d%%"), options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Scientist));
+                    ImGui::Text(i18n::Tr("Scientist Vitals Cooldown: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::ScientistCooldown, 1.0F));
+                    ImGui::Text(i18n::Tr("Scientist Battery Duration: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::ScientistBatteryCharge, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Noisemakers: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Noisemaker));
-                    ImGui::Text("Noisemaker Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Noisemaker));
-                    ImGui::Text("Noisemaker Alert Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::NoisemakerAlertDuration, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Noisemakers: %d"), roleRates.GetRoleCount(app::RoleTypes__Enum::Noisemaker));
+                    ImGui::Text(i18n::Tr("Noisemaker Chance: %d%%"), options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Noisemaker));
+                    ImGui::Text(i18n::Tr("Noisemaker Alert Duration: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::NoisemakerAlertDuration, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Trackers: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Tracker));
-                    ImGui::Text("Tracker Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Tracker));
-                    ImGui::Text("Tracking Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::TrackerDuration, 1.0F));
-                    ImGui::Text("Tracking Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::TrackerCooldown, 1.0F));
-                    ImGui::Text("Tracking Delay: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::TrackerDelay, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Trackers: %d"), roleRates.GetRoleCount(app::RoleTypes__Enum::Tracker));
+                    ImGui::Text(i18n::Tr("Tracker Chance: %d%%"), options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Tracker));
+                    ImGui::Text(i18n::Tr("Tracking Cooldown: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::TrackerDuration, 1.0F));
+                    ImGui::Text(i18n::Tr("Tracking Duration: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::TrackerCooldown, 1.0F));
+                    ImGui::Text(i18n::Tr("Tracking Delay: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::TrackerDelay, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Detectives: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Detective));
-                    ImGui::Text("Detective Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Detective));
-                    ImGui::Text("Detective Suspect Limit: %.2f", options.GetFloat(app::FloatOptionNames__Enum::DetectiveSuspectLimit, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Detectives: %d"), roleRates.GetRoleCount(app::RoleTypes__Enum::Detective));
+                    ImGui::Text(i18n::Tr("Detective Chance: %d%%"), options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Detective));
+                    ImGui::Text(i18n::Tr("Detective Suspect Limit: %.2f"), options.GetFloat(app::FloatOptionNames__Enum::DetectiveSuspectLimit, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
 
-                    ImGui::Text("Max Guardian Angels: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::GuardianAngel));
-                    ImGui::Text("Guardian Angel Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::GuardianAngel));
-                    ImGui::Text("Guardian Angel Protect Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::GuardianAngelCooldown, 1.0F));
-                    ImGui::Text("Guardian Angel Protection Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ProtectionDurationSeconds, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Guardian Angels: %d"), roleRates.GetRoleCount(app::RoleTypes__Enum::GuardianAngel));
+                    ImGui::Text(i18n::Tr("Guardian Angel Chance: %d%%"), options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::GuardianAngel));
+                    ImGui::Text(i18n::Tr("Guardian Angel Protect Cooldown: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::GuardianAngelCooldown, 1.0F));
+                    ImGui::Text(i18n::Tr("Guardian Angel Protection Duration: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::ProtectionDurationSeconds, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
 
-                    ImGui::Text("Max Influencers: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::SpiritGuide));
-                    ImGui::Text("Influencer Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::SpiritGuide));
-                    ImGui::Text("Influencer Message Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::SpiritGuideCooldownSeconds, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Influencers: %d"), roleRates.GetRoleCount(app::RoleTypes__Enum::SpiritGuide));
+                    ImGui::Text(i18n::Tr("Influencer Chance: %d%%"), options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::SpiritGuide));
+                    ImGui::Text(i18n::Tr("Influencer Message Cooldown: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::SpiritGuideCooldownSeconds, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
 
-                    ImGui::Text("Max Shapeshifters: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Shapeshifter));
-                    ImGui::Text("Shapeshifter Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Shapeshifter));
-                    ImGui::Text("Shapeshifter Shift Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ShapeshifterCooldown, 1.0F));
-                    ImGui::Text("Shapeshifter Shift Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ShapeshifterDuration, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Shapeshifters: %d"), roleRates.GetRoleCount(app::RoleTypes__Enum::Shapeshifter));
+                    ImGui::Text(i18n::Tr("Shapeshifter Chance: %d%%"), options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Shapeshifter));
+                    ImGui::Text(i18n::Tr("Shapeshifter Shift Cooldown: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::ShapeshifterCooldown, 1.0F));
+                    ImGui::Text(i18n::Tr("Shapeshifter Shift Duration: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::ShapeshifterDuration, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Phantoms: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Phantom));
-                    ImGui::Text("Phantom Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Phantom));
-                    ImGui::Text("Phantom Vanish Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::PhantomCooldown, 1.0F));
-                    ImGui::Text("Phantom Vanish Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::PhantomDuration, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Phantoms: %d"), roleRates.GetRoleCount(app::RoleTypes__Enum::Phantom));
+                    ImGui::Text(i18n::Tr("Phantom Chance: %d%%"), options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Phantom));
+                    ImGui::Text(i18n::Tr("Phantom Vanish Cooldown: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::PhantomCooldown, 1.0F));
+                    ImGui::Text(i18n::Tr("Phantom Vanish Duration: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::PhantomDuration, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Vipers: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Viper));
-                    ImGui::Text("Viper Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Viper));
-                    ImGui::Text("Viper Dissolve Time: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ViperDissolveTime, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Vipers: %d"), roleRates.GetRoleCount(app::RoleTypes__Enum::Viper));
+                    ImGui::Text(i18n::Tr("Viper Chance: %d%%"), options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Viper));
+                    ImGui::Text(i18n::Tr("Viper Dissolve Time: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::ViperDissolveTime, 1.0F));
                 }
                 else if (options.GetGameMode() == GameModes__Enum::HideNSeek) {
 
                     int ImpostorId = options.GetInt(app::Int32OptionNames__Enum::ImpostorPlayerID);
                     if (ImpostorId < 0) {
-                        ImGui::Text("Impostor: Round-robin");
+                        ImGui::Text(i18n::Tr("Impostor: Round-robin"));
                     }
                     else {
                         std::string ImpostorName = std::format("Selected Impostor: {}", convert_from_string(NetworkedPlayerInfo_get_PlayerName(GetPlayerDataById(ImpostorId), nullptr)));
                         ImGui::Text(const_cast<char*>(ImpostorName.c_str()));
                     }
-                    ImGui::Text("Flashlight Mode: %s", (options.GetBool(app::BoolOptionNames__Enum::UseFlashlight) ? "On" : "Off"));
-                    ImGui::Text("Show Names: %s", (options.GetBool(app::BoolOptionNames__Enum::ShowCrewmateNames) ? "On" : "Off"));
+                    ImGui::Text(i18n::Tr("Flashlight Mode: %s"), (options.GetBool(app::BoolOptionNames__Enum::UseFlashlight) ? i18n::Tr("On") : i18n::Tr("Off")));
+                    ImGui::Text(i18n::Tr("Show Names: %s"), (options.GetBool(app::BoolOptionNames__Enum::ShowCrewmateNames) ? i18n::Tr("On") : i18n::Tr("Off")));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Vent Uses: %d", options.GetInt(app::Int32OptionNames__Enum::CrewmateVentUses));
-                    ImGui::Text("Duration in Vent: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::CrewmateTimeInVent, 1.0F));
+                    ImGui::Text(i18n::Tr("Max Vent Uses: %d"), options.GetInt(app::Int32OptionNames__Enum::CrewmateVentUses));
+                    ImGui::Text(i18n::Tr("Duration in Vent: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::CrewmateTimeInVent, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Hiding Time: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::EscapeTime, 1.0F));
-                    ImGui::Text("Final Hiding Time: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::FinalEscapeTime, 1.0F));
-                    ImGui::Text("Final Seeker Speed: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::SeekerFinalSpeed, 1.0F));
+                    ImGui::Text(i18n::Tr("Hiding Time: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::EscapeTime, 1.0F));
+                    ImGui::Text(i18n::Tr("Final Hiding Time: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::FinalEscapeTime, 1.0F));
+                    ImGui::Text(i18n::Tr("Final Seeker Speed: %.2f s"), options.GetFloat(app::FloatOptionNames__Enum::SeekerFinalSpeed, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
 
-                    ImGui::Text("Hider Flashlight Size: % .2fx", options.GetFloat(app::FloatOptionNames__Enum::CrewmateFlashlightSize, 1.0F));
-                    ImGui::Text("Seeker Flashlight Size: % .2fx", options.GetFloat(app::FloatOptionNames__Enum::ImpostorFlashlightSize, 1.0F));
-                    ImGui::Text("Final Hide Seeker Map: %s", (options.GetBool(app::BoolOptionNames__Enum::SeekerFinalMap) ? "On" : "Off"));
-                    ImGui::Text("Final Hide Pings: %s", (options.GetBool(app::BoolOptionNames__Enum::SeekerPings) ? "On" : "Off"));
-                    ImGui::Text("Ping Interval: % .2f s", options.GetFloat(app::FloatOptionNames__Enum::MaxPingTime, 1.0F));
+                    ImGui::Text(i18n::Tr("Hider Flashlight Size: % .2fx"), options.GetFloat(app::FloatOptionNames__Enum::CrewmateFlashlightSize, 1.0F));
+                    ImGui::Text(i18n::Tr("Seeker Flashlight Size: % .2fx"), options.GetFloat(app::FloatOptionNames__Enum::ImpostorFlashlightSize, 1.0F));
+                    ImGui::Text(i18n::Tr("Final Hide Seeker Map: %s"), (options.GetBool(app::BoolOptionNames__Enum::SeekerFinalMap) ? i18n::Tr("On") : i18n::Tr("Off")));
+                    ImGui::Text(i18n::Tr("Final Hide Pings: %s"), (options.GetBool(app::BoolOptionNames__Enum::SeekerPings) ? i18n::Tr("On") : i18n::Tr("Off")));
+                    ImGui::Text(i18n::Tr("Ping Interval: % .2f s"), options.GetFloat(app::FloatOptionNames__Enum::MaxPingTime, 1.0F));
                 }
             }
             else CloseOtherGroups(Groups::General);

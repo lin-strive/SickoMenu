@@ -171,6 +171,8 @@
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release_Version|x64'">
       </PrecompiledHeaderFile>
     </ClCompile>
+    <ClCompile Include="i18n\Localization.cpp" />
+    <ClInclude Include="i18n\Localization.h" />
     <ClCompile Include="framework\pch-il2cpp.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug_Version|x64'">Create</PrecompiledHeader>

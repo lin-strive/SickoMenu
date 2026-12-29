@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "sabotage_tab.h"
 #include "utility.h"
 #include "gui-helpers.hpp"
@@ -113,7 +114,7 @@ namespace SabotageTab {
 
         ImGui::NewLine();
         if (State.DisableSabotages)
-            ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Sabotages have been disabled. Nothing can be sabotaged.");
+            ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Sabotages have been disabled. Nothing can be sabotaged."));
         //i skidded some code from https://github.com/scp222thj/MalumMenu/
 
         if (AnimatedButton("Sabotage All")) {

@@ -356,3 +356,8 @@ MigrationBackup/
 
 # gitparams.h is used for github workflow (we don't need to push it)
 gitparams.h
+# Local translation checkpoints and review report
+/locales/.translation-cache.json
+/i18n-report.md
+__pycache__/
+/i18n-scan.json

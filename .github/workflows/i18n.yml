@@ -1,0 +1,107 @@
+name: 同步正式版与简体中文
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: i18n-release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      release: ${{ steps.latest.outputs.release }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api repos/g0aty/SickoMenu/releases/latest --jq '.tag_name')
+          [[ "$tag" =~ ^v[0-9][0-9A-Za-z._-]*$ ]]
+          git check-ref-format "refs/tags/$tag"
+          if [[ "$tag" != "$(cat locales/upstream.txt)" ]]; then
+            echo "release=$tag" >> "$GITHUB_OUTPUT"
+          fi
+
+  sync:
+    needs: check
+    if: needs.check.outputs.release != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      TAG: ${{ needs.check.outputs.release }}
+      BASE: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: candidate
+      - id: merge
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          branch="i18n/$TAG"
+          if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+            echo "远端分支已存在，请检查对应 PR 或手动恢复。" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          mkdir "$RUNNER_TEMP/trusted"
+          cp scripts/*.py "$RUNNER_TEMP/trusted/"
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --no-tags https://github.com/g0aty/SickoMenu.git "refs/tags/$TAG"
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then exit 0; fi
+          git switch -c "$branch"
+          if ! git merge --no-edit --no-ff FETCH_HEAD; then
+            echo "同步 $TAG 失败，冲突文件见运行日志。未推送。" >> "$GITHUB_STEP_SUMMARY"
+            git diff --name-only --diff-filter=U
+            exit 1
+          fi
+          # Reject redirected paths and upstream modifications to trusted inputs.
+          if git ls-files --stage | awk '$1=="120000" || $1=="160000" {bad=1} END {exit !bad}'; then
+            echo "发现符号链接或子模块，请人工审核。" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          git diff --exit-code --stat HEAD^1 HEAD -- scripts locales .github/workflows .gitattributes
+          printf '%s\n' "$TAG" > locales/upstream.txt
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - if: steps.merge.outputs.ready == 'true'
+        env:
+          ENABLE_AI: ${{ vars.I18N_ENABLE_AI }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_API_KEY: ${{ vars.I18N_ENABLE_AI == 'true' && secrets.OPENAI_API_KEY || '' }}
+        run: |
+          set -euo pipefail
+          flags=()
+          if [[ "$ENABLE_AI" == true ]]; then flags+=(--ai); fi
+          python3 -E -s "$RUNNER_TEMP/trusted/sync_translations.py" --root candidate --mark "${flags[@]}"
+      - if: steps.merge.outputs.ready == 'true'
+        run: |
+          python3 -E -s "$RUNNER_TEMP/trusted/validate_translations.py" --root candidate
+          head -n 3 candidate/i18n-report.md >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.merge.outputs.ready == 'true'
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -u -- gui events user hooks locales
+          git commit -m "i18n: 同步 $TAG 并更新语言包"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/i18n/$TAG"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base "$BASE" --head "i18n/$TAG" \
+            --title "同步上游 $TAG 与简体中文" --body-file i18n-report.md

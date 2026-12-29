@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "gui-helpers.hpp"
 #include "keybinds.h"
 #include "state.hpp"
@@ -8,6 +9,22 @@
 #include "DirectX.h"
 
 using namespace ImGui;
+
+static bool MatchesSearch(const char* label) {
+	auto lower = [](std::string value) {
+		for (char& c : value)
+			if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
+		return value;
+	};
+	const auto query = lower(State.searchQuery);
+	return lower(label).find(query) != std::string::npos ||
+		lower(i18n::Tr(label)).find(query) != std::string::npos;
+}
+
+static std::string VisibleLabel(const char* label) {
+	std::string text = i18n::Tr(label);
+	return text.substr(0, text.find("##"));
+}
 
 bool CustomListBoxInt(const char* label, int* value, const std::vector<const char*> list, float width, ImVec4 col, ImGuiComboFlags flags, const char* visualLabel) {
 	auto comboLabel = "##" + std::string(label);
@@ -51,13 +68,13 @@ bool CustomListBoxInt(const char* label, int* value, const std::vector<const cha
 	SameLine(0, spacing);
 	//noobuild by gdjkhp
 	if (col.x == 0 && col.y == 0 && col.z == 0 && col.w == 0) {
-		std::string trueLabel = visualLabel == "" ? label : visualLabel;
-		if (State.searchQuery == "" || trueLabel.find(strToLower(State.searchQuery)))
-			Text(trueLabel.c_str());
+		std::string trueLabel = *visualLabel ? visualLabel : label;
+		if (State.searchQuery == "" || MatchesSearch(trueLabel.c_str()))
+			Text("%s", VisibleLabel(trueLabel.c_str()).c_str());
 		else
-			TextDisabled(trueLabel.c_str());
+			TextDisabled("%s", VisibleLabel(trueLabel.c_str()).c_str());
 	}
-	else TextColored(col, visualLabel == "" ? label : visualLabel);
+	else TextColored(col, "%s", VisibleLabel(*visualLabel ? visualLabel : label).c_str());
 
 	return response;
 }
@@ -110,15 +127,15 @@ bool CustomListBoxIntColored(const char* label, int* value, const std::vector<co
 	}
 	SameLine(0, spacing);
 	//noobuild by gdjkhp
-	if (col.x == 0 && col.y == 0 && col.z == 0 && col.w == 0) Text(visualLabel == "" ? label : visualLabel);
-	else TextColored(col, visualLabel == "" ? label : visualLabel);
+	if (col.x == 0 && col.y == 0 && col.z == 0 && col.w == 0) Text("%s", VisibleLabel(*visualLabel ? visualLabel : label).c_str());
+	else TextColored(col, "%s", VisibleLabel(*visualLabel ? visualLabel : label).c_str());
 
 	return response;
 }
 
 bool CustomListBoxIntMultiple(const char* label, std::vector<std::pair<const char*, bool>>* list, float width, bool resetButton, ImGuiComboFlags flags) {
 	auto comboLabel = "##" + std::string(label);
-	auto buttonLabel = "Reset##" + std::string(label);
+	auto buttonLabel = std::string(i18n::Tr("Reset")) + "###Reset##" + label;
 	ImGuiStyle& style = GetStyle();
 	float spacing = style.ItemInnerSpacing.x;
 	PushItemWidth(width);
@@ -131,11 +148,11 @@ bool CustomListBoxIntMultiple(const char* label, std::vector<std::pair<const cha
 	std::string preview;
 	if (countSelected > 0) {
 		char buf[32] = { 0 };
-		sprintf_s(buf, "%zu item(s) selected", countSelected);
+		sprintf_s(buf, i18n::Tr("%zu item(s) selected"), countSelected);
 		preview = buf;
 	}
 	else
-		preview = label;
+		preview = VisibleLabel(label);
 	bool response = BeginCombo(comboLabel.c_str(), preview.c_str(), flags);
 	if (response) {
 		response = false;
@@ -172,7 +189,7 @@ bool CustomListBoxPlayerSelectionMultiple(const char* label, std::array<std::pai
 	if (!IsInGame()) return false; // works only ingame
 
 	auto comboLabel = "##" + std::string(label);
-	auto buttonLabel = "Reset##" + std::string(label);
+	auto buttonLabel = std::string(i18n::Tr("Reset")) + "###Reset##" + label;
 	ImGuiStyle& style = GetStyle();
 	float spacing = style.ItemInnerSpacing.x;
 	PushItemWidth(width);
@@ -185,11 +202,11 @@ bool CustomListBoxPlayerSelectionMultiple(const char* label, std::array<std::pai
 	std::string preview;
 	if (countSelected > 0) {
 		char buf[32] = { 0 };
-		sprintf_s(buf, "%zu player(s) selected", countSelected);
+		sprintf_s(buf, i18n::Tr("%zu player(s) selected"), countSelected);
 		preview = buf;
 	}
 	else
-		preview = label;
+		preview = VisibleLabel(label);
 	bool response = BeginCombo(comboLabel.c_str(), preview.c_str(), flags);
 	if (response) {
 		response = false;
@@ -396,7 +413,7 @@ bool SliderChrono(const char* label, void* p_data, const void* p_min, const void
 		liveColor,
 		radius * State.RoundingRadiusMultiplier);
 	SameLine(0.0f * State.dpiScale, 18.f * State.dpiScale);
-	Text("Live");
+	Text(i18n::Tr("Live"));
 
 
 	IMGUI_TEST_ENGINE_ITEM_INFO(id, label, window->DC.ItemFlags);
@@ -408,7 +425,7 @@ bool HotKey(uint8_t& key)
 {
 	Text("[ %s ]", KeyBinds::ToString(key));
 
-	if (IsItemHovered()) SetTooltip("Press any key while clicking on the keybind to change it, ESC to reset");
+	if (IsItemHovered()) SetTooltip(i18n::Tr("Press any key while clicking on the keybind to change it, ESC to reset"));
 
 	if (!ImGui::IsMouseDown(ImGuiMouseButton_Left) || !IsItemHovered())
 		return false;
@@ -635,10 +652,10 @@ bool ToggleButton(const char* str_id, bool* v) {
 		SameLine();
 
 		if (State.searchQuery == "" ||
-			strToLower((std::string)str_id).find(strToLower(State.searchQuery)) != std::string::npos)
-			Text(str_id);
+			MatchesSearch(str_id))
+			Text("%s", i18n::Tr(str_id));
 		else
-			TextDisabled(str_id);
+			TextDisabled("%s", i18n::Tr(str_id));
 
 		return result;
 	}
@@ -692,10 +709,10 @@ bool ToggleButton(const char* str_id, bool* v) {
 	SameLine();
 
 	if (State.searchQuery == "" ||
-		strToLower((std::string)str_id).find(strToLower(State.searchQuery)) != std::string::npos)
-		Text(str_id);
+		MatchesSearch(str_id))
+		Text("%s", i18n::Tr(str_id));
 	else
-		TextDisabled(str_id);
+		TextDisabled("%s", i18n::Tr(str_id));
 
 	return clicked;
 }
@@ -892,6 +909,8 @@ struct PulseAnimState {
 };
 
 bool AnimatedButton(const char* label, bool isAffectedBySearch, const ImVec2& size) {
+	const char* original = label;
+	label = i18n::Label(original);
 	if (State.DisableAnimations) return ImGui::Button(label, size);
 	ImGuiWindow* window = ImGui::GetCurrentWindow();
 	if (window->SkipItems)
@@ -950,7 +969,7 @@ bool AnimatedButton(const char* label, bool isAffectedBySearch, const ImVec2& si
 
 
 	if (!isAffectedBySearch || State.searchQuery == "" ||
-		strToLower((std::string)label).find(strToLower(State.searchQuery)) != std::string::npos) {
+		MatchesSearch(original)) {
 		RenderText(text_pos, label, label_end);
 	}
 	else {

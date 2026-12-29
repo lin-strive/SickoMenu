@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "_events.h"
 #include "utility.h"
 
@@ -11,15 +12,15 @@ void DisconnectEvent::Output() {
 		ImGui::Text(("(" + GetColorName(source.colorId) + ")").c_str());
 	}
 	ImGui::SameLine();
-	ImGui::Text("has left the game");
+	ImGui::Text(i18n::Tr("has left the game"));
 	ImGui::SameLine();
-	ImGui::Text("[%s ago]", std::format("{:%OM:%OS}", (std::chrono::system_clock::now() - this->timestamp)).c_str());
+	ImGui::Text(i18n::Tr("[%s ago]"), std::format("{:%OM:%OS}", (std::chrono::system_clock::now() - this->timestamp)).c_str());
 }
 
 void DisconnectEvent::ColoredEventOutput() {
 	ImGui::Text("[");
 	ImGui::SameLine();
-	ImGui::TextColored(ImVec4(1.f, 1.f, 1.f, 1.f), "DISCONNECT");
+	ImGui::TextColored(ImVec4(1.f, 1.f, 1.f, 1.f), i18n::Tr("DISCONNECT"));
 	ImGui::SameLine();
 	ImGui::Text("]");
 }

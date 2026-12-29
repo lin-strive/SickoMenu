@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "_events.h"
 #include "utility.h"
 
@@ -23,7 +24,7 @@ void ShapeShiftEvent::Output() {
 		}
 		ImGui::SameLine();
 	}
-	ImGui::Text("[%s ago]", std::format("{:%OM:%OS}", (std::chrono::system_clock::now() - this->timestamp)).c_str());
+	ImGui::Text(i18n::Tr("[%s ago]"), std::format("{:%OM:%OS}", (std::chrono::system_clock::now() - this->timestamp)).c_str());
 }
 
 void ShapeShiftEvent::ColoredEventOutput() {

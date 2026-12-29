@@ -86,6 +86,7 @@ void Settings::Load() {
         JSON_TRYGET("UnlockCosmetics", this->UnlockCosmetics);
         JSON_TRYGET("AllowActivatingCompletedCosmicubes", this->AllowActivatingCompletedCosmicubes);
         JSON_TRYGET("GameFPS", this->GameFPS);
+        this->ChineseUI = j.contains("ChineseUI") && j["ChineseUI"] == true;
         JSON_TRYGET("KeybindsWhileChatting", this->KeybindsWhileChatting);
         JSON_TRYGET("SpoofLevel", this->SpoofLevel);
         JSON_TRYGET("FakeLevel", this->FakeLevel);
@@ -817,6 +818,7 @@ void Settings::Save() {
                 { "UnlockCosmetics", this->UnlockCosmetics },
                 { "AllowActivatingCompletedCosmicubes", this->AllowActivatingCompletedCosmicubes },
                 { "GameFPS", this->GameFPS },
+                { "ChineseUI", this->ChineseUI },
                 { "KeybindsWhileChatting", this->KeybindsWhileChatting },
                 { "SpoofLevel", this->SpoofLevel },
                 { "FakeLevel", this->FakeLevel },

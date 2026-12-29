@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "menu.hpp"
 #include "imgui/imgui.h"
 #include "tabs/about_tab.h"
@@ -285,7 +286,7 @@ namespace Menu {
 
 	std::string ToLower(const std::string& str) {
 		std::string lowerStr = str;
-		std::transform(lowerStr.begin(), lowerStr.end(), lowerStr.begin(), ::tolower);
+		std::transform(lowerStr.begin(), lowerStr.end(), lowerStr.begin(), [](unsigned char c) { return c < 128 ? std::tolower(c) : c; });
 		return lowerStr;
 	}
 
@@ -358,19 +359,20 @@ namespace Menu {
 #ifdef _DEBUG
 				if (category.first == "Debug" && !State.showDebugTab) continue;
 #endif
-				if (ToLower(entry.Name).find(lowerQuery) != std::string::npos) {
+				if (ToLower(entry.Name).find(lowerQuery) != std::string::npos ||
+					std::string(i18n::Tr(entry.Name.c_str())).find(State.searchQuery) != std::string::npos) {
 					searchResults.push_back({ category.first, entry.SubGroup });
 					break;
 				}
 			}
 		}
 		ImGui::TextColored(ImVec4(0.f, 0.f, 0.f, 0.f), "space");
-		if (searchResults.size() == 0) BoldText("No results.");
+		if (searchResults.size() == 0) BoldText(i18n::Tr("No results."));
 		else {
-			BoldText(("Search Result" + std::string(searchResults.size() == 1 ? "" : "s")).c_str());
+			BoldText(searchResults.size() == 1 ? i18n::Tr("Search Result") : i18n::Tr("Search Results"));
 			for (auto& [tabName, subGroup] : searchResults) {
 				std::string label = /*subGroup.empty() ? */tabName/* : (tabName + " > " + subGroup)*/;
-				if (ImGui::Selectable((label + "##searchresult").c_str())) {
+				if (ImGui::Selectable((std::string(i18n::Tr(label.c_str())) + "###searchresult-" + label).c_str())) {
 					Tabs selectedTab = CategoryNameToTab(tabName);
 					if (IsTabUsable(selectedTab)) {
 						CloseAllOtherTabs(selectedTab);
@@ -474,7 +476,7 @@ namespace Menu {
 			ImGui::BeginChild("###SickoMenu", ImVec2(90 * State.dpiScale, 0), true, ImGuiWindowFlags_NoBackground);
 			// Search field
 			ImGui::SetNextItemWidth(70 * State.dpiScale); // Adjust the width of the input box
-			if (InputStringWithHint("##Search", "Search...", &State.searchQuery)/* && State.AprilFoolsMode*/) {
+			if (InputStringWithHint("##Search", i18n::Tr("Search..."), &State.searchQuery)/* && State.AprilFoolsMode*/) {
 				/*if (ToLower(searchQuery) == StrRev("nosduh")) {
 					State.AprilFoolsMode = !State.AprilFoolsMode;
 					if (!State.AprilFoolsMode) State.DiddyPartyMode = false;
@@ -488,44 +490,44 @@ namespace Menu {
 				State.searchQuery = "";
 			}
 
-			if (ImGui::Selectable("About", openAbout)) {
+			if (ImGui::Selectable(i18n::Label("About"), openAbout)) {
 				CloseAllOtherTabs(Tabs::About);
 			}
-			if (ImGui::Selectable("Settings", openSettings)) {
+			if (ImGui::Selectable(i18n::Label("Settings"), openSettings)) {
 				CloseAllOtherTabs(Tabs::Settings);
 			}
-			if (ImGui::Selectable("Game", openGame)) {
+			if (ImGui::Selectable(i18n::Label("Game"), openGame)) {
 				CloseAllOtherTabs(Tabs::Game);
 			}
-			if (ImGui::Selectable("Self", openSelf)) {
+			if (ImGui::Selectable(i18n::Label("Self"), openSelf)) {
 				CloseAllOtherTabs(Tabs::Self);
 			}
-			if (ImGui::Selectable("Radar", openRadar)) {
+			if (ImGui::Selectable(i18n::Label("Radar"), openRadar)) {
 				CloseAllOtherTabs(Tabs::Radar);
 			}
-			if (ImGui::Selectable("Replay", openReplay)) {
+			if (ImGui::Selectable(i18n::Label("Replay"), openReplay)) {
 				CloseAllOtherTabs(Tabs::Replay);
 			}
-			if (ImGui::Selectable("ESP", openEsp)) {
+			if (ImGui::Selectable(i18n::Label("ESP"), openEsp)) {
 				CloseAllOtherTabs(Tabs::Esp);
 			}
-			if ((IsInGame() || IsInLobby()) && ImGui::Selectable("Players", openPlayers)) {
+			if ((IsInGame() || IsInLobby()) && ImGui::Selectable(i18n::Label("Players"), openPlayers)) {
 				CloseAllOtherTabs(Tabs::Players);
 			}
-			if (((IsInGame() && GetPlayerData(*Game::pLocalPlayer)->fields.Tasks != NULL) || (IsInLobby() && IsHost())) && ImGui::Selectable("Tasks", openTasks)) {
+			if (((IsInGame() && GetPlayerData(*Game::pLocalPlayer)->fields.Tasks != NULL) || (IsInLobby() && IsHost())) && ImGui::Selectable(i18n::Label("Tasks"), openTasks)) {
 				CloseAllOtherTabs(Tabs::Tasks);
 			}
-			if (IsInGame() && ShipStatus__TypeInfo->static_fields->Instance != NULL && ImGui::Selectable("Sabotage", openSabotage)) {
+			if (IsInGame() && ShipStatus__TypeInfo->static_fields->Instance != NULL && ImGui::Selectable(i18n::Label("Sabotage"), openSabotage)) {
 				CloseAllOtherTabs(Tabs::Sabotage);
 			}
-			if ((IsInGame() && !State.mapDoors.empty()) && ImGui::Selectable("Doors", openDoors)) {
+			if ((IsInGame() && !State.mapDoors.empty()) && ImGui::Selectable(i18n::Label("Doors"), openDoors)) {
 				CloseAllOtherTabs(Tabs::Doors);
 			}
-			if (IsHost() && ImGui::Selectable("Host", openHost)) {
+			if (IsHost() && ImGui::Selectable(i18n::Label("Host"), openHost)) {
 				CloseAllOtherTabs(Tabs::Host);
 			}
 #ifdef _DEBUG
-			if (State.showDebugTab && ImGui::Selectable("Debug", openDebug)) {
+			if (State.showDebugTab && ImGui::Selectable(i18n::Label("Debug"), openDebug)) {
 				CloseAllOtherTabs(Tabs::Debug);
 			}
 #endif
@@ -555,14 +557,14 @@ namespace Menu {
 				ImGui::SetCursorPos(ImVec2(ImGui::GetWindowWidth() - 90 * State.dpiScale,
 					ImGui::GetWindowHeight() - 65 * State.dpiScale));
 				if (!panicKeybind) {
-					ImGui::TextColored(PanicCol, "No Panic");
-					ImGui::TextColored(PanicCol, "Keybind!");
+					ImGui::TextColored(PanicCol, i18n::Tr("No Panic"));
+					ImGui::TextColored(PanicCol, i18n::Tr("Keybind!"));
 				}
 				else {
 					ImGui::TextColored(PanicCol, ("Press " + (std::string)KeyBinds::ToString(State.KeyBinds.Toggle_Sicko)).c_str());
 					ImGui::TextColored(PanicCol, ("to re-enable!"));
 				}
-				ImGui::TextColored(PanicCol, "Continue?");
+				ImGui::TextColored(PanicCol, i18n::Tr("Continue?"));
 				if (ColoredButton(PanicCol, "Yes")) {
 					isPanicWarning = false;
 					State.PanicMode = true;

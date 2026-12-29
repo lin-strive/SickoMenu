@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "esp_tab.h"
 #include "game.h"
 #include "state.hpp"
@@ -22,11 +23,11 @@ namespace EspTab {
 		changed |= ToggleButton("Show Tracer & Text Shadows", &State.ShowEsp_LineTextShadows);
 
 		ImGui::SetNextItemWidth(100.f * State.dpiScale);
-		if (ImGui::InputFloat("Tracer Thickness", &State.ShowEsp_LineThickness))
+		if (ImGui::InputFloat(i18n::Label("Tracer Thickness"), &State.ShowEsp_LineThickness))
 			State.ShowEsp_LineThickness = std::clamp(State.ShowEsp_LineThickness, 1.f, 5.f);
 
 		ImGui::SetNextItemWidth(100.f * State.dpiScale);
-		if (ImGui::InputFloat("Text Size", &State.ShowEsp_TextSize))
+		if (ImGui::InputFloat(i18n::Label("Text Size"), &State.ShowEsp_TextSize))
 			State.ShowEsp_TextSize = std::clamp(State.ShowEsp_TextSize, 1.f, 1.5f);
 
 		ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);

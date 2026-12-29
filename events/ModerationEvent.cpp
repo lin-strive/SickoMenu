@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "_events.h"
 #include "utility.h"
 
@@ -13,13 +14,13 @@ void ModerationEvent::Output() {
 	long long totalSeconds = elapsed.count();
 	long long minutes = totalSeconds / 60;
 	long long seconds = totalSeconds % 60;
-	ImGui::Text("[%02lld:%02lld ago]", minutes, seconds);
+	ImGui::Text(i18n::Tr("[%02lld:%02lld ago]"), minutes, seconds);
 }
 
 void ModerationEvent::ColoredEventOutput() {
 	ImGui::Text("[");
 	ImGui::SameLine();
-	ImGui::TextColored(ImVec4(1.f, 0.65f, 0.f, 1.f), "MOD");
+	ImGui::TextColored(ImVec4(1.f, 0.65f, 0.f, 1.f), i18n::Tr("MOD"));
 	ImGui::SameLine();
 	ImGui::Text("]");
 }

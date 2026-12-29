@@ -1,0 +1,3388 @@
+{
+  "\n\n\n\n\nChat Message": [
+    "gui/tabs/game_tab.cpp:464"
+  ],
+  " (%d Users Blacklisted)": [
+    "gui/tabs/game_tab.cpp:748"
+  ],
+  " (%d Users Whitelisted)": [
+    "gui/tabs/game_tab.cpp:785"
+  ],
+  " (archived)": [
+    "gui/tabs/about_tab.cpp:131"
+  ],
+  " AUM": [
+    "gui/tabs/about_tab.cpp:223"
+  ],
+  " AmongUsMenu": [
+    "gui/tabs/about_tab.cpp:129",
+    "gui/tabs/about_tab.cpp:214"
+  ],
+  " and I couldn't list here.": [
+    "gui/tabs/about_tab.cpp:225"
+  ],
+  " by ": [
+    "gui/tabs/about_tab.cpp:59"
+  ],
+  " for originally creating": [
+    "gui/tabs/about_tab.cpp:212"
+  ],
+  " is a fork of": [
+    "gui/tabs/about_tab.cpp:127"
+  ],
+  " is a powerful utility for Among Us.": [
+    "gui/tabs/about_tab.cpp:67"
+  ],
+  " is free and open-source software.": [
+    "gui/tabs/about_tab.cpp:88"
+  ],
+  " possible!": [
+    "gui/tabs/about_tab.cpp:231"
+  ],
+  " v0idp": [
+    "gui/tabs/about_tab.cpp:210"
+  ],
+  "\"Custom Server Settings\" feature forces all newly created lobbies": [
+    "gui/tabs/settings_tab.cpp:449"
+  ],
+  "\"Reduce Anticheat While Hosting (+25 Mode)\" feature.": [
+    "gui/tabs/settings_tab.cpp:456"
+  ],
+  "%.2f%% Total Tasks Completed": [
+    "gui/tabs/tasks_tab.cpp:300"
+  ],
+  "%zu item(s) selected": [
+    "gui/gui-helpers.cpp:151"
+  ],
+  "%zu player(s) selected": [
+    "gui/gui-helpers.cpp:205"
+  ],
+  "(%d Kills)": [
+    "gui/tabs/host_tab.cpp:722"
+  ],
+  "(Helped in updating to the Fungle release)": [
+    "gui/tabs/about_tab.cpp:206"
+  ],
+  "(Helped with fixing memory leaks and smart pointers)": [
+    "gui/tabs/about_tab.cpp:200"
+  ],
+  "(Helped with some ImGui code for replay system)": [
+    "gui/tabs/about_tab.cpp:194"
+  ],
+  "(Shift + Left Click) to Close Room Door": [
+    "gui/tabs/radar_tab.cpp:30"
+  ],
+  "(Shift/Ctrl + Right Click) to Teleport": [
+    "gui/tabs/self_tab.cpp:720"
+  ],
+  ", go check it out!": [
+    "gui/tabs/about_tab.cpp:133"
+  ],
+  "A preset with that name already exists.": [
+    "gui/tabs/game_tab.cpp:587"
+  ],
+  "AFK - Second Chance": [
+    "gui/tabs/game_tab.cpp:1008"
+  ],
+  "AM String": [
+    "gui/tabs/settings_tab.cpp:662"
+  ],
+  "Abbreviate Role Names": [
+    "gui/tabs/self_tab.cpp:494"
+  ],
+  "Abnormal Animation": [
+    "gui/tabs/game_tab.cpp:832"
+  ],
+  "Abnormal Chat": [
+    "gui/tabs/game_tab.cpp:848"
+  ],
+  "Abnormal Chat Note": [
+    "gui/tabs/game_tab.cpp:828"
+  ],
+  "Abnormal Friend Code": [
+    "gui/tabs/game_tab.cpp:854"
+  ],
+  "Abnormal Meetings/Body Reports": [
+    "gui/tabs/game_tab.cpp:843"
+  ],
+  "Abnormal Murders": [
+    "gui/tabs/game_tab.cpp:836"
+  ],
+  "Abnormal Names": [
+    "gui/tabs/game_tab.cpp:822"
+  ],
+  "Abnormal Player Levels (0 to ignore)": [
+    "gui/tabs/game_tab.cpp:858"
+  ],
+  "Abnormal Sabotages": [
+    "gui/tabs/game_tab.cpp:852"
+  ],
+  "Abnormal Scanner": [
+    "gui/tabs/game_tab.cpp:830"
+  ],
+  "Abnormal Set Color": [
+    "gui/tabs/game_tab.cpp:824"
+  ],
+  "Abnormal Set Cosmetics": [
+    "gui/tabs/game_tab.cpp:826"
+  ],
+  "Abnormal Shapeshift": [
+    "gui/tabs/game_tab.cpp:838"
+  ],
+  "Abnormal Task Completion": [
+    "gui/tabs/game_tab.cpp:850"
+  ],
+  "Abnormal Vanish": [
+    "gui/tabs/game_tab.cpp:840"
+  ],
+  "Abnormal Venting": [
+    "gui/tabs/game_tab.cpp:845"
+  ],
+  "About": [
+    "gui/menu.cpp:493"
+  ],
+  "Action on Detection##smacoverride": [
+    "gui/tabs/game_tab.cpp:686"
+  ],
+  "Activate Mushroom Mixup": [
+    "gui/tabs/sabotage_tab.cpp:225"
+  ],
+  "Add": [
+    "gui/tabs/game_tab.cpp:761",
+    "gui/tabs/game_tab.cpp:1067"
+  ],
+  "Add\n": [
+    "gui/tabs/game_tab.cpp:798"
+  ],
+  "Add (friendcode)##RoleMember": [
+    "gui/tabs/host_tab.cpp:1305"
+  ],
+  "Add Cheaters to Blacklist": [
+    "gui/tabs/game_tab.cpp:737"
+  ],
+  "Add Name": [
+    "gui/tabs/self_tab.cpp:1070"
+  ],
+  "Add Name ": [
+    "gui/tabs/self_tab.cpp:1173"
+  ],
+  "Add Nickname to Name-Checker": [
+    "gui/tabs/players_tab.cpp:867"
+  ],
+  "Add Role": [
+    "gui/tabs/host_tab.cpp:1211"
+  ],
+  "Add Role:": [
+    "gui/tabs/players_tab.cpp:2144"
+  ],
+  "Add Warn": [
+    "gui/tabs/players_tab.cpp:1283",
+    "gui/tabs/players_tab.cpp:1288"
+  ],
+  "Add Word": [
+    "gui/tabs/game_tab.cpp:872"
+  ],
+  "Add Word##StartWord": [
+    "gui/tabs/game_tab.cpp:916"
+  ],
+  "Add to Blacklist": [
+    "gui/tabs/players_tab.cpp:838"
+  ],
+  "Add to Whitelist": [
+    "gui/tabs/players_tab.cpp:850"
+  ],
+  "Add##PlayerRole": [
+    "gui/tabs/players_tab.cpp:2148"
+  ],
+  "All-at-Once": [
+    "gui/tabs/self_tab.cpp:416"
+  ],
+  "Allow Activating Completed Cosmicubes": [
+    "gui/tabs/settings_tab.cpp:284"
+  ],
+  "Allow Activating Keybinds while Chatting": [
+    "gui/tabs/settings_tab.cpp:75"
+  ],
+  "Allow Clicking Through Menu UIs": [
+    "gui/tabs/settings_tab.cpp:79"
+  ],
+  "Allow Ctrl+(C/V) in Chat": [
+    "gui/tabs/self_tab.cpp:333"
+  ],
+  "Allow Everyone to NoClip": [
+    "gui/tabs/game_tab.cpp:205"
+  ],
+  "Allow Player to NoClip": [
+    "gui/tabs/game_tab.cpp:210",
+    "gui/tabs/players_tab.cpp:1555",
+    "gui/tabs/players_tab.cpp:1561"
+  ],
+  "Allow Players Joining with Preferred Colors": [
+    "gui/tabs/host_tab.cpp:656"
+  ],
+  "Allow other mod users to see you're using SickoMenu": [
+    "gui/tabs/settings_tab.cpp:288"
+  ],
+  "Always": [
+    "gui/tabs/host_tab.cpp:365"
+  ],
+  "Always Allow Start Button": [
+    "gui/tabs/host_tab.cpp:479"
+  ],
+  "Always Drain Kill Cooldown": [
+    "gui/tabs/self_tab.cpp:982"
+  ],
+  "Always Move": [
+    "gui/tabs/self_tab.cpp:619"
+  ],
+  "Always Show Menu on Startup": [
+    "gui/tabs/settings_tab.cpp:83"
+  ],
+  "Always show Chat Button": [
+    "gui/tabs/self_tab.cpp:329"
+  ],
+  "AmongUsMenu": [
+    "gui/tabs/about_tab.cpp:135"
+  ],
+  "Animation Speed": [
+    "gui/tabs/settings_tab.cpp:683"
+  ],
+  "Animations other than cameras are client-sided only in Hide n Seek!": [
+    "gui/tabs/tasks_tab.cpp:219"
+  ],
+  "Anti-Exploit": [
+    "gui/tabs/self_tab.cpp:269",
+    "hooks/Vent.cpp:131"
+  ],
+  "Anti-Exploits for Hosts": [
+    "gui/tabs/self_tab.cpp:1273"
+  ],
+  "Anticheat": [
+    "gui/tabs/game_tab.cpp:65"
+  ],
+  "Any animations (other than cameras) are client-sided only!": [
+    "gui/tabs/tasks_tab.cpp:216"
+  ],
+  "Apply": [
+    "gui/tabs/host_tab.cpp:763"
+  ],
+  "Apply##chatpreset": [
+    "gui/tabs/game_tab.cpp:539"
+  ],
+  "Apply##cosmeticpreset": [
+    "gui/tabs/self_tab.cpp:1207"
+  ],
+  "April Fools' Mode": [
+    "gui/tabs/debug_tab.cpp:68"
+  ],
+  "Are you sure that you want to turn it off?": [
+    "gui/tabs/debug_tab.cpp:94"
+  ],
+  "Are you sure that you want to turn it on?": [
+    "gui/tabs/settings_tab.cpp:422"
+  ],
+  "Are you sure you want to enable this?": [
+    "gui/tabs/settings_tab.cpp:461"
+  ],
+  "AstralKitsune": [
+    "gui/tabs/about_tab.cpp:152"
+  ],
+  "Attempt to Ban": [
+    "gui/tabs/players_tab.cpp:803"
+  ],
+  "Attempt to Ban Everyone": [
+    "gui/tabs/game_tab.cpp:301"
+  ],
+  "Attempt to Crash Lobby": [
+    "gui/tabs/game_tab.cpp:959"
+  ],
+  "Attempt to Kick": [
+    "gui/tabs/players_tab.cpp:788"
+  ],
+  "Auto Apply on Host": [
+    "gui/tabs/host_tab.cpp:752"
+  ],
+  "Auto Apply on Join": [
+    "gui/tabs/self_tab.cpp:1199"
+  ],
+  "Auto Kick Slackers": [
+    "gui/tabs/tasks_tab.cpp:13"
+  ],
+  "Auto Open Doors on Use": [
+    "gui/tabs/doors_tab.cpp:157"
+  ],
+  "Auto Rejoin After Game Ending": [
+    "gui/tabs/self_tab.cpp:674"
+  ],
+  "Auto Repair Sabotages": [
+    "gui/tabs/sabotage_tab.cpp:111"
+  ],
+  "Auto Start Game": [
+    "gui/tabs/host_tab.cpp:540"
+  ],
+  "Auto-Exit Due To Low FPS": [
+    "gui/tabs/settings_tab.cpp:197"
+  ],
+  "Auto-Rejoin on Votekick": [
+    "gui/tabs/self_tab.cpp:678"
+  ],
+  "Automatically Set Fake Role": [
+    "gui/tabs/self_tab.cpp:906"
+  ],
+  "Automatically Set Name": [
+    "gui/tabs/settings_tab.cpp:252"
+  ],
+  "BRRP ~ Advanced Options": [
+    "gui/tabs/game_tab.cpp:1042"
+  ],
+  "Background Color": [
+    "gui/tabs/settings_tab.cpp:595"
+  ],
+  "Ban": [
+    "gui/tabs/players_tab.cpp:813"
+  ],
+  "Ban Everyone": [
+    "gui/tabs/game_tab.cpp:992"
+  ],
+  "Ban Repeatedly Rejoining Players": [
+    "gui/tabs/game_tab.cpp:1038"
+  ],
+  "Ban Warned Players": [
+    "gui/tabs/game_tab.cpp:1092"
+  ],
+  "Better Chat Notifications": [
+    "gui/tabs/self_tab.cpp:658"
+  ],
+  "Better Lobby Code Input": [
+    "gui/tabs/self_tab.cpp:662"
+  ],
+  "Better Message Sounds": [
+    "gui/tabs/self_tab.cpp:666"
+  ],
+  "Blacklist": [
+    "gui/tabs/game_tab.cpp:743"
+  ],
+  "Blacklist Repeatedly Rejoining Players": [
+    "gui/tabs/game_tab.cpp:1046"
+  ],
+  "Blocked Names": [
+    "gui/tabs/game_tab.cpp:1061"
+  ],
+  "Blocked Start Words": [
+    "gui/tabs/game_tab.cpp:904"
+  ],
+  "Blocked Words": [
+    "gui/tabs/game_tab.cpp:864"
+  ],
+  "Bold": [
+    "gui/tabs/self_tab.cpp:389",
+    "gui/tabs/self_tab.cpp:1293"
+  ],
+  "Bottom": [
+    "gui/tabs/settings_tab.cpp:691"
+  ],
+  "Bottom to Top": [
+    "gui/tabs/players_tab.cpp:1126"
+  ],
+  "By turning off Safe Mode, you can unlock functions": [
+    "gui/tabs/debug_tab.cpp:85"
+  ],
+  "By turning on Reduce Anticheat While Hosting (+25 Mode),": [
+    "gui/tabs/settings_tab.cpp:414"
+  ],
+  "Bypass Guardian Angel Protections": [
+    "gui/tabs/host_tab.cpp:687",
+    "gui/tabs/self_tab.cpp:923"
+  ],
+  "Bypass Visual Tasks Being Off": [
+    "gui/tabs/tasks_tab.cpp:211"
+  ],
+  "CHEAT": [
+    "events/CheatDetectedEvent.cpp:27"
+  ],
+  "Call Meeting": [
+    "gui/tabs/players_tab.cpp:628",
+    "gui/tabs/players_tab.cpp:634"
+  ],
+  "Cancel": [
+    "gui/tabs/players_tab.cpp:596"
+  ],
+  "Cancel Start Game": [
+    "gui/tabs/settings_tab.cpp:918"
+  ],
+  "Cancel Start of Game": [
+    "gui/tabs/host_tab.cpp:470"
+  ],
+  "Category": [
+    "gui/tabs/game_tab.cpp:725"
+  ],
+  "Center": [
+    "gui/tabs/settings_tab.cpp:696"
+  ],
+  "Change Chat Font": [
+    "gui/tabs/settings_tab.cpp:603"
+  ],
+  "Change cycling interval in Self > Randomizers!": [
+    "gui/tabs/players_tab.cpp:1991"
+  ],
+  "Chat": [
+    "gui/tabs/game_tab.cpp:61"
+  ],
+  "Chat As": [
+    "gui/tabs/players_tab.cpp:2040"
+  ],
+  "Chat Presets": [
+    "gui/tabs/game_tab.cpp:514"
+  ],
+  "Chat Spam Mode": [
+    "gui/tabs/game_tab.cpp:505"
+  ],
+  "Cheat Detected": [
+    "hooks/PlayerControl.cpp:1052"
+  ],
+  "Cheat detected: %s": [
+    "events/CheatDetectedEvent.cpp:19"
+  ],
+  "Check for Updates": [
+    "gui/tabs/about_tab.cpp:74"
+  ],
+  "Chinese unavailable (check font and language pack)": [
+    "gui/tabs/settings_tab.cpp:72"
+  ],
+  "Choose Roles": [
+    "gui/tabs/host_tab.cpp:228"
+  ],
+  "Clean Main Menu": [
+    "gui/tabs/settings_tab.cpp:562"
+  ],
+  "Clear After Meeting": [
+    "gui/tabs/replay_tab.cpp:23"
+  ],
+  "Clear All Data": [
+    "gui/replay.cpp:598",
+    "gui/tabs/host_tab.cpp:1161"
+  ],
+  "Clear All##disabletasks": [
+    "gui/tabs/tasks_tab.cpp:51"
+  ],
+  "Clear Console": [
+    "gui/console.cpp:135"
+  ],
+  "Clear Everyone's Task List": [
+    "gui/tabs/tasks_tab.cpp:155"
+  ],
+  "Clear History": [
+    "gui/tabs/game_tab.cpp:1522"
+  ],
+  "Clear History##lobby": [
+    "gui/tabs/game_tab.cpp:1644"
+  ],
+  "Clear Player": [
+    "gui/tabs/game_tab.cpp:1446"
+  ],
+  "Clear RPC Queues": [
+    "gui/tabs/debug_tab.cpp:39"
+  ],
+  "Clear Stats": [
+    "gui/tabs/debug_tab.cpp:175"
+  ],
+  "Clear Task List": [
+    "gui/tabs/players_tab.cpp:1877"
+  ],
+  "Client Name: %s": [
+    "gui/tabs/game_tab.cpp:1424"
+  ],
+  "Close All Doors": [
+    "gui/tabs/doors_tab.cpp:83",
+    "gui/tabs/settings_tab.cpp:900"
+  ],
+  "Close Current Room Door": [
+    "gui/tabs/settings_tab.cpp:906"
+  ],
+  "Close Room Door": [
+    "gui/tabs/doors_tab.cpp:91"
+  ],
+  "Code": [
+    "gui/tabs/game_tab.cpp:1613"
+  ],
+  "Color": [
+    "gui/tabs/players_tab.cpp:1456"
+  ],
+  "Color ": [
+    "gui/tabs/players_tab.cpp:1484"
+  ],
+  "Colored": [
+    "gui/tabs/self_tab.cpp:405",
+    "gui/tabs/self_tab.cpp:1301"
+  ],
+  "Colors##debug": [
+    "gui/tabs/debug_tab.cpp:159"
+  ],
+  "Combine Presets": [
+    "gui/tabs/game_tab.cpp:615"
+  ],
+  "Combine as New Preset": [
+    "gui/tabs/game_tab.cpp:653"
+  ],
+  "Combined Preset Name": [
+    "gui/tabs/game_tab.cpp:651"
+  ],
+  "Common Tasks": [
+    "gui/tabs/tasks_tab.cpp:68"
+  ],
+  "Complete All Tasks": [
+    "gui/tabs/settings_tab.cpp:912",
+    "gui/tabs/tasks_tab.cpp:170"
+  ],
+  "Complete Everyone's Tasks": [
+    "gui/tabs/tasks_tab.cpp:176"
+  ],
+  "Complete all Tasks": [
+    "gui/tabs/players_tab.cpp:1221"
+  ],
+  "Config Name": [
+    "gui/tabs/settings_tab.cpp:152"
+  ],
+  "Config name not found!": [
+    "gui/tabs/settings_tab.cpp:166"
+  ],
+  "Confirm Ejects: %s": [
+    "gui/tabs/game_tab.cpp:1676"
+  ],
+  "Confirm TempBan": [
+    "gui/tabs/players_tab.cpp:2094"
+  ],
+  "Confuse Now": [
+    "gui/tabs/self_tab.cpp:1100",
+    "gui/tabs/settings_tab.cpp:888"
+  ],
+  "Confuse when:": [
+    "gui/tabs/self_tab.cpp:1142"
+  ],
+  "Confuser": [
+    "gui/tabs/self_tab.cpp:1093",
+    "gui/tabs/self_tab.cpp:1102",
+    "hooks/HudManager.cpp:207",
+    "hooks/HudManager.cpp:537",
+    "hooks/MeetingHud.cpp:115",
+    "hooks/PlayerControl.cpp:1123",
+    "hooks/Vent.cpp:59"
+  ],
+  "Confuser (Randomize Appearance at Will)": [
+    "gui/tabs/self_tab.cpp:1095"
+  ],
+  "Confuser Name Generation": [
+    "gui/tabs/self_tab.cpp:1164"
+  ],
+  "Confuser Name Options": [
+    "gui/tabs/self_tab.cpp:1163"
+  ],
+  "Confuser Name to Delete": [
+    "gui/tabs/self_tab.cpp:1188"
+  ],
+  "Console": [
+    "gui/console.cpp:122",
+    "gui/tabs/game_tab.cpp:161"
+  ],
+  "Continue?": [
+    "gui/menu.cpp:567"
+  ],
+  "Contributors": [
+    "gui/tabs/about_tab.cpp:180"
+  ],
+  "Control Pet": [
+    "gui/tabs/self_tab.cpp:686"
+  ],
+  "Copy": [
+    "gui/tabs/self_tab.cpp:1285"
+  ],
+  "Copy All Data": [
+    "gui/tabs/host_tab.cpp:1149"
+  ],
+  "Copy Friend Code": [
+    "gui/tabs/players_tab.cpp:2066"
+  ],
+  "Copy Info": [
+    "gui/tabs/game_tab.cpp:1433"
+  ],
+  "Copy Lobby Code on Disconnect": [
+    "gui/tabs/self_tab.cpp:640"
+  ],
+  "Copy PUID": [
+    "gui/tabs/players_tab.cpp:2061"
+  ],
+  "Cosmetic Presets": [
+    "gui/tabs/self_tab.cpp:1197"
+  ],
+  "Cosmetics Resetter": [
+    "gui/tabs/players_tab.cpp:1478"
+  ],
+  "Cosmetics Stealer": [
+    "gui/tabs/players_tab.cpp:1449"
+  ],
+  "Countdowns above 5s aren't shown to others!\n(Only you can see them on the button)": [
+    "gui/tabs/host_tab.cpp:493"
+  ],
+  "Create Role:": [
+    "gui/tabs/host_tab.cpp:1206"
+  ],
+  "Credits": [
+    "gui/tabs/about_tab.cpp:44"
+  ],
+  "Crewmate": [
+    "gui/tabs/settings_tab.cpp:709"
+  ],
+  "Crewmate Ghost": [
+    "gui/tabs/settings_tab.cpp:737"
+  ],
+  "Cspace": [
+    "gui/tabs/self_tab.cpp:460",
+    "gui/tabs/self_tab.cpp:1334"
+  ],
+  "Current Roles:": [
+    "gui/tabs/players_tab.cpp:2154"
+  ],
+  "Custom Code": [
+    "gui/tabs/settings_tab.cpp:257"
+  ],
+  "Custom Game Theme": [
+    "gui/tabs/settings_tab.cpp:589"
+  ],
+  "Custom Impostor Amount": [
+    "gui/tabs/host_tab.cpp:438"
+  ],
+  "Custom Name": [
+    "gui/tabs/self_tab.cpp:361"
+  ],
+  "Custom Name Options": [
+    "gui/tabs/self_tab.cpp:375"
+  ],
+  "Custom Name for Everyone": [
+    "gui/tabs/self_tab.cpp:365"
+  ],
+  "Custom Server Settings": [
+    "gui/tabs/settings_tab.cpp:437"
+  ],
+  "Custom names are purely CLIENT-SIDED!": [
+    "gui/tabs/self_tab.cpp:359"
+  ],
+  "Customization": [
+    "gui/tabs/settings_tab.cpp:54"
+  ],
+  "Cycle Color": [
+    "gui/tabs/self_tab.cpp:1025"
+  ],
+  "Cycle Hat": [
+    "gui/tabs/self_tab.cpp:1030"
+  ],
+  "Cycle Name": [
+    "gui/tabs/self_tab.cpp:1019"
+  ],
+  "Cycle Nameplate": [
+    "gui/tabs/self_tab.cpp:1034"
+  ],
+  "Cycle Pet": [
+    "gui/tabs/self_tab.cpp:1047"
+  ],
+  "Cycle Skin": [
+    "gui/tabs/self_tab.cpp:1042"
+  ],
+  "Cycle Timer": [
+    "gui/tabs/self_tab.cpp:1013"
+  ],
+  "Cycle Timer (Host)": [
+    "gui/tabs/self_tab.cpp:1011"
+  ],
+  "Cycle Visor": [
+    "gui/tabs/self_tab.cpp:1037"
+  ],
+  "Cycle in Meeting": [
+    "gui/tabs/self_tab.cpp:1002"
+  ],
+  "Cycler": [
+    "gui/tabs/self_tab.cpp:998"
+  ],
+  "Cycler Name Generation": [
+    "gui/tabs/self_tab.cpp:1061"
+  ],
+  "Cycler Name Options": [
+    "gui/tabs/self_tab.cpp:1060"
+  ],
+  "Cycler Name to Delete": [
+    "gui/tabs/self_tab.cpp:1085"
+  ],
+  "Cycler Options": [
+    "gui/tabs/self_tab.cpp:1016"
+  ],
+  "DISCONNECT": [
+    "events/DisconnectEvent.cpp:23"
+  ],
+  "Dark Game Theme": [
+    "gui/tabs/settings_tab.cpp:584"
+  ],
+  "Dater Names": [
+    "gui/tabs/settings_tab.cpp:774"
+  ],
+  "Days": [
+    "gui/tabs/game_tab.cpp:1238",
+    "gui/tabs/players_tab.cpp:2088"
+  ],
+  "Debug": [
+    "gui/menu.cpp:530"
+  ],
+  "Default action taken when a detection isn't specifically overridden below.": [
+    "gui/tabs/game_tab.cpp:689"
+  ],
+  "Delete": [
+    "gui/tabs/game_tab.cpp:776",
+    "gui/tabs/game_tab.cpp:1083",
+    "gui/tabs/game_tab.cpp:1181",
+    "gui/tabs/players_tab.cpp:1347",
+    "gui/tabs/self_tab.cpp:1087"
+  ],
+  "Delete\n": [
+    "gui/tabs/game_tab.cpp:813"
+  ],
+  "Delete ": [
+    "gui/tabs/self_tab.cpp:1190"
+  ],
+  "Delete Role": [
+    "gui/tabs/host_tab.cpp:1266"
+  ],
+  "Delete##chatpreset": [
+    "gui/tabs/game_tab.cpp:548"
+  ],
+  "Delete##cosmeticpreset": [
+    "gui/tabs/self_tab.cpp:1226"
+  ],
+  "Delete##preset": [
+    "gui/tabs/host_tab.cpp:775"
+  ],
+  "Despawn All Lobbies": [
+    "gui/tabs/host_tab.cpp:1131"
+  ],
+  "Despawn All Maps": [
+    "gui/tabs/host_tab.cpp:1137"
+  ],
+  "Despawn All of Map": [
+    "gui/tabs/host_tab.cpp:1112"
+  ],
+  "Despawn Lobby": [
+    "gui/tabs/host_tab.cpp:1087"
+  ],
+  "Despawn Map": [
+    "gui/tabs/host_tab.cpp:1108"
+  ],
+  "Detect Actions:": [
+    "gui/tabs/game_tab.cpp:817"
+  ],
+  "Detection Mode##badwords": [
+    "gui/tabs/game_tab.cpp:894"
+  ],
+  "Detection Mode##startwords": [
+    "gui/tabs/game_tab.cpp:938"
+  ],
+  "Detective": [
+    "gui/tabs/host_tab.cpp:992",
+    "gui/tabs/self_tab.cpp:953",
+    "gui/tabs/settings_tab.cpp:719"
+  ],
+  "Detective Chance: %d%%": [
+    "gui/tabs/game_tab.cpp:1733"
+  ],
+  "Detective Suspect Limit: %.2f": [
+    "gui/tabs/game_tab.cpp:1734"
+  ],
+  "Developers": [
+    "gui/tabs/about_tab.cpp:143"
+  ],
+  "Disable All Votekicks": [
+    "gui/tabs/host_tab.cpp:508"
+  ],
+  "Disable Animations": [
+    "gui/tabs/settings_tab.cpp:681"
+  ],
+  "Disable Fix Comms": [
+    "gui/tabs/sabotage_tab.cpp:254"
+  ],
+  "Disable Game Ending": [
+    "gui/tabs/host_tab.cpp:593"
+  ],
+  "Disable HUD": [
+    "gui/tabs/self_tab.cpp:288"
+  ],
+  "Disable Kill Animation": [
+    "gui/tabs/self_tab.cpp:560"
+  ],
+  "Disable Lights": [
+    "gui/tabs/sabotage_tab.cpp:238"
+  ],
+  "Disable Lights [Auto Moving Switches]": [
+    "gui/tabs/sabotage_tab.cpp:251"
+  ],
+  "Disable Lobby Music": [
+    "gui/tabs/self_tab.cpp:564"
+  ],
+  "Disable Meetings": [
+    "gui/tabs/host_tab.cpp:502"
+  ],
+  "Disable Menu": [
+    "gui/menu.cpp:540"
+  ],
+  "Disable Role Selection": [
+    "gui/tabs/host_tab.cpp:341"
+  ],
+  "Disable Sabotages": [
+    "gui/tabs/host_tab.cpp:505",
+    "gui/tabs/host_tab.cpp:746",
+    "gui/tabs/sabotage_tab.cpp:102"
+  ],
+  "Disable Shush Animation": [
+    "gui/tabs/self_tab.cpp:682"
+  ],
+  "Disable Tasks": [
+    "gui/tabs/tasks_tab.cpp:48"
+  ],
+  "Disable Venting": [
+    "gui/tabs/game_tab.cpp:231"
+  ],
+  "Disabled tasks won't be assigned next game.": [
+    "gui/tabs/tasks_tab.cpp:49"
+  ],
+  "Do Tasks as Impostor": [
+    "gui/tabs/self_tab.cpp:980"
+  ],
+  "Don't Reset Start State on Join/Leave": [
+    "gui/tabs/host_tab.cpp:497"
+  ],
+  "Donate": [
+    "gui/tabs/about_tab.cpp:78"
+  ],
+  "Doors": [
+    "gui/menu.cpp:523"
+  ],
+  "Drain Hide Timer": [
+    "gui/tabs/tasks_tab.cpp:149"
+  ],
+  "Draw Player Icons": [
+    "gui/tabs/radar_tab.cpp:41",
+    "gui/tabs/replay_tab.cpp:28"
+  ],
+  "Duration in Vent: %.2f s": [
+    "gui/tabs/game_tab.cpp:1797"
+  ],
+  "ERROR: Could not load tasks.": [
+    "gui/tabs/players_tab.cpp:1248"
+  ],
+  "ESP": [
+    "gui/menu.cpp:511"
+  ],
+  "Empty username gets detected by anticheat. This name will be ignored.": [
+    "gui/tabs/settings_tab.cpp:224"
+  ],
+  "Enable AFK Notifications": [
+    "gui/tabs/game_tab.cpp:1005"
+  ],
+  "Enable Anticheat (SMAC)": [
+    "gui/tabs/game_tab.cpp:684"
+  ],
+  "Enable Moderation System": [
+    "gui/tabs/host_tab.cpp:476"
+  ],
+  "Enable Occlusion Culling": [
+    "gui/tabs/debug_tab.cpp:28"
+  ],
+  "Enable Prefix and Suffix": [
+    "gui/tabs/self_tab.cpp:419"
+  ],
+  "Enable Temp-Ban System": [
+    "gui/tabs/game_tab.cpp:1227"
+  ],
+  "Enable WL Notifications": [
+    "gui/tabs/game_tab.cpp:1034"
+  ],
+  "Enable/Disable HUD": [
+    "gui/tabs/settings_tab.cpp:852"
+  ],
+  "End Game": [
+    "gui/tabs/host_tab.cpp:618"
+  ],
+  "End Game (Impostor Win)": [
+    "gui/tabs/host_tab.cpp:731"
+  ],
+  "End Game After Duration": [
+    "gui/tabs/host_tab.cpp:522"
+  ],
+  "End Meeting": [
+    "gui/tabs/game_tab.cpp:425",
+    "gui/tabs/host_tab.cpp:587"
+  ],
+  "Ending Gradient Color": [
+    "gui/tabs/self_tab.cpp:401",
+    "gui/tabs/self_tab.cpp:1299"
+  ],
+  "Engineer": [
+    "gui/tabs/host_tab.cpp:944",
+    "gui/tabs/self_tab.cpp:935",
+    "gui/tabs/settings_tab.cpp:713"
+  ],
+  "Engineer Chance: %d%%": [
+    "gui/tabs/game_tab.cpp:1697"
+  ],
+  "Engineer Duration in Vent: %.2f s": [
+    "gui/tabs/game_tab.cpp:1699"
+  ],
+  "Engineer Vent Cooldown: %.2f s": [
+    "gui/tabs/game_tab.cpp:1698"
+  ],
+  "Event Filter: ": [
+    "gui/console.cpp:126",
+    "gui/replay.cpp:514"
+  ],
+  "Event Types": [
+    "gui/console.cpp:128",
+    "gui/replay.cpp:516"
+  ],
+  "Everyone else who contributed to": [
+    "gui/tabs/about_tab.cpp:221"
+  ],
+  "Exile": [
+    "gui/tabs/players_tab.cpp:1581"
+  ],
+  "Exit Meeting": [
+    "gui/tabs/self_tab.cpp:599"
+  ],
+  "Experiments##debug": [
+    "gui/tabs/debug_tab.cpp:64"
+  ],
+  "Extend Chat Character Limit": [
+    "gui/tabs/self_tab.cpp:582"
+  ],
+  "Extended Notifications": [
+    "gui/tabs/self_tab.cpp:670"
+  ],
+  "Extra Commands": [
+    "gui/tabs/settings_tab.cpp:91"
+  ],
+  "Extra Height": [
+    "gui/tabs/radar_tab.cpp:72"
+  ],
+  "Extra Time": [
+    "gui/tabs/game_tab.cpp:1020"
+  ],
+  "Extra Width": [
+    "gui/tabs/radar_tab.cpp:67"
+  ],
+  "FPS": [
+    "gui/tabs/settings_tab.cpp:191"
+  ],
+  "Fake Alive": [
+    "gui/tabs/self_tab.cpp:713"
+  ],
+  "Fake Cameras In Use": [
+    "gui/tabs/tasks_tab.cpp:294"
+  ],
+  "Fake PSN ID": [
+    "gui/tabs/settings_tab.cpp:363"
+  ],
+  "Fake Tasks:": [
+    "gui/tabs/players_tab.cpp:1237"
+  ],
+  "Fake Xbox ID": [
+    "gui/tabs/settings_tab.cpp:379"
+  ],
+  "False": [
+    "gui/tabs/debug_tab.cpp:141",
+    "gui/tabs/debug_tab.cpp:142"
+  ],
+  "Filter by name, friend code, or PUID": [
+    "gui/tabs/game_tab.cpp:1346"
+  ],
+  "Final Hide Pings: %s": [
+    "gui/tabs/game_tab.cpp:1814"
+  ],
+  "Final Hide Seeker Map: %s": [
+    "gui/tabs/game_tab.cpp:1813"
+  ],
+  "Final Hiding Time: %.2f s": [
+    "gui/tabs/game_tab.cpp:1804"
+  ],
+  "Final Seeker Speed: %.2f s": [
+    "gui/tabs/game_tab.cpp:1805"
+  ],
+  "Firework": [
+    "gui/tabs/host_tab.cpp:628"
+  ],
+  "Flashlight Mode: %s": [
+    "gui/tabs/game_tab.cpp:1789"
+  ],
+  "Font": [
+    "gui/tabs/self_tab.cpp:427",
+    "gui/tabs/self_tab.cpp:1305"
+  ],
+  "For December, SickoMenu now has optional snow animations throughout the month!": [
+    "gui/tabs/about_tab.cpp:119"
+  ],
+  "Force Appear": [
+    "gui/tabs/players_tab.cpp:1793"
+  ],
+  "Force Climb Zipline from:": [
+    "gui/tabs/players_tab.cpp:1125"
+  ],
+  "Force Color": [
+    "gui/tabs/players_tab.cpp:1965"
+  ],
+  "Force Color for Everyone": [
+    "gui/tabs/game_tab.cpp:451",
+    "gui/tabs/host_tab.cpp:632"
+  ],
+  "Force DTLS": [
+    "gui/tabs/settings_tab.cpp:495"
+  ],
+  "Force Level": [
+    "gui/tabs/players_tab.cpp:2189"
+  ],
+  "Force Load Settings": [
+    "gui/tabs/debug_tab.cpp:31"
+  ],
+  "Force Meeting By": [
+    "gui/tabs/players_tab.cpp:1383",
+    "gui/tabs/players_tab.cpp:1392"
+  ],
+  "Force Name": [
+    "gui/tabs/players_tab.cpp:2177"
+  ],
+  "Force Name for Everyone": [
+    "gui/tabs/game_tab.cpp:438",
+    "gui/tabs/host_tab.cpp:661"
+  ],
+  "Force Save Settings": [
+    "gui/tabs/debug_tab.cpp:35"
+  ],
+  "Force SickoChat": [
+    "gui/tabs/players_tab.cpp:2022"
+  ],
+  "Force Start of Game": [
+    "gui/tabs/host_tab.cpp:464"
+  ],
+  "Force Vanish": [
+    "gui/tabs/players_tab.cpp:1782"
+  ],
+  "Freecam": [
+    "gui/tabs/self_tab.cpp:292",
+    "gui/tabs/settings_tab.cpp:858"
+  ],
+  "Friend Code": [
+    "gui/tabs/game_tab.cpp:1236",
+    "gui/tabs/players_tab.cpp:2058",
+    "gui/tabs/settings_tab.cpp:772"
+  ],
+  "Friend Code (For New/Guest Account ONLY)": [
+    "gui/tabs/settings_tab.cpp:324"
+  ],
+  "Friend Code: %s": [
+    "gui/tabs/game_tab.cpp:1426"
+  ],
+  "FriendCode##warn": [
+    "gui/tabs/game_tab.cpp:1207"
+  ],
+  "GDjkhp": [
+    "gui/tabs/about_tab.cpp:144"
+  ],
+  "GUI": [
+    "gui/tabs/settings_tab.cpp:671"
+  ],
+  "Game": [
+    "gui/menu.cpp:499"
+  ],
+  "Game Duration": [
+    "gui/tabs/host_tab.cpp:528"
+  ],
+  "Game Mode": [
+    "gui/tabs/host_tab.cpp:516"
+  ],
+  "Game Starts": [
+    "gui/tabs/self_tab.cpp:1147"
+  ],
+  "General": [
+    "gui/tabs/game_tab.cpp:57",
+    "gui/tabs/settings_tab.cpp:46"
+  ],
+  "Get Current Position": [
+    "gui/tabs/self_tab.cpp:745"
+  ],
+  "GitHub": [
+    "gui/tabs/about_tab.cpp:70"
+  ],
+  "Give Kill Immunity": [
+    "gui/tabs/players_tab.cpp:1160"
+  ],
+  "Give Kill Immunity to Everyone": [
+    "gui/tabs/game_tab.cpp:326"
+  ],
+  "Grace Period (sec)": [
+    "gui/tabs/tasks_tab.cpp:20"
+  ],
+  "Gradient Color 1": [
+    "gui/tabs/settings_tab.cpp:528"
+  ],
+  "Gradient Color 2": [
+    "gui/tabs/settings_tab.cpp:532"
+  ],
+  "Gradient Method": [
+    "gui/tabs/self_tab.cpp:413"
+  ],
+  "Gradient Theme": [
+    "gui/tabs/settings_tab.cpp:537"
+  ],
+  "Guardian Angel": [
+    "gui/tabs/host_tab.cpp:951",
+    "gui/tabs/self_tab.cpp:966",
+    "gui/tabs/settings_tab.cpp:733"
+  ],
+  "Guardian Angel Chance: %d%%": [
+    "gui/tabs/game_tab.cpp:1741"
+  ],
+  "Guardian Angel Protect Cooldown: %.2f s": [
+    "gui/tabs/game_tab.cpp:1742"
+  ],
+  "Guardian Angel Protection Duration: %.2f s": [
+    "gui/tabs/game_tab.cpp:1743"
+  ],
+  "Happy April Fools'!": [
+    "gui/tabs/about_tab.cpp:111"
+  ],
+  "Happy Holidays!": [
+    "gui/tabs/about_tab.cpp:118"
+  ],
+  "HarithGamerPk": [
+    "gui/tabs/about_tab.cpp:164"
+  ],
+  "Hat": [
+    "gui/tabs/players_tab.cpp:1460"
+  ],
+  "Hat ": [
+    "gui/tabs/players_tab.cpp:1489"
+  ],
+  "Hide During Meetings": [
+    "gui/tabs/esp_tab.cpp:35"
+  ],
+  "Hide Mod Stamp": [
+    "gui/tabs/settings_tab.cpp:518"
+  ],
+  "Hide Radar During Meetings": [
+    "gui/tabs/radar_tab.cpp:38"
+  ],
+  "Hide Roles List": [
+    "gui/tabs/host_tab.cpp:361"
+  ],
+  "Hide Watermark": [
+    "gui/tabs/settings_tab.cpp:514"
+  ],
+  "Hide Whitelisted Players' Info": [
+    "gui/tabs/self_tab.cpp:510"
+  ],
+  "Hider Flashlight Size: % .2fx": [
+    "gui/tabs/game_tab.cpp:1811"
+  ],
+  "Hiding Time: %.2f s": [
+    "gui/tabs/game_tab.cpp:1803"
+  ],
+  "History": [
+    "gui/tabs/game_tab.cpp:73"
+  ],
+  "Hold ALT to Teleport Everyone": [
+    "gui/tabs/self_tab.cpp:724"
+  ],
+  "Host": [
+    "gui/menu.cpp:526",
+    "gui/tabs/game_tab.cpp:1614"
+  ],
+  "Host Action": [
+    "gui/tabs/game_tab.cpp:692"
+  ],
+  "Host Override": [
+    "gui/tabs/game_tab.cpp:729"
+  ],
+  "Host Presets": [
+    "gui/tabs/host_tab.cpp:750"
+  ],
+  "Hours": [
+    "gui/tabs/game_tab.cpp:1239",
+    "gui/tabs/players_tab.cpp:2089"
+  ],
+  "However, you NEED to ensure that the lobby host has a reduced": [
+    "gui/tabs/debug_tab.cpp:88"
+  ],
+  "If you don't have access to the pre-release builds channel on our Discord and haven't self-compiled, please report it to our support staff by making a ticket on our Discord server!": [
+    "gui/tabs/about_tab.cpp:93"
+  ],
+  "If you've paid for this menu, demand a refund immediately.": [
+    "gui/tabs/about_tab.cpp:96"
+  ],
+  "Ignore Self (Vent TP)": [
+    "gui/tabs/game_tab.cpp:299"
+  ],
+  "Ignore Self (Zipline)": [
+    "gui/tabs/game_tab.cpp:322"
+  ],
+  "Ignore Unauthorized Despawns": [
+    "gui/tabs/self_tab.cpp:1277"
+  ],
+  "Ignore Whitelist": [
+    "gui/tabs/game_tab.cpp:741"
+  ],
+  "Ignore Whitelisted Players": [
+    "gui/tabs/tasks_tab.cpp:16"
+  ],
+  "Ignore Whitelisted Players [Ban/Kick]": [
+    "gui/tabs/game_tab.cpp:955"
+  ],
+  "Impersonate Everyone To": [
+    "gui/tabs/players_tab.cpp:1507"
+  ],
+  "Impostor": [
+    "gui/tabs/self_tab.cpp:975",
+    "gui/tabs/settings_tab.cpp:723"
+  ],
+  "Impostor Ghost": [
+    "gui/tabs/settings_tab.cpp:731"
+  ],
+  "Impostor: Round-robin": [
+    "gui/tabs/game_tab.cpp:1783"
+  ],
+  "Indent": [
+    "gui/tabs/self_tab.cpp:453",
+    "gui/tabs/self_tab.cpp:1328"
+  ],
+  "Infinite Battery": [
+    "gui/tabs/self_tab.cpp:944"
+  ],
+  "Infinite Emergency Meetings": [
+    "gui/tabs/self_tab.cpp:930"
+  ],
+  "Infinite Mushroom Mixup": [
+    "gui/tabs/sabotage_tab.cpp:261"
+  ],
+  "Infinite Overrules": [
+    "gui/tabs/self_tab.cpp:961"
+  ],
+  "Infinite Shapeshift Duration": [
+    "gui/tabs/self_tab.cpp:992"
+  ],
+  "Infinite Tracking": [
+    "gui/tabs/self_tab.cpp:950"
+  ],
+  "Infinite Vent Time": [
+    "gui/tabs/self_tab.cpp:938"
+  ],
+  "Influencer": [
+    "gui/tabs/host_tab.cpp:1010",
+    "gui/tabs/self_tab.cpp:971",
+    "gui/tabs/settings_tab.cpp:735"
+  ],
+  "Influencer Chance: %d%%": [
+    "gui/tabs/game_tab.cpp:1750"
+  ],
+  "Influencer Message Cooldown: %.2f s": [
+    "gui/tabs/game_tab.cpp:1751"
+  ],
+  "Info": [
+    "gui/tabs/players_tab.cpp:617"
+  ],
+  "Input": [
+    "gui/tabs/self_tab.cpp:1281"
+  ],
+  "Is using Modified Client: %s": [
+    "gui/tabs/game_tab.cpp:1423",
+    "gui/tabs/players_tab.cpp:530"
+  ],
+  "Is using Modified Client: No": [
+    "gui/tabs/players_tab.cpp:576"
+  ],
+  "It aims to improve the game experience for all players!": [
+    "gui/tabs/about_tab.cpp:68"
+  ],
+  "Italics": [
+    "gui/tabs/self_tab.cpp:377",
+    "gui/tabs/self_tab.cpp:1287"
+  ],
+  "Join our Discord!": [
+    "gui/tabs/about_tab.cpp:82"
+  ],
+  "Join the Discord server for support, bug reports, and sneak peeks!": [
+    "gui/tabs/about_tab.cpp:81"
+  ],
+  "Joining Lobby": [
+    "gui/tabs/self_tab.cpp:1143"
+  ],
+  "Judge": [
+    "gui/tabs/host_tab.cpp:1004",
+    "gui/tabs/self_tab.cpp:957",
+    "gui/tabs/settings_tab.cpp:721"
+  ],
+  "KILL": [
+    "events/KillEvent.cpp:44"
+  ],
+  "Keybind!": [
+    "gui/menu.cpp:561"
+  ],
+  "Keybinds": [
+    "gui/tabs/settings_tab.cpp:58"
+  ],
+  "Kick": [
+    "gui/tabs/players_tab.cpp:748"
+  ],
+  "Kick AFK Players": [
+    "hooks/PlayerControl.cpp:902"
+  ],
+  "Kick Everyone": [
+    "gui/tabs/game_tab.cpp:995"
+  ],
+  "Kick Everyone From Vents": [
+    "gui/tabs/game_tab.cpp:421"
+  ],
+  "Kick Warned Players": [
+    "gui/tabs/game_tab.cpp:1089"
+  ],
+  "Kick/Ban Delay": [
+    "gui/tabs/game_tab.cpp:998"
+  ],
+  "Kicks players below task threshold after grace period.": [
+    "gui/tabs/tasks_tab.cpp:18"
+  ],
+  "Kill": [
+    "gui/tabs/players_tab.cpp:688",
+    "gui/tabs/players_tab.cpp:697"
+  ],
+  "Kill All Crewmates": [
+    "gui/tabs/game_tab.cpp:352"
+  ],
+  "Kill All Impostors": [
+    "gui/tabs/game_tab.cpp:363"
+  ],
+  "Kill Cooldown": [
+    "gui/tabs/host_tab.cpp:903",
+    "gui/tabs/host_tab.cpp:1028"
+  ],
+  "Kill Crewmates By": [
+    "gui/tabs/players_tab.cpp:1619"
+  ],
+  "Kill Distance": [
+    "gui/tabs/game_tab.cpp:102"
+  ],
+  "Kill Distance: Long": [
+    "gui/tabs/game_tab.cpp:1685"
+  ],
+  "Kill Distance: Medium": [
+    "gui/tabs/game_tab.cpp:1682"
+  ],
+  "Kill Distance: Other": [
+    "gui/tabs/game_tab.cpp:1688"
+  ],
+  "Kill Distance: Short": [
+    "gui/tabs/game_tab.cpp:1679"
+  ],
+  "Kill Everyone": [
+    "gui/tabs/game_tab.cpp:188"
+  ],
+  "Kill Immunity": [
+    "gui/tabs/game_tab.cpp:341",
+    "gui/tabs/players_tab.cpp:1181",
+    "gui/tabs/players_tab.cpp:1212",
+    "gui/tabs/self_tab.cpp:623",
+    "hooks/PlayerControl.cpp:1012"
+  ],
+  "Kill Impostors By": [
+    "gui/tabs/players_tab.cpp:1645"
+  ],
+  "Kill Other Impostors": [
+    "gui/tabs/self_tab.cpp:976"
+  ],
+  "Kill Reach": [
+    "gui/tabs/self_tab.cpp:978"
+  ],
+  "Kill While Vanished": [
+    "gui/tabs/host_tab.cpp:683",
+    "gui/tabs/self_tab.cpp:920"
+  ],
+  "Killing": [
+    "gui/tabs/self_tab.cpp:1151"
+  ],
+  "Known Cheat Usage": [
+    "gui/tabs/game_tab.cpp:818"
+  ],
+  "KulaGGin": [
+    "gui/tabs/about_tab.cpp:190"
+  ],
+  "Language": [
+    "gui/tabs/settings_tab.cpp:67"
+  ],
+  "Last %d/%d lobbies:": [
+    "gui/tabs/game_tab.cpp:1607"
+  ],
+  "Last 100 players:": [
+    "gui/tabs/game_tab.cpp:1338"
+  ],
+  "Last 4 letters of the lobby code are automatically generated": [
+    "gui/tabs/settings_tab.cpp:452"
+  ],
+  "Lead Developer": [
+    "gui/tabs/about_tab.cpp:138"
+  ],
+  "Leave Game": [
+    "gui/tabs/settings_tab.cpp:846"
+  ],
+  "Left": [
+    "gui/tabs/settings_tab.cpp:696"
+  ],
+  "Left-to-Right": [
+    "gui/tabs/self_tab.cpp:413",
+    "gui/tabs/self_tab.cpp:416"
+  ],
+  "Level": [
+    "gui/tabs/players_tab.cpp:2188",
+    "gui/tabs/settings_tab.cpp:340"
+  ],
+  "Level <=": [
+    "gui/tabs/game_tab.cpp:862"
+  ],
+  "Level >=": [
+    "gui/tabs/game_tab.cpp:861"
+  ],
+  "Level will be detected by anticheat, your level will be between 0 and 100001.": [
+    "gui/tabs/settings_tab.cpp:343"
+  ],
+  "Level: %d": [
+    "gui/tabs/game_tab.cpp:1428",
+    "gui/tabs/players_tab.cpp:544",
+    "gui/tabs/players_tab.cpp:579"
+  ],
+  "Light Mode": [
+    "gui/tabs/settings_tab.cpp:672"
+  ],
+  "List View": [
+    "gui/tabs/game_tab.cpp:92"
+  ],
+  "Live": [
+    "gui/gui-helpers.cpp:416"
+  ],
+  "Load Config": [
+    "gui/tabs/settings_tab.cpp:154"
+  ],
+  "Lobbies to Show": [
+    "gui/tabs/game_tab.cpp:1605"
+  ],
+  "Lobby Age": [
+    "gui/tabs/settings_tab.cpp:778"
+  ],
+  "Lobby Code": [
+    "gui/tabs/settings_tab.cpp:776"
+  ],
+  "Lobby Count: %d": [
+    "gui/tabs/host_tab.cpp:1129"
+  ],
+  "Lobby History": [
+    "gui/tabs/game_tab.cpp:1600"
+  ],
+  "Lobby Host": [
+    "gui/tabs/settings_tab.cpp:760"
+  ],
+  "Localize Role Names": [
+    "gui/tabs/self_tab.cpp:488"
+  ],
+  "Lock Radar Position": [
+    "gui/tabs/radar_tab.cpp:51"
+  ],
+  "Log Hook Debug Messages": [
+    "gui/tabs/debug_tab.cpp:49"
+  ],
+  "Log Unity Debug Messages": [
+    "gui/tabs/debug_tab.cpp:48"
+  ],
+  "Long Tasks": [
+    "gui/tabs/tasks_tab.cpp:74"
+  ],
+  "Luckyheat": [
+    "gui/tabs/about_tab.cpp:156"
+  ],
+  "M4-sicko": [
+    "gui/tabs/about_tab.cpp:176"
+  ],
+  "MOD": [
+    "events/ModerationEvent.cpp:23"
+  ],
+  "Make All Climb Zipline (Bottom to Top)": [
+    "gui/tabs/game_tab.cpp:306"
+  ],
+  "Make All Climb Zipline (Top to Bottom)": [
+    "gui/tabs/game_tab.cpp:313"
+  ],
+  "Make Players Spawn at Random Vents": [
+    "gui/tabs/game_tab.cpp:963"
+  ],
+  "Make Role Abilities Bypass Comms Sabotages": [
+    "gui/tabs/self_tab.cpp:628"
+  ],
+  "Make sure you have downloaded the latest version of SickoMenu from GitHub or our official Discord!": [
+    "gui/tabs/about_tab.cpp:97"
+  ],
+  "Manual Warn": [
+    "gui/tabs/game_tab.cpp:93"
+  ],
+  "Map": [
+    "gui/tabs/host_tab.cpp:811",
+    "gui/tabs/host_tab.cpp:1116"
+  ],
+  "Map Count: %d": [
+    "gui/tabs/host_tab.cpp:1135"
+  ],
+  "Map: %s": [
+    "gui/tabs/tasks_tab.cpp:65"
+  ],
+  "Match Background with Theme": [
+    "gui/tabs/settings_tab.cpp:540"
+  ],
+  "Max Detectives: %d": [
+    "gui/tabs/game_tab.cpp:1732"
+  ],
+  "Max Engineers: %d": [
+    "gui/tabs/game_tab.cpp:1696"
+  ],
+  "Max Guardian Angels: %d": [
+    "gui/tabs/game_tab.cpp:1740"
+  ],
+  "Max Influencers: %d": [
+    "gui/tabs/game_tab.cpp:1749"
+  ],
+  "Max Noisemakers: %d": [
+    "gui/tabs/game_tab.cpp:1714"
+  ],
+  "Max Phantoms: %d": [
+    "gui/tabs/game_tab.cpp:1766"
+  ],
+  "Max Players": [
+    "gui/tabs/host_tab.cpp:453"
+  ],
+  "Max Scientists: %d": [
+    "gui/tabs/game_tab.cpp:1705"
+  ],
+  "Max Shapeshifters: %d": [
+    "gui/tabs/game_tab.cpp:1757"
+  ],
+  "Max Toasts to Show at Once": [
+    "gui/tabs/settings_tab.cpp:701"
+  ],
+  "Max Trackers: %d": [
+    "gui/tabs/game_tab.cpp:1722"
+  ],
+  "Max Vent Uses: %d": [
+    "gui/tabs/game_tab.cpp:1796"
+  ],
+  "Max Vipers: %d": [
+    "gui/tabs/game_tab.cpp:1775"
+  ],
+  "Max Vision": [
+    "gui/tabs/self_tab.cpp:280"
+  ],
+  "Max Warns": [
+    "gui/tabs/game_tab.cpp:1102"
+  ],
+  "Maximum Rejoins": [
+    "gui/tabs/game_tab.cpp:1044"
+  ],
+  "Meeting": [
+    "gui/tabs/self_tab.cpp:1159"
+  ],
+  "Meetings have been disabled.": [
+    "gui/tabs/players_tab.cpp:624"
+  ],
+  "Members:": [
+    "gui/tabs/host_tab.cpp:1301"
+  ],
+  "Menu Scale": [
+    "gui/tabs/settings_tab.cpp:677"
+  ],
+  "Menu Theme Color": [
+    "gui/tabs/settings_tab.cpp:523"
+  ],
+  "Message will be detected by anticheat.": [
+    "gui/tabs/game_tab.cpp:510"
+  ],
+  "Min Time Before Adding": [
+    "gui/tabs/game_tab.cpp:1021"
+  ],
+  "Minimum FPS": [
+    "gui/tabs/settings_tab.cpp:202"
+  ],
+  "Minutes": [
+    "gui/tabs/game_tab.cpp:1240",
+    "gui/tabs/players_tab.cpp:2090"
+  ],
+  "Mod Name: %s": [
+    "gui/tabs/players_tab.cpp:531"
+  ],
+  "Mod Usage": [
+    "gui/tabs/settings_tab.cpp:768"
+  ],
+  "Mod Version: %s": [
+    "gui/tabs/players_tab.cpp:533"
+  ],
+  "Moderation": [
+    "gui/tabs/host_tab.cpp:217",
+    "hooks/Chat.cpp:380",
+    "hooks/Chat.cpp:424",
+    "hooks/Chat.cpp:446",
+    "hooks/Chat.cpp:496"
+  ],
+  "Modify Kill Distance": [
+    "gui/tabs/game_tab.cpp:117"
+  ],
+  "Modify Start Countdown": [
+    "gui/tabs/host_tab.cpp:482"
+  ],
+  "Mog Everyone [Sigma]": [
+    "gui/tabs/game_tab.cpp:979"
+  ],
+  "Mog Player [Sigma]": [
+    "gui/tabs/players_tab.cpp:1024"
+  ],
+  "Move Match Info Guide HUD Button": [
+    "gui/tabs/self_tab.cpp:354"
+  ],
+  "Move While in Vent & Shapeshifting": [
+    "gui/tabs/self_tab.cpp:611"
+  ],
+  "Mspace": [
+    "gui/tabs/self_tab.cpp:465",
+    "gui/tabs/self_tab.cpp:1340"
+  ],
+  "Multiply Speed": [
+    "gui/tabs/game_tab.cpp:113"
+  ],
+  "Murder Loop": [
+    "gui/tabs/players_tab.cpp:1591"
+  ],
+  "NOTE: The developers will NOT be held responsible for this.": [
+    "gui/tabs/debug_tab.cpp:92"
+  ],
+  "Name": [
+    "gui/tabs/players_tab.cpp:1451"
+  ],
+  "Name ": [
+    "gui/tabs/players_tab.cpp:1480"
+  ],
+  "Name Cspace": [
+    "gui/tabs/self_tab.cpp:463",
+    "gui/tabs/self_tab.cpp:1337"
+  ],
+  "Name Indent": [
+    "gui/tabs/self_tab.cpp:458",
+    "gui/tabs/self_tab.cpp:1331"
+  ],
+  "Name Mspace": [
+    "gui/tabs/self_tab.cpp:468",
+    "gui/tabs/self_tab.cpp:1343"
+  ],
+  "Name Prefix": [
+    "gui/tabs/self_tab.cpp:422"
+  ],
+  "Name Size": [
+    "gui/tabs/self_tab.cpp:451",
+    "gui/tabs/self_tab.cpp:1325"
+  ],
+  "Name Suffix": [
+    "gui/tabs/self_tab.cpp:423"
+  ],
+  "Name Voffset": [
+    "gui/tabs/self_tab.cpp:473",
+    "gui/tabs/self_tab.cpp:1349"
+  ],
+  "Name-Checker": [
+    "gui/tabs/settings_tab.cpp:770",
+    "hooks/InnerNetClient.cpp:1054"
+  ],
+  "Name-Checker: %s": [
+    "gui/tabs/game_tab.cpp:1430"
+  ],
+  "Nameplate": [
+    "gui/tabs/players_tab.cpp:1472"
+  ],
+  "Nameplate ": [
+    "gui/tabs/players_tab.cpp:1501"
+  ],
+  "New Friend Code": [
+    "gui/tabs/game_tab.cpp:755"
+  ],
+  "New Friend Code\n": [
+    "gui/tabs/game_tab.cpp:792"
+  ],
+  "New Lines for Prefix and Suffix": [
+    "gui/tabs/self_tab.cpp:420"
+  ],
+  "New Name": [
+    "gui/tabs/self_tab.cpp:1068"
+  ],
+  "New Name ": [
+    "gui/tabs/self_tab.cpp:1171"
+  ],
+  "New Nickname": [
+    "gui/tabs/game_tab.cpp:1065"
+  ],
+  "New Word": [
+    "gui/tabs/game_tab.cpp:870"
+  ],
+  "New Wоrd": [
+    "gui/tabs/game_tab.cpp:914"
+  ],
+  "Nickname to Delete": [
+    "gui/tabs/game_tab.cpp:1081"
+  ],
+  "No": [
+    "gui/menu.cpp:575",
+    "gui/tabs/debug_tab.cpp:101",
+    "gui/tabs/game_tab.cpp:1423",
+    "gui/tabs/players_tab.cpp:530",
+    "gui/tabs/settings_tab.cpp:430",
+    "gui/tabs/settings_tab.cpp:469"
+  ],
+  "No Disconnect Penalties": [
+    "gui/tabs/self_tab.cpp:1266"
+  ],
+  "No Interrogate Cooldown": [
+    "gui/tabs/self_tab.cpp:954"
+  ],
+  "No Kill Cooldown": [
+    "gui/tabs/self_tab.cpp:985"
+  ],
+  "No Ladder/Zipline Cooldown": [
+    "gui/tabs/self_tab.cpp:932"
+  ],
+  "No Panic": [
+    "gui/menu.cpp:560"
+  ],
+  "No Protect Cooldown": [
+    "gui/tabs/self_tab.cpp:967"
+  ],
+  "No Refresh Cooldown": [
+    "gui/tabs/self_tab.cpp:972"
+  ],
+  "No Seeker Animation": [
+    "gui/tabs/self_tab.cpp:648"
+  ],
+  "No Shapeshift Animation": [
+    "gui/tabs/self_tab.cpp:990"
+  ],
+  "No Task Requirement": [
+    "gui/tabs/self_tab.cpp:958"
+  ],
+  "No Tracking Cooldown": [
+    "gui/tabs/self_tab.cpp:948"
+  ],
+  "No Vent Cooldown": [
+    "gui/tabs/self_tab.cpp:936"
+  ],
+  "No Vitals Cooldown": [
+    "gui/tabs/self_tab.cpp:942"
+  ],
+  "No Vote Restrictions While Alive": [
+    "gui/tabs/self_tab.cpp:632"
+  ],
+  "No bad words added!": [
+    "gui/tabs/game_tab.cpp:868"
+  ],
+  "No cosmetic presets saved.": [
+    "gui/tabs/self_tab.cpp:1236"
+  ],
+  "No friend code available for this player.": [
+    "gui/tabs/players_tab.cpp:2132"
+  ],
+  "No lobbies visited yet.": [
+    "gui/tabs/game_tab.cpp:1602"
+  ],
+  "No players are temporarily banned.": [
+    "gui/tabs/game_tab.cpp:1292"
+  ],
+  "No presets saved.": [
+    "gui/tabs/game_tab.cpp:557",
+    "gui/tabs/host_tab.cpp:784"
+  ],
+  "No results.": [
+    "gui/menu.cpp:370"
+  ],
+  "No roles created yet - add some in the Host tab.": [
+    "gui/tabs/players_tab.cpp:2135"
+  ],
+  "No roles created yet.": [
+    "gui/tabs/host_tab.cpp:1249"
+  ],
+  "No start words added!": [
+    "gui/tabs/game_tab.cpp:912"
+  ],
+  "No users in Name-Checker!": [
+    "gui/tabs/game_tab.cpp:1063"
+  ],
+  "No users in blacklist!": [
+    "gui/tabs/game_tab.cpp:745"
+  ],
+  "No users in whitelist!": [
+    "gui/tabs/game_tab.cpp:782"
+  ],
+  "No warned players.": [
+    "gui/tabs/game_tab.cpp:1198"
+  ],
+  "NoClip": [
+    "gui/tabs/self_tab.cpp:644",
+    "gui/tabs/settings_tab.cpp:870"
+  ],
+  "Nobr": [
+    "gui/tabs/self_tab.cpp:393",
+    "gui/tabs/self_tab.cpp:1295"
+  ],
+  "Noisemaker": [
+    "gui/tabs/host_tab.cpp:969",
+    "gui/tabs/settings_tab.cpp:715"
+  ],
+  "Noisemaker Alert Duration: %.2f s": [
+    "gui/tabs/game_tab.cpp:1716"
+  ],
+  "Noisemaker Chance: %d%%": [
+    "gui/tabs/game_tab.cpp:1715"
+  ],
+  "None": [
+    "gui/tabs/game_tab.cpp:1430"
+  ],
+  "Note: Other players cannot see your guest account's friend code in game.": [
+    "gui/tabs/settings_tab.cpp:332"
+  ],
+  "Note: Temporary Ban Features\nWorks as Host Only!": [
+    "gui/tabs/game_tab.cpp:1330"
+  ],
+  "Nothing can be sabotaged.": [
+    "gui/tabs/doors_tab.cpp:80"
+  ],
+  "Notify Warned Player": [
+    "gui/tabs/game_tab.cpp:1095"
+  ],
+  "Num Live Console Events: %d": [
+    "gui/tabs/debug_tab.cpp:135"
+  ],
+  "Num Live Replay Events: %d": [
+    "gui/tabs/debug_tab.cpp:134"
+  ],
+  "Num Walk Points: %d": [
+    "gui/tabs/debug_tab.cpp:133"
+  ],
+  "Off": [
+    "gui/tabs/game_tab.cpp:1661",
+    "gui/tabs/game_tab.cpp:1676",
+    "gui/tabs/game_tab.cpp:1789",
+    "gui/tabs/game_tab.cpp:1790",
+    "gui/tabs/game_tab.cpp:1813",
+    "gui/tabs/game_tab.cpp:1814"
+  ],
+  "Old Ping Text": [
+    "gui/tabs/self_tab.cpp:568"
+  ],
+  "On": [
+    "gui/tabs/game_tab.cpp:1661",
+    "gui/tabs/game_tab.cpp:1676",
+    "gui/tabs/game_tab.cpp:1789",
+    "gui/tabs/game_tab.cpp:1790",
+    "gui/tabs/game_tab.cpp:1813",
+    "gui/tabs/game_tab.cpp:1814"
+  ],
+  "Opacity": [
+    "gui/tabs/settings_tab.cpp:557"
+  ],
+  "Open All Doors": [
+    "gui/tabs/doors_tab.cpp:97"
+  ],
+  "Open Room Door": [
+    "gui/tabs/doors_tab.cpp:105"
+  ],
+  "Options": [
+    "gui/tabs/game_tab.cpp:79"
+  ],
+  "Other Colors": [
+    "gui/tabs/settings_tab.cpp:759"
+  ],
+  "Otherwise, you will get banned from the lobby by the anticheat!": [
+    "gui/tabs/debug_tab.cpp:91"
+  ],
+  "Output": [
+    "gui/tabs/self_tab.cpp:1283"
+  ],
+  "Override the action for a specific detection.": [
+    "gui/tabs/game_tab.cpp:699"
+  ],
+  "PM String": [
+    "gui/tabs/settings_tab.cpp:665"
+  ],
+  "PROTECT": [
+    "events/ProtectPlayerEvent.cpp:31"
+  ],
+  "PSN Platform ID: %llu": [
+    "gui/tabs/players_tab.cpp:570"
+  ],
+  "PUID": [
+    "gui/tabs/players_tab.cpp:2056"
+  ],
+  "PUID: %s": [
+    "gui/tabs/game_tab.cpp:1427"
+  ],
+  "Panic Mode": [
+    "gui/tabs/settings_tab.cpp:840"
+  ],
+  "Panic Warning": [
+    "gui/tabs/settings_tab.cpp:87"
+  ],
+  "Pause Vent Blocking While Venting": [
+    "gui/tabs/game_tab.cpp:236"
+  ],
+  "Permissions for %s:": [
+    "gui/tabs/host_tab.cpp:1278"
+  ],
+  "Pet": [
+    "gui/tabs/players_tab.cpp:1469"
+  ],
+  "Pet ": [
+    "gui/tabs/players_tab.cpp:1498"
+  ],
+  "Phantom": [
+    "gui/tabs/host_tab.cpp:985",
+    "gui/tabs/settings_tab.cpp:727"
+  ],
+  "Phantom Chance: %d%%": [
+    "gui/tabs/game_tab.cpp:1767"
+  ],
+  "Phantom Vanish Cooldown: %.2f s": [
+    "gui/tabs/game_tab.cpp:1768"
+  ],
+  "Phantom Vanish Duration: %.2f s": [
+    "gui/tabs/game_tab.cpp:1769"
+  ],
+  "Pin All Doors": [
+    "gui/tabs/doors_tab.cpp:111"
+  ],
+  "Ping Interval: % .2f s": [
+    "gui/tabs/game_tab.cpp:1815"
+  ],
+  "Platform": [
+    "gui/tabs/settings_tab.cpp:351",
+    "gui/tabs/settings_tab.cpp:766"
+  ],
+  "Platform Filters": [
+    "gui/tabs/game_tab.cpp:1582"
+  ],
+  "Platform Name": [
+    "gui/tabs/settings_tab.cpp:394"
+  ],
+  "Platform Name: %s": [
+    "gui/tabs/players_tab.cpp:568"
+  ],
+  "Platform Spoofing": [
+    "gui/tabs/game_tab.cpp:856"
+  ],
+  "Platform: %s": [
+    "gui/tabs/game_tab.cpp:1429",
+    "gui/tabs/players_tab.cpp:546"
+  ],
+  "Play Medbay Scan Animation": [
+    "gui/tabs/tasks_tab.cpp:281"
+  ],
+  "Play Medbay Scan Animation (Client-sided)": [
+    "gui/tabs/tasks_tab.cpp:268"
+  ],
+  "Play Shields Animation": [
+    "gui/tabs/tasks_tab.cpp:229"
+  ],
+  "Play Shields Animation (Client-sided)": [
+    "gui/tabs/tasks_tab.cpp:223"
+  ],
+  "Play Trash Animation": [
+    "gui/tabs/tasks_tab.cpp:244"
+  ],
+  "Play Trash Animation (Client-sided)": [
+    "gui/tabs/tasks_tab.cpp:238"
+  ],
+  "Play Weapons Animation": [
+    "gui/tabs/tasks_tab.cpp:260"
+  ],
+  "Play Weapons Animation (Client-sided)": [
+    "gui/tabs/tasks_tab.cpp:254"
+  ],
+  "Player": [
+    "gui/tabs/players_tab.cpp:609"
+  ],
+  "Player Colored Dots Next To Names": [
+    "gui/tabs/self_tab.cpp:499"
+  ],
+  "Player Disconnected": [
+    "hooks/InnerNetClient.cpp:1902"
+  ],
+  "Player Exited Vent": [
+    "hooks/Vent.cpp:81"
+  ],
+  "Player Filter: ": [
+    "gui/console.cpp:131",
+    "gui/replay.cpp:519"
+  ],
+  "Player History": [
+    "gui/tabs/game_tab.cpp:1337"
+  ],
+  "Player ID": [
+    "gui/tabs/settings_tab.cpp:762"
+  ],
+  "Player ID: %d": [
+    "gui/tabs/players_tab.cpp:535",
+    "gui/tabs/players_tab.cpp:577"
+  ],
+  "Player Killed": [
+    "hooks/PlayerControl.cpp:1069"
+  ],
+  "Player Level": [
+    "gui/tabs/settings_tab.cpp:764"
+  ],
+  "Player Protected": [
+    "hooks/PlayerControl.cpp:1477"
+  ],
+  "Player Speed": [
+    "gui/tabs/host_tab.cpp:873"
+  ],
+  "Player Speed Multiplier": [
+    "gui/tabs/game_tab.cpp:99"
+  ],
+  "Player Vented": [
+    "hooks/Vent.cpp:54"
+  ],
+  "Player to Delete": [
+    "gui/tabs/game_tab.cpp:774"
+  ],
+  "Player to Delete\n": [
+    "gui/tabs/game_tab.cpp:811"
+  ],
+  "Players": [
+    "gui/console.cpp:133",
+    "gui/menu.cpp:514",
+    "gui/replay.cpp:521"
+  ],
+  "Please wait for the official release to support the latest versions of Among Us!": [
+    "gui/tabs/about_tab.cpp:113"
+  ],
+  "Point System (Only for Hosting)": [
+    "gui/tabs/debug_tab.cpp:67"
+  ],
+  "Preset": [
+    "gui/tabs/game_tab.cpp:530",
+    "gui/tabs/self_tab.cpp:1205"
+  ],
+  "Preset Name": [
+    "gui/tabs/game_tab.cpp:565",
+    "gui/tabs/host_tab.cpp:792"
+  ],
+  "Preset Name##cosmetic": [
+    "gui/tabs/self_tab.cpp:1243"
+  ],
+  "Preset names can't contain spaces to be usable with /cmd (e.g. /rules).": [
+    "gui/tabs/game_tab.cpp:567"
+  ],
+  "Presets to Combine": [
+    "gui/tabs/game_tab.cpp:632"
+  ],
+  "Press any key while clicking on the keybind to change it, ESC to reset": [
+    "gui/gui-helpers.cpp:428"
+  ],
+  "Prevent Attempt to Crash Lobby": [
+    "gui/tabs/self_tab.cpp:1275"
+  ],
+  "Prevent Self-Report": [
+    "gui/tabs/self_tab.cpp:704"
+  ],
+  "Prevent Vent TP Exploit Against Anyone": [
+    "gui/tabs/self_tab.cpp:1276"
+  ],
+  "Profiler##debug": [
+    "gui/tabs/debug_tab.cpp:173"
+  ],
+  "Protect": [
+    "gui/tabs/players_tab.cpp:944",
+    "gui/tabs/players_tab.cpp:952"
+  ],
+  "Protected": [
+    "events/KillEvent.cpp:33"
+  ],
+  "Punish Blacklist": [
+    "gui/tabs/game_tab.cpp:739"
+  ],
+  "RGB": [
+    "gui/tabs/self_tab.cpp:409"
+  ],
+  "RGB Lobby Code": [
+    "gui/tabs/settings_tab.cpp:263"
+  ],
+  "RGB Menu Theme": [
+    "gui/tabs/settings_tab.cpp:544"
+  ],
+  "RGB Method": [
+    "gui/tabs/self_tab.cpp:416"
+  ],
+  "Radar": [
+    "gui/menu.cpp:505"
+  ],
+  "Radar Color": [
+    "gui/tabs/radar_tab.cpp:57"
+  ],
+  "Random Color": [
+    "gui/tabs/game_tab.cpp:133"
+  ],
+  "Random PSN ID": [
+    "gui/tabs/settings_tab.cpp:365"
+  ],
+  "Random Sabotage": [
+    "gui/tabs/sabotage_tab.cpp:142"
+  ],
+  "Random Xbox ID": [
+    "gui/tabs/settings_tab.cpp:381"
+  ],
+  "Randomize Color": [
+    "gui/tabs/players_tab.cpp:1973"
+  ],
+  "Randomize Colors for Everyone": [
+    "gui/tabs/host_tab.cpp:646"
+  ],
+  "Randomize Everyone": [
+    "gui/tabs/self_tab.cpp:1108"
+  ],
+  "Randomize Roles": [
+    "gui/tabs/host_tab.cpp:344"
+  ],
+  "Randomized your outfit as a meeting was called!": [
+    "hooks/MeetingHud.cpp:115"
+  ],
+  "Randomized your outfit as the game started!": [
+    "hooks/HudManager.cpp:537"
+  ],
+  "Randomized your outfit as you entered a vent!": [
+    "hooks/Vent.cpp:59"
+  ],
+  "Randomized your outfit as you joined the lobby!": [
+    "hooks/HudManager.cpp:207"
+  ],
+  "Randomized your outfit as you killed someone!": [
+    "hooks/PlayerControl.cpp:1123"
+  ],
+  "Randomized your outfit!": [
+    "gui/tabs/self_tab.cpp:1102"
+  ],
+  "Randomizers": [
+    "gui/tabs/self_tab.cpp:265"
+  ],
+  "Re-simplify polylines (check console)": [
+    "gui/tabs/debug_tab.cpp:144"
+  ],
+  "Read Ghost Messages": [
+    "gui/tabs/settings_tab.cpp:834"
+  ],
+  "Read Messages by Ghosts": [
+    "gui/tabs/self_tab.cpp:337"
+  ],
+  "Read and Send SickoChat": [
+    "gui/tabs/self_tab.cpp:341"
+  ],
+  "Reason": [
+    "gui/tabs/game_tab.cpp:1208",
+    "gui/tabs/host_tab.cpp:602",
+    "gui/tabs/host_tab.cpp:607",
+    "gui/tabs/host_tab.cpp:612",
+    "gui/tabs/players_tab.cpp:2076"
+  ],
+  "Redirect Votes To": [
+    "gui/tabs/players_tab.cpp:1003"
+  ],
+  "Redirect Votes To:": [
+    "gui/tabs/players_tab.cpp:1002"
+  ],
+  "Reduce Anticheat While Hosting (+25 Mode)": [
+    "gui/tabs/settings_tab.cpp:399"
+  ],
+  "Regular Action": [
+    "gui/tabs/game_tab.cpp:696"
+  ],
+  "Regular Override": [
+    "gui/tabs/game_tab.cpp:733"
+  ],
+  "Relative Teleport": [
+    "gui/tabs/self_tab.cpp:740"
+  ],
+  "Remove": [
+    "gui/tabs/game_tab.cpp:899",
+    "gui/tabs/game_tab.cpp:1148"
+  ],
+  "Remove Kill Immunity": [
+    "gui/tabs/players_tab.cpp:1186"
+  ],
+  "Remove Nickname from Name-Checker": [
+    "gui/tabs/players_tab.cpp:861"
+  ],
+  "Remove from Blacklist": [
+    "gui/tabs/players_tab.cpp:833"
+  ],
+  "Remove from Whitelist": [
+    "gui/tabs/players_tab.cpp:845"
+  ],
+  "Remove##RoleMember": [
+    "gui/tabs/host_tab.cpp:1319"
+  ],
+  "Remove##StartWord": [
+    "gui/tabs/game_tab.cpp:943"
+  ],
+  "Rename Role": [
+    "gui/tabs/host_tab.cpp:1257"
+  ],
+  "Rename##chatpreset": [
+    "gui/tabs/game_tab.cpp:592"
+  ],
+  "Repair All Sabotages": [
+    "gui/tabs/settings_tab.cpp:894"
+  ],
+  "Repair Sabotage": [
+    "gui/tabs/sabotage_tab.cpp:107"
+  ],
+  "Replace Streamer Mode Lobby Code": [
+    "gui/tabs/settings_tab.cpp:259"
+  ],
+  "Replay": [
+    "gui/menu.cpp:508",
+    "gui/replay.cpp:509"
+  ],
+  "Replay Map Color": [
+    "gui/tabs/replay_tab.cpp:33"
+  ],
+  "Replay##debug": [
+    "gui/tabs/debug_tab.cpp:126"
+  ],
+  "ReplayIsLive: %s": [
+    "gui/tabs/debug_tab.cpp:141"
+  ],
+  "ReplayIsPlaying: %s": [
+    "gui/tabs/debug_tab.cpp:142"
+  ],
+  "ReplayMatchCurrent: %s": [
+    "gui/tabs/debug_tab.cpp:139"
+  ],
+  "ReplayMatchLive: %s": [
+    "gui/tabs/debug_tab.cpp:140"
+  ],
+  "ReplayMatchStart: %s": [
+    "gui/tabs/debug_tab.cpp:138"
+  ],
+  "Report Body": [
+    "gui/tabs/players_tab.cpp:656",
+    "gui/tabs/players_tab.cpp:661"
+  ],
+  "Report Body on Murder": [
+    "gui/tabs/self_tab.cpp:699"
+  ],
+  "Report Player": [
+    "gui/tabs/players_tab.cpp:2071"
+  ],
+  "Requirement: Enter Warn Reason.": [
+    "gui/tabs/players_tab.cpp:1322"
+  ],
+  "Reset": [
+    "gui/gui-helpers.cpp:138",
+    "gui/gui-helpers.cpp:192"
+  ],
+  "Reset Appearance": [
+    "gui/tabs/game_tab.cpp:182",
+    "gui/tabs/settings_tab.cpp:882"
+  ],
+  "Reset Everyone": [
+    "gui/tabs/players_tab.cpp:1764"
+  ],
+  "Reset Menu Theme": [
+    "gui/tabs/settings_tab.cpp:548"
+  ],
+  "Reset Other Colors": [
+    "gui/tabs/settings_tab.cpp:782"
+  ],
+  "Reset Role Colors": [
+    "gui/tabs/settings_tab.cpp:739"
+  ],
+  "Resist Attempt to Ban": [
+    "gui/tabs/self_tab.cpp:1270"
+  ],
+  "Resist Targeted Sabotages (Non-Host)": [
+    "gui/tabs/self_tab.cpp:1267"
+  ],
+  "Resist Unauthorized Teleports": [
+    "gui/tabs/self_tab.cpp:1268"
+  ],
+  "Resist Unauthorized Ziplines": [
+    "gui/tabs/self_tab.cpp:1269"
+  ],
+  "Resist Votekicks Against Self": [
+    "gui/tabs/self_tab.cpp:1274"
+  ],
+  "Reveal Anonymous Votes": [
+    "gui/tabs/self_tab.cpp:529"
+  ],
+  "Reveal Roles": [
+    "gui/tabs/self_tab.cpp:483"
+  ],
+  "Reveal Votes": [
+    "gui/tabs/self_tab.cpp:525"
+  ],
+  "Reycko": [
+    "gui/tabs/about_tab.cpp:148"
+  ],
+  "Right": [
+    "gui/tabs/settings_tab.cpp:696"
+  ],
+  "Right Click to Teleport": [
+    "gui/tabs/radar_tab.cpp:27"
+  ],
+  "Rizz Up Everyone [Skibidi]": [
+    "gui/tabs/game_tab.cpp:984"
+  ],
+  "Rizz Up Player [Skibidi]": [
+    "gui/tabs/players_tab.cpp:1036"
+  ],
+  "Role Colors": [
+    "gui/tabs/settings_tab.cpp:708"
+  ],
+  "Role will not be assigned due to role assignment limits.": [
+    "gui/tabs/host_tab.cpp:422",
+    "gui/tabs/host_tab.cpp:427"
+  ],
+  "Roles": [
+    "gui/tabs/host_tab.cpp:1190",
+    "gui/tabs/self_tab.cpp:261"
+  ],
+  "Rotate": [
+    "gui/tabs/self_tab.cpp:474",
+    "gui/tabs/self_tab.cpp:1352"
+  ],
+  "Rotation Angle": [
+    "gui/tabs/self_tab.cpp:479",
+    "gui/tabs/self_tab.cpp:1355"
+  ],
+  "Rotation Radius": [
+    "gui/tabs/self_tab.cpp:734"
+  ],
+  "Rounding Radius Multiplier": [
+    "gui/tabs/settings_tab.cpp:686"
+  ],
+  "SC Message": [
+    "gui/tabs/players_tab.cpp:2027"
+  ],
+  "Sabotage": [
+    "gui/menu.cpp:520"
+  ],
+  "Sabotage All": [
+    "gui/tabs/sabotage_tab.cpp:120"
+  ],
+  "Sabotage Comms": [
+    "gui/tabs/sabotage_tab.cpp:229"
+  ],
+  "Sabotage Crash Course": [
+    "gui/tabs/sabotage_tab.cpp:215"
+  ],
+  "Sabotage Lights": [
+    "gui/tabs/sabotage_tab.cpp:200"
+  ],
+  "Sabotage Oxygen": [
+    "gui/tabs/sabotage_tab.cpp:220"
+  ],
+  "Sabotage Reactor": [
+    "gui/tabs/sabotage_tab.cpp:205"
+  ],
+  "Sabotage Seismic Stabilizers": [
+    "gui/tabs/sabotage_tab.cpp:210"
+  ],
+  "Sabotages have been disabled.": [
+    "gui/tabs/doors_tab.cpp:79"
+  ],
+  "Sabotages have been disabled. Nothing can be sabotaged.": [
+    "gui/tabs/sabotage_tab.cpp:117"
+  ],
+  "Safe Mode": [
+    "gui/tabs/debug_tab.cpp:74"
+  ],
+  "Save Config": [
+    "gui/tabs/settings_tab.cpp:161"
+  ],
+  "Save Current##chatpreset": [
+    "gui/tabs/game_tab.cpp:569"
+  ],
+  "Save Current##cosmeticpreset": [
+    "gui/tabs/self_tab.cpp:1245"
+  ],
+  "Save Current##preset": [
+    "gui/tabs/host_tab.cpp:794"
+  ],
+  "Scale": [
+    "gui/tabs/self_tab.cpp:313"
+  ],
+  "Scan Everyone": [
+    "gui/tabs/game_tab.cpp:407"
+  ],
+  "Scientist": [
+    "gui/tabs/host_tab.cpp:937",
+    "gui/tabs/self_tab.cpp:941",
+    "gui/tabs/settings_tab.cpp:711"
+  ],
+  "Scientist Battery Duration: %.2f s": [
+    "gui/tabs/game_tab.cpp:1708"
+  ],
+  "Scientist Chance: %d%%": [
+    "gui/tabs/game_tab.cpp:1706"
+  ],
+  "Scientist Vitals Cooldown: %.2f s": [
+    "gui/tabs/game_tab.cpp:1707"
+  ],
+  "Scroll to Zoom / Shift + Scroll to Change Freecam Speed": [
+    "gui/tabs/self_tab.cpp:315"
+  ],
+  "Scrollable Lobby List": [
+    "gui/tabs/self_tab.cpp:520"
+  ],
+  "Search": [
+    "gui/tabs/game_tab.cpp:1344"
+  ],
+  "Search Result": [
+    "gui/menu.cpp:372"
+  ],
+  "Search Results": [
+    "gui/menu.cpp:372"
+  ],
+  "Search...": [
+    "gui/menu.cpp:479"
+  ],
+  "Seconds": [
+    "gui/tabs/game_tab.cpp:1241",
+    "gui/tabs/players_tab.cpp:2091",
+    "gui/tabs/replay_tab.cpp:21"
+  ],
+  "See Ghosts": [
+    "gui/tabs/self_tab.cpp:534"
+  ],
+  "See Kill Cooldown": [
+    "gui/tabs/self_tab.cpp:551"
+  ],
+  "See Phantoms": [
+    "gui/tabs/self_tab.cpp:538"
+  ],
+  "See Players In Vents": [
+    "gui/tabs/self_tab.cpp:542"
+  ],
+  "See Protections": [
+    "gui/tabs/self_tab.cpp:546"
+  ],
+  "See Through Disguises": [
+    "gui/tabs/self_tab.cpp:555"
+  ],
+  "Seeker Flashlight Size: % .2fx": [
+    "gui/tabs/game_tab.cpp:1812"
+  ],
+  "Select Color": [
+    "gui/tabs/host_tab.cpp:624"
+  ],
+  "Select Role": [
+    "gui/tabs/players_tab.cpp:1895",
+    "gui/tabs/players_tab.cpp:1914",
+    "gui/tabs/self_tab.cpp:800"
+  ],
+  "Select Role:": [
+    "gui/tabs/host_tab.cpp:1233"
+  ],
+  "Select TempBan": [
+    "gui/tabs/game_tab.cpp:1318"
+  ],
+  "Self": [
+    "gui/menu.cpp:502"
+  ],
+  "Self-Report": [
+    "gui/tabs/players_tab.cpp:1401",
+    "gui/tabs/players_tab.cpp:1410"
+  ],
+  "Send": [
+    "gui/tabs/game_tab.cpp:470",
+    "gui/tabs/host_tab.cpp:1174"
+  ],
+  "Send Blank Chat As": [
+    "gui/tabs/players_tab.cpp:1366"
+  ],
+  "Send SickoChat": [
+    "gui/tabs/game_tab.cpp:480"
+  ],
+  "Send SickoChat messages in regular chat by typing \"/sc [message]\"!": [
+    "gui/tabs/self_tab.cpp:344"
+  ],
+  "Server IP": [
+    "gui/tabs/settings_tab.cpp:481",
+    "gui/tabs/settings_tab.cpp:780"
+  ],
+  "Server Port": [
+    "gui/tabs/settings_tab.cpp:486"
+  ],
+  "Server-sided Custom Name": [
+    "gui/tabs/self_tab.cpp:370"
+  ],
+  "Server-sided Rotation": [
+    "gui/tabs/self_tab.cpp:731"
+  ],
+  "Set Color": [
+    "gui/tabs/game_tab.cpp:140"
+  ],
+  "Set Color for Everyone": [
+    "gui/tabs/game_tab.cpp:444",
+    "gui/tabs/host_tab.cpp:637"
+  ],
+  "Set Fake Role": [
+    "gui/tabs/self_tab.cpp:899"
+  ],
+  "Set Impostor Role": [
+    "gui/tabs/host_tab.cpp:726"
+  ],
+  "Set Name": [
+    "gui/tabs/settings_tab.cpp:244"
+  ],
+  "Set Name for Everyone": [
+    "gui/tabs/game_tab.cpp:431"
+  ],
+  "Set Rank": [
+    "gui/tabs/host_tab.cpp:1243"
+  ],
+  "Set Role": [
+    "gui/tabs/players_tab.cpp:1904",
+    "gui/tabs/players_tab.cpp:1917",
+    "gui/tabs/self_tab.cpp:809"
+  ],
+  "Set Scanner": [
+    "gui/tabs/players_tab.cpp:1943"
+  ],
+  "Set as Account Name": [
+    "gui/tabs/settings_tab.cpp:236"
+  ],
+  "Set for Everyone": [
+    "gui/tabs/self_tab.cpp:817"
+  ],
+  "Setting Tasks": [
+    "gui/tabs/game_tab.cpp:834"
+  ],
+  "Settings": [
+    "gui/menu.cpp:496",
+    "gui/tabs/host_tab.cpp:199"
+  ],
+  "Shapeshift To": [
+    "gui/tabs/players_tab.cpp:892",
+    "gui/tabs/players_tab.cpp:923"
+  ],
+  "Shapeshifter": [
+    "gui/tabs/host_tab.cpp:960",
+    "gui/tabs/self_tab.cpp:989",
+    "gui/tabs/settings_tab.cpp:725"
+  ],
+  "Shapeshifter Chance: %d%%": [
+    "gui/tabs/game_tab.cpp:1758"
+  ],
+  "Shapeshifter Shift Cooldown: %.2f s": [
+    "gui/tabs/game_tab.cpp:1759"
+  ],
+  "Shapeshifter Shift Duration: %.2f s": [
+    "gui/tabs/game_tab.cpp:1760"
+  ],
+  "Shift Everyone To": [
+    "gui/tabs/players_tab.cpp:1728"
+  ],
+  "Short Tasks": [
+    "gui/tabs/tasks_tab.cpp:71"
+  ],
+  "Show Border": [
+    "gui/tabs/radar_tab.cpp:54"
+  ],
+  "Show Boxes": [
+    "gui/tabs/esp_tab.cpp:37"
+  ],
+  "Show Chat Cooldown": [
+    "gui/tabs/self_tab.cpp:578"
+  ],
+  "Show Console Events as Toasts": [
+    "gui/tabs/game_tab.cpp:165"
+  ],
+  "Show Crewmates": [
+    "gui/tabs/esp_tab.cpp:43"
+  ],
+  "Show Dead Bodies": [
+    "gui/tabs/esp_tab.cpp:19",
+    "gui/tabs/radar_tab.cpp:21"
+  ],
+  "Show Debug Tab": [
+    "gui/tabs/settings_tab.cpp:210"
+  ],
+  "Show Distances": [
+    "gui/tabs/esp_tab.cpp:39"
+  ],
+  "Show ESP": [
+    "gui/tabs/esp_tab.cpp:15"
+  ],
+  "Show Example Toast": [
+    "gui/tabs/debug_tab.cpp:52"
+  ],
+  "Show Example Toast (Long Message)": [
+    "gui/tabs/debug_tab.cpp:57"
+  ],
+  "Show FPS": [
+    "gui/tabs/settings_tab.cpp:616"
+  ],
+  "Show Ghosts": [
+    "gui/tabs/esp_tab.cpp:18",
+    "gui/tabs/radar_tab.cpp:24"
+  ],
+  "Show Host": [
+    "gui/tabs/self_tab.cpp:570"
+  ],
+  "Show Impostors": [
+    "gui/tabs/esp_tab.cpp:45"
+  ],
+  "Show Lobby Info": [
+    "gui/tabs/self_tab.cpp:515"
+  ],
+  "Show Lobby Timer": [
+    "gui/tabs/host_tab.cpp:537"
+  ],
+  "Show More Stars": [
+    "gui/tabs/settings_tab.cpp:566"
+  ],
+  "Show Names: %s": [
+    "gui/tabs/game_tab.cpp:1790"
+  ],
+  "Show Only Last": [
+    "gui/tabs/replay_tab.cpp:16"
+  ],
+  "Show Player Data Notifications": [
+    "gui/tabs/game_tab.cpp:1057"
+  ],
+  "Show Player Info in Lobby": [
+    "gui/tabs/self_tab.cpp:505"
+  ],
+  "Show Players": [
+    "gui/tabs/esp_tab.cpp:17"
+  ],
+  "Show Radar": [
+    "gui/tabs/radar_tab.cpp:13"
+  ],
+  "Show Replay": [
+    "gui/tabs/replay_tab.cpp:13"
+  ],
+  "Show Seconds": [
+    "gui/tabs/settings_tab.cpp:658"
+  ],
+  "Show Shadows While Zoomed": [
+    "gui/tabs/self_tab.cpp:323"
+  ],
+  "Show Time": [
+    "gui/tabs/settings_tab.cpp:620"
+  ],
+  "Show Tracer & Text Shadows": [
+    "gui/tabs/esp_tab.cpp:23"
+  ],
+  "Show Tracers": [
+    "gui/tabs/esp_tab.cpp:38"
+  ],
+  "Show UI Borders": [
+    "gui/tabs/settings_tab.cpp:674"
+  ],
+  "Show Vote Kicks": [
+    "gui/tabs/self_tab.cpp:574"
+  ],
+  "Show/Hide Console": [
+    "gui/tabs/settings_tab.cpp:810"
+  ],
+  "Show/Hide Menu": [
+    "gui/tabs/settings_tab.cpp:804"
+  ],
+  "Show/Hide Next to Ping:": [
+    "gui/tabs/settings_tab.cpp:615"
+  ],
+  "Show/Hide Radar": [
+    "gui/tabs/settings_tab.cpp:816"
+  ],
+  "Show/Hide Replay": [
+    "gui/tabs/settings_tab.cpp:822"
+  ],
+  "SickoMenu Usage": [
+    "gui/tabs/game_tab.cpp:820"
+  ],
+  "Size": [
+    "gui/tabs/self_tab.cpp:446",
+    "gui/tabs/self_tab.cpp:1322"
+  ],
+  "Skin": [
+    "gui/tabs/players_tab.cpp:1463"
+  ],
+  "Skin ": [
+    "gui/tabs/players_tab.cpp:1492"
+  ],
+  "Skip Vote by All": [
+    "gui/tabs/players_tab.cpp:640"
+  ],
+  "Skipped": [
+    "events/CastVoteEvent.cpp:26"
+  ],
+  "Smooth Zoom": [
+    "gui/tabs/self_tab.cpp:319"
+  ],
+  "Snipe Color": [
+    "gui/tabs/game_tab.cpp:157"
+  ],
+  "Snow Animations in Menu": [
+    "gui/tabs/about_tab.cpp:120"
+  ],
+  "Some people who contributed to AUM": [
+    "gui/tabs/about_tab.cpp:189"
+  ],
+  "Spam": [
+    "gui/tabs/game_tab.cpp:493"
+  ],
+  "Spam Climb Zipline": [
+    "gui/tabs/players_tab.cpp:1147"
+  ],
+  "Spam Climb Zipline for Everyone": [
+    "gui/tabs/game_tab.cpp:320"
+  ],
+  "Spam Everyone's Task List": [
+    "gui/tabs/tasks_tab.cpp:161"
+  ],
+  "Spam Moving Platform": [
+    "gui/tabs/host_tab.cpp:582"
+  ],
+  "Spam Report": [
+    "gui/tabs/game_tab.cpp:240"
+  ],
+  "Spam Sabotage Oxygen": [
+    "gui/tabs/sabotage_tab.cpp:258"
+  ],
+  "Spam Sabotage Reactor": [
+    "gui/tabs/sabotage_tab.cpp:256"
+  ],
+  "Spam TP All to Random Vents": [
+    "gui/tabs/game_tab.cpp:295"
+  ],
+  "Spam TP All to Vent": [
+    "gui/tabs/game_tab.cpp:291"
+  ],
+  "Spam Task List": [
+    "gui/tabs/players_tab.cpp:1884"
+  ],
+  "Spam Teleport to Random Vents": [
+    "gui/tabs/players_tab.cpp:1104"
+  ],
+  "Spam Teleport to Vent": [
+    "gui/tabs/players_tab.cpp:1112"
+  ],
+  "Spam by Everyone": [
+    "gui/tabs/game_tab.cpp:500"
+  ],
+  "Spawn Lobby": [
+    "gui/tabs/host_tab.cpp:1083"
+  ],
+  "Spawn Map": [
+    "gui/tabs/host_tab.cpp:1100"
+  ],
+  "Spawn/Despawn": [
+    "gui/tabs/host_tab.cpp:205"
+  ],
+  "Spectate": [
+    "gui/tabs/players_tab.cpp:676"
+  ],
+  "Spectator Mode": [
+    "gui/tabs/host_tab.cpp:534"
+  ],
+  "Speed": [
+    "gui/tabs/self_tab.cpp:298"
+  ],
+  "Spoof Guest Account (Quick Chat ONLY)": [
+    "gui/tabs/settings_tab.cpp:313"
+  ],
+  "Spoof Level": [
+    "gui/tabs/settings_tab.cpp:334"
+  ],
+  "Spoof PSN Platform ID": [
+    "gui/tabs/settings_tab.cpp:356"
+  ],
+  "Spoof Platform": [
+    "gui/tabs/settings_tab.cpp:346"
+  ],
+  "Spoof Platform Name": [
+    "gui/tabs/settings_tab.cpp:387"
+  ],
+  "Spoof Xbox Platform ID": [
+    "gui/tabs/settings_tab.cpp:372"
+  ],
+  "Spoofing": [
+    "gui/tabs/settings_tab.cpp:50"
+  ],
+  "Starry Create Game Menu": [
+    "gui/tabs/settings_tab.cpp:570"
+  ],
+  "Starry Find Game Menu": [
+    "gui/tabs/settings_tab.cpp:574"
+  ],
+  "Start After": [
+    "gui/tabs/host_tab.cpp:544"
+  ],
+  "Start Word to Remove": [
+    "gui/tabs/game_tab.cpp:935"
+  ],
+  "Starting Gradient Color": [
+    "gui/tabs/self_tab.cpp:397",
+    "gui/tabs/self_tab.cpp:1297"
+  ],
+  "Static": [
+    "gui/tabs/self_tab.cpp:413"
+  ],
+  "Steal Data": [
+    "gui/tabs/players_tab.cpp:2050"
+  ],
+  "Stop Chatting As": [
+    "gui/tabs/players_tab.cpp:2034"
+  ],
+  "Stop Level Farm": [
+    "gui/tabs/host_tab.cpp:713"
+  ],
+  "Stop Murder Loop": [
+    "gui/tabs/players_tab.cpp:1595"
+  ],
+  "Stop Scanner": [
+    "gui/tabs/players_tab.cpp:1952"
+  ],
+  "Stop Scanning Everyone": [
+    "gui/tabs/game_tab.cpp:414"
+  ],
+  "Stop Spam Climbing Zipline": [
+    "gui/tabs/players_tab.cpp:1150"
+  ],
+  "Stop Spam Teleport to Random Vents": [
+    "gui/tabs/players_tab.cpp:1108"
+  ],
+  "Stop Spam Teleport to Vent": [
+    "gui/tabs/players_tab.cpp:1117"
+  ],
+  "Stop Spectating": [
+    "gui/tabs/players_tab.cpp:671"
+  ],
+  "Stop Suicide Loop": [
+    "gui/tabs/players_tab.cpp:1610"
+  ],
+  "Stop Whispering To": [
+    "gui/tabs/players_tab.cpp:2002"
+  ],
+  "Strikethrough": [
+    "gui/tabs/self_tab.cpp:385",
+    "gui/tabs/self_tab.cpp:1291"
+  ],
+  "Submit Temp-Ban": [
+    "gui/tabs/game_tab.cpp:1244"
+  ],
+  "Submit Warn": [
+    "gui/tabs/game_tab.cpp:1211"
+  ],
+  "Suicide": [
+    "gui/tabs/players_tab.cpp:1567"
+  ],
+  "Suicide Crewmates": [
+    "gui/tabs/game_tab.cpp:377"
+  ],
+  "Suicide Impostors": [
+    "gui/tabs/game_tab.cpp:390"
+  ],
+  "Suicide Loop": [
+    "gui/tabs/players_tab.cpp:1606"
+  ],
+  "Switch Moving Platform Side": [
+    "gui/tabs/host_tab.cpp:576"
+  ],
+  "TASK": [
+    "events/TaskCompletedEvent.cpp:27"
+  ],
+  "Task Bar Updates: Always": [
+    "gui/tabs/game_tab.cpp:1664"
+  ],
+  "Task Bar Updates: Meetings": [
+    "gui/tabs/game_tab.cpp:1667"
+  ],
+  "Task Bar Updates: Never": [
+    "gui/tabs/game_tab.cpp:1670"
+  ],
+  "Task Bar Updates: Other": [
+    "gui/tabs/game_tab.cpp:1673"
+  ],
+  "Task Completed": [
+    "hooks/PlayerControl.cpp:53"
+  ],
+  "Task Enforcer": [
+    "gui/tabs/tasks_tab.cpp:11",
+    "hooks/InnerNetClient.cpp:789"
+  ],
+  "Task Threshold %": [
+    "gui/tabs/tasks_tab.cpp:19"
+  ],
+  "Tasks": [
+    "gui/menu.cpp:517"
+  ],
+  "Tasks:": [
+    "gui/tabs/players_tab.cpp:1241"
+  ],
+  "Telekill": [
+    "gui/tabs/players_tab.cpp:716",
+    "gui/tabs/players_tab.cpp:731"
+  ],
+  "Teleport All to Random Vents": [
+    "gui/tabs/game_tab.cpp:278"
+  ],
+  "Teleport All to Vent": [
+    "gui/tabs/game_tab.cpp:268"
+  ],
+  "Teleport Everyone To": [
+    "gui/tabs/self_tab.cpp:767"
+  ],
+  "Teleport To": [
+    "gui/tabs/players_tab.cpp:1823",
+    "gui/tabs/self_tab.cpp:754"
+  ],
+  "Teleport To You": [
+    "gui/tabs/players_tab.cpp:1832"
+  ],
+  "Teleport to Random Vent": [
+    "gui/tabs/players_tab.cpp:1084"
+  ],
+  "Teleport to Vent": [
+    "gui/tabs/players_tab.cpp:1073"
+  ],
+  "Temp-Ban System": [
+    "gui/tabs/game_tab.cpp:1230"
+  ],
+  "Temp-Banned Players:": [
+    "gui/tabs/game_tab.cpp:1288"
+  ],
+  "Text Color": [
+    "gui/tabs/settings_tab.cpp:600"
+  ],
+  "Text Editor": [
+    "gui/tabs/self_tab.cpp:273"
+  ],
+  "Text Size": [
+    "gui/tabs/esp_tab.cpp:30"
+  ],
+  "Thank you for making ": [
+    "gui/tabs/about_tab.cpp:227"
+  ],
+  "Thanks to": [
+    "gui/tabs/about_tab.cpp:208"
+  ],
+  "These features are in development and can break at any time.": [
+    "gui/tabs/debug_tab.cpp:65"
+  ],
+  "These permissions apply to everyone, regardless of their role!": [
+    "gui/tabs/host_tab.cpp:1298"
+  ],
+  "This is NOT a real update as the official release is not yet ready.": [
+    "gui/tabs/about_tab.cpp:112"
+  ],
+  "This user is already blacklisted!": [
+    "gui/tabs/game_tab.cpp:757"
+  ],
+  "This user is already whitelisted!": [
+    "gui/tabs/game_tab.cpp:794"
+  ],
+  "This user is blacklisted!": [
+    "gui/tabs/game_tab.cpp:796"
+  ],
+  "This user is whitelisted!": [
+    "gui/tabs/game_tab.cpp:759"
+  ],
+  "Time Before Kick": [
+    "gui/tabs/game_tab.cpp:1018"
+  ],
+  "Time Format": [
+    "gui/tabs/settings_tab.cpp:650"
+  ],
+  "Time Offset (from UTC)": [
+    "gui/tabs/settings_tab.cpp:627"
+  ],
+  "Time Preview: ": [
+    "gui/tabs/settings_tab.cpp:651"
+  ],
+  "Time to Show Toasts For": [
+    "gui/tabs/settings_tab.cpp:705"
+  ],
+  "To find the required IP and port, enable \"Show Lobby Info\"": [
+    "gui/tabs/settings_tab.cpp:458"
+  ],
+  "Toast Notification Alignment:": [
+    "gui/tabs/settings_tab.cpp:688"
+  ],
+  "Toggle Always Show Chat Button": [
+    "gui/tabs/settings_tab.cpp:828"
+  ],
+  "Top": [
+    "gui/tabs/settings_tab.cpp:691"
+  ],
+  "Top to Bottom": [
+    "gui/tabs/players_tab.cpp:1133"
+  ],
+  "Total Warns: %d": [
+    "gui/tabs/players_tab.cpp:1319"
+  ],
+  "Tournaments": [
+    "gui/tabs/host_tab.cpp:211"
+  ],
+  "Tracer Thickness": [
+    "gui/tabs/esp_tab.cpp:26"
+  ],
+  "Tracker": [
+    "gui/tabs/host_tab.cpp:977",
+    "gui/tabs/self_tab.cpp:947",
+    "gui/tabs/settings_tab.cpp:717"
+  ],
+  "Tracker Chance: %d%%": [
+    "gui/tabs/game_tab.cpp:1723"
+  ],
+  "Tracking Cooldown: %.2f s": [
+    "gui/tabs/game_tab.cpp:1724"
+  ],
+  "Tracking Delay: %.2f s": [
+    "gui/tabs/game_tab.cpp:1726"
+  ],
+  "Tracking Duration: %.2f s": [
+    "gui/tabs/game_tab.cpp:1725"
+  ],
+  "Trolling": [
+    "gui/tabs/players_tab.cpp:613"
+  ],
+  "True": [
+    "gui/tabs/debug_tab.cpp:141",
+    "gui/tabs/debug_tab.cpp:142"
+  ],
+  "Turn Everyone Into": [
+    "gui/tabs/players_tab.cpp:1752"
+  ],
+  "Turn Into": [
+    "gui/tabs/players_tab.cpp:906",
+    "gui/tabs/players_tab.cpp:931"
+  ],
+  "Turn into Ghost": [
+    "gui/tabs/players_tab.cpp:1859"
+  ],
+  "Type \"/help\" in chat to see all available commands.": [
+    "gui/tabs/settings_tab.cpp:96"
+  ],
+  "UN83991956": [
+    "gui/tabs/about_tab.cpp:160"
+  ],
+  "Unban": [
+    "gui/tabs/game_tab.cpp:1320"
+  ],
+  "Underline": [
+    "gui/tabs/self_tab.cpp:381",
+    "gui/tabs/self_tab.cpp:1289"
+  ],
+  "Unload DLL": [
+    "gui/tabs/debug_tab.cpp:22"
+  ],
+  "Unlock All Achievements": [
+    "gui/tabs/settings_tab.cpp:280"
+  ],
+  "Unlock Cosmetics": [
+    "gui/tabs/settings_tab.cpp:273"
+  ],
+  "Unlock Kill Button": [
+    "gui/tabs/host_tab.cpp:679",
+    "gui/tabs/self_tab.cpp:916"
+  ],
+  "Unlock Vents": [
+    "gui/tabs/self_tab.cpp:607"
+  ],
+  "Unpin All Doors": [
+    "gui/tabs/doors_tab.cpp:122"
+  ],
+  "Unshift Everyone": [
+    "gui/tabs/players_tab.cpp:1740"
+  ],
+  "Update Player History": [
+    "gui/tabs/game_tab.cpp:1530"
+  ],
+  "Update##chatpreset": [
+    "gui/tabs/game_tab.cpp:543"
+  ],
+  "Update##cosmeticpreset": [
+    "gui/tabs/self_tab.cpp:1211"
+  ],
+  "Update##preset": [
+    "gui/tabs/host_tab.cpp:768"
+  ],
+  "Use 12-Hour Format": [
+    "gui/tabs/settings_tab.cpp:654"
+  ],
+  "Use Custom Friend Code (For New/Guest Account ONLY)": [
+    "gui/tabs/settings_tab.cpp:316"
+  ],
+  "Use Leading Zero for Hours": [
+    "gui/tabs/settings_tab.cpp:656"
+  ],
+  "Use Role Colors Instead of Player Colors": [
+    "gui/tabs/esp_tab.cpp:41"
+  ],
+  "Use the \"Check for Updates\" button to download the latest release!": [
+    "gui/tabs/about_tab.cpp:69"
+  ],
+  "Use these at your own risk.": [
+    "gui/tabs/debug_tab.cpp:66"
+  ],
+  "Username": [
+    "gui/tabs/game_tab.cpp:442",
+    "gui/tabs/host_tab.cpp:664",
+    "gui/tabs/players_tab.cpp:2174",
+    "gui/tabs/settings_tab.cpp:220"
+  ],
+  "Username contains characters blocked by anticheat. This name will be ignored.": [
+    "gui/tabs/settings_tab.cpp:228"
+  ],
+  "Username generation will fall back to word combo as you have no names in the cycler.": [
+    "gui/tabs/self_tab.cpp:1066",
+    "gui/tabs/self_tab.cpp:1169"
+  ],
+  "Username gets detected by anticheat. This name will be ignored.": [
+    "gui/tabs/settings_tab.cpp:230"
+  ],
+  "Username is too long, gets detected by anticheat. This name will be ignored.": [
+    "gui/tabs/settings_tab.cpp:226"
+  ],
+  "Username will be detected by anticheat. This name will be ignored.": [
+    "gui/tabs/self_tab.cpp:1076",
+    "gui/tabs/self_tab.cpp:1179"
+  ],
+  "Utils": [
+    "gui/tabs/game_tab.cpp:69",
+    "gui/tabs/host_tab.cpp:194",
+    "gui/tabs/self_tab.cpp:257"
+  ],
+  "VOTE": [
+    "events/CastVoteEvent.cpp:34"
+  ],
+  "Vent": [
+    "gui/tabs/game_tab.cpp:266",
+    "gui/tabs/players_tab.cpp:1071"
+  ],
+  "Venting": [
+    "gui/tabs/self_tab.cpp:1155"
+  ],
+  "Violations Before Action": [
+    "gui/tabs/game_tab.cpp:908"
+  ],
+  "Viper": [
+    "gui/tabs/host_tab.cpp:998",
+    "gui/tabs/settings_tab.cpp:729"
+  ],
+  "Viper Chance: %d%%": [
+    "gui/tabs/game_tab.cpp:1776"
+  ],
+  "Viper Dissolve Time: %.2f s": [
+    "gui/tabs/game_tab.cpp:1777"
+  ],
+  "Visor": [
+    "gui/tabs/players_tab.cpp:1466"
+  ],
+  "Visor ": [
+    "gui/tabs/players_tab.cpp:1495"
+  ],
+  "Visual Tasks: %s": [
+    "gui/tabs/game_tab.cpp:1661"
+  ],
+  "Visual tasks are turned OFF in this lobby.": [
+    "gui/tabs/tasks_tab.cpp:215"
+  ],
+  "Visuals": [
+    "gui/tabs/self_tab.cpp:253"
+  ],
+  "Voffset": [
+    "gui/tabs/self_tab.cpp:470",
+    "gui/tabs/self_tab.cpp:1346"
+  ],
+  "Vote Off": [
+    "gui/tabs/players_tab.cpp:1809"
+  ],
+  "Votekick": [
+    "gui/tabs/players_tab.cpp:761"
+  ],
+  "Votekick Alert": [
+    "hooks/InnerNetClient.cpp:2202"
+  ],
+  "Wallhack": [
+    "gui/tabs/self_tab.cpp:284"
+  ],
+  "Warn Reason": [
+    "gui/tabs/players_tab.cpp:1321"
+  ],
+  "Warn Reasons:": [
+    "gui/tabs/game_tab.cpp:1162",
+    "gui/tabs/players_tab.cpp:1328"
+  ],
+  "Warn View Mode": [
+    "gui/tabs/game_tab.cpp:1112"
+  ],
+  "Warn-AFK Notifications Time": [
+    "gui/tabs/game_tab.cpp:1024"
+  ],
+  "Warn/Kick By Name-Checker": [
+    "gui/tabs/game_tab.cpp:1053"
+  ],
+  "Warned FriendCodes": [
+    "gui/tabs/game_tab.cpp:1144"
+  ],
+  "Warned Players": [
+    "gui/tabs/game_tab.cpp:1118"
+  ],
+  "Warning": [
+    "gui/tabs/debug_tab.cpp:84",
+    "gui/tabs/settings_tab.cpp:413",
+    "gui/tabs/settings_tab.cpp:448"
+  ],
+  "Welcome": [
+    "gui/tabs/about_tab.cpp:40"
+  ],
+  "Welcome back to ": [
+    "gui/tabs/about_tab.cpp:50"
+  ],
+  "Welcome to ": [
+    "gui/tabs/about_tab.cpp:50"
+  ],
+  "While active, you cannot join other servers or use the": [
+    "gui/tabs/settings_tab.cpp:455"
+  ],
+  "Whisper To": [
+    "gui/tabs/players_tab.cpp:2008"
+  ],
+  "Whitelist": [
+    "gui/tabs/game_tab.cpp:780"
+  ],
+  "Whitelisted Players Only": [
+    "gui/tabs/game_tab.cpp:1030"
+  ],
+  "WhoAboutYT": [
+    "gui/tabs/about_tab.cpp:172"
+  ],
+  "Winter Mode": [
+    "gui/tabs/debug_tab.cpp:69"
+  ],
+  "Word to Remove": [
+    "gui/tabs/game_tab.cpp:891"
+  ],
+  "X Coordinate": [
+    "gui/tabs/self_tab.cpp:736"
+  ],
+  "Xbox Platform ID: %llu": [
+    "gui/tabs/players_tab.cpp:572"
+  ],
+  "Y Coordinate": [
+    "gui/tabs/self_tab.cpp:738"
+  ],
+  "Yes": [
+    "gui/menu.cpp:568",
+    "gui/tabs/debug_tab.cpp:96",
+    "gui/tabs/game_tab.cpp:1423",
+    "gui/tabs/game_tab.cpp:1430",
+    "gui/tabs/players_tab.cpp:530",
+    "gui/tabs/settings_tab.cpp:424",
+    "gui/tabs/settings_tab.cpp:463"
+  ],
+  "You have access to pre-releases, enjoy!": [
+    "gui/tabs/about_tab.cpp:91"
+  ],
+  "You have access to the release candidate, enjoy!": [
+    "gui/tabs/about_tab.cpp:92"
+  ],
+  "Your lobby will now have a reduced anticheat for everyone,": [
+    "gui/tabs/settings_tab.cpp:418"
+  ],
+  "ZamTDS": [
+    "gui/tabs/about_tab.cpp:185"
+  ],
+  "Zoom": [
+    "gui/tabs/self_tab.cpp:300",
+    "gui/tabs/settings_tab.cpp:864"
+  ],
+  "[ VENT": [
+    "events/VentEvent.cpp:25"
+  ],
+  "[%02lld:%02lld ago]": [
+    "events/ModerationEvent.cpp:17"
+  ],
+  "[%s ago]": [
+    "events/CastVoteEvent.cpp:28",
+    "events/CheatDetectedEvent.cpp:21",
+    "events/DisconnectEvent.cpp:17",
+    "events/KillEvent.cpp:38",
+    "events/PhantomEvent.cpp:19",
+    "events/ProtectPlayerEvent.cpp:25",
+    "events/ReportDeadBodyEvent.cpp:33",
+    "events/SabotageEvent.cpp:20",
+    "events/ShapeShiftEvent.cpp:27",
+    "events/TaskCompletedEvent.cpp:21",
+    "events/VentEvent.cpp:21"
+  ],
+  "acer51-doctom": [
+    "gui/tabs/about_tab.cpp:181"
+  ],
+  "and check lobbies in Matchmaking.": [
+    "gui/tabs/settings_tab.cpp:459"
+  ],
+  "anticheat (host authority), so the other functions work.": [
+    "gui/tabs/debug_tab.cpp:89"
+  ],
+  "based on the IP address and port you set.": [
+    "gui/tabs/settings_tab.cpp:453"
+  ],
+  "by the anticheat!": [
+    "gui/tabs/settings_tab.cpp:420"
+  ],
+  "cddjr": [
+    "gui/tabs/about_tab.cpp:202"
+  ],
+  "has left the game": [
+    "events/DisconnectEvent.cpp:15"
+  ],
+  "mad-magician7": [
+    "gui/tabs/about_tab.cpp:168"
+  ],
+  "meaning anyone can perform most actions that are usually detected": [
+    "gui/tabs/settings_tab.cpp:419"
+  ],
+  "or users with the lobby code.": [
+    "gui/tabs/settings_tab.cpp:416"
+  ],
+  "sec": [
+    "gui/tabs/host_tab.cpp:546"
+  ],
+  "sec ": [
+    "gui/tabs/host_tab.cpp:488"
+  ],
+  "that are usually detected by the anticheat.": [
+    "gui/tabs/debug_tab.cpp:86"
+  ],
+  "to use specified Innersloth IP address and port of the server.": [
+    "gui/tabs/settings_tab.cpp:450"
+  ],
+  "tomsa000": [
+    "gui/tabs/about_tab.cpp:196"
+  ],
+  "v0idp": [
+    "gui/tabs/about_tab.cpp:217"
+  ],
+  "your lobby can ONLY be discovered by other users with mods,": [
+    "gui/tabs/settings_tab.cpp:415"
+  ]
+}
