@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "replay_tab.h"
 #include "gui-helpers.hpp"
 #include "state.hpp"
@@ -17,7 +18,7 @@ namespace ReplayTab {
 			State.Save();
 		}
 		ImGui::SameLine();
-		SliderIntV2("Seconds", &State.Replay_LastSecondsValue, 1, 1200, "%d", ImGuiSliderFlags_AlwaysClamp);
+		SliderIntV2(i18n::Label("Seconds"), &State.Replay_LastSecondsValue, 1, 1200, "%d", ImGuiSliderFlags_AlwaysClamp);
 
 		if (ToggleButton("Clear After Meeting", &State.Replay_ClearAfterMeeting))
 		{
@@ -29,7 +30,7 @@ namespace ReplayTab {
 			State.Save();
 		}
 
-		if (ImGui::ColorEdit4("Replay Map Color",
+		if (ImGui::ColorEdit4(i18n::Label("Replay Map Color"),
 			(float*)&State.SelectedReplayMapColor,
 			ImGuiColorEditFlags__OptionsDefault
 			| ImGuiColorEditFlags_NoInputs

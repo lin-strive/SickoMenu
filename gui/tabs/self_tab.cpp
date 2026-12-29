@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "self_tab.h"
 #include "game.h"
 #include "gui-helpers.hpp"
@@ -294,7 +295,7 @@ namespace SelfTab {
             }
 
             ImGui::SameLine(120.f * State.dpiScale);
-            SteppedSliderFloat("Speed", &State.FreeCamSpeed, 0.f, 10.f, 0.1f, "%.2fx", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+            SteppedSliderFloat(i18n::Label("Speed"), &State.FreeCamSpeed, 0.f, 10.f, 0.1f, "%.2fx", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
 
             if (ToggleButton("Zoom", &State.EnableZoom)) {
                 // State.Save();
@@ -309,7 +310,7 @@ namespace SelfTab {
             }
 
             ImGui::SameLine(120.f * State.dpiScale);
-            SteppedSliderFloat("Scale", &State.CameraHeight, 0.5f, 10.0f, 0.5f, "%.2fx", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+            SteppedSliderFloat(i18n::Label("Scale"), &State.CameraHeight, 0.5f, 10.0f, 0.5f, "%.2fx", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
 
             if (ToggleButton("Scroll to Zoom / Shift + Scroll to Change Freecam Speed", &State.EnableZoom_ScrollZoom)) {
                 State.Save();
@@ -340,7 +341,7 @@ namespace SelfTab {
             if (ToggleButton("Read and Send SickoChat", &State.ReadAndSendSickoChat)) {
                 State.Save();
             }
-            if (State.ReadAndSendSickoChat) ImGui::Text("Send SickoChat messages in regular chat by typing \"/sc [message]\"!");
+            if (State.ReadAndSendSickoChat) ImGui::Text(i18n::Tr("Send SickoChat messages in regular chat by typing \"/sc [message]\"!"));
             /*static int framesPassed = 0;
             if (AnimatedButton("Refresh Chat Button")) {
                 State.RefreshChatButton = true;
@@ -355,7 +356,7 @@ namespace SelfTab {
             }
 
             if (/*!IsHost() && */State.SafeMode) {
-                ImGui::Text("Custom names are purely CLIENT-SIDED!");
+                ImGui::Text(i18n::Tr("Custom names are purely CLIENT-SIDED!"));
             }
             if (ToggleButton("Custom Name", &State.CustomName)) {
                 State.Save();
@@ -371,7 +372,7 @@ namespace SelfTab {
                 }
             }
 
-            if (State.CustomName && ImGui::CollapsingHeader("Custom Name Options"))
+            if (State.CustomName && ImGui::CollapsingHeader(i18n::Label("Custom Name Options")))
             {
                 if (ToggleButton("Italics", &State.ItalicName)) {
                     State.Save();
@@ -393,11 +394,11 @@ namespace SelfTab {
                     State.Save();
                 }
 
-                if (ImGui::ColorEdit4("Starting Gradient Color", (float*)&State.NameColor1, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
+                if (ImGui::ColorEdit4(i18n::Label("Starting Gradient Color"), (float*)&State.NameColor1, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
                     State.Save();
                 }
                 ImGui::SameLine();
-                if (ImGui::ColorEdit4("Ending Gradient Color", (float*)&State.NameColor2, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
+                if (ImGui::ColorEdit4(i18n::Label("Ending Gradient Color"), (float*)&State.NameColor2, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview)) {
                     State.Save();
                 }
                 ImGui::SameLine();
@@ -409,17 +410,17 @@ namespace SelfTab {
                     State.Save();
                 }
 
-                if (CustomListBoxInt("Gradient Method", &State.ColorMethod, { "Static", "Left-to-Right" }, 80.f * State.dpiScale))
+                if (CustomListBoxInt("Gradient Method", &State.ColorMethod, { i18n::Label("Static"), i18n::Label("Left-to-Right") }, 80.f * State.dpiScale))
                     State.Save();
                 ImGui::SameLine();
-                if (CustomListBoxInt("RGB Method", &State.RgbMethod, { "All-at-Once", "Left-to-Right" }, 80.f * State.dpiScale))
+                if (CustomListBoxInt("RGB Method", &State.RgbMethod, { i18n::Label("All-at-Once"), i18n::Label("Left-to-Right") }, 80.f * State.dpiScale))
                     State.Save();
 
                 if (ToggleButton("Enable Prefix and Suffix", &State.UsePrefixAndSuffix)) State.Save();
                 if (ToggleButton("New Lines for Prefix and Suffix", &State.PrefixAndSuffixNewLines)) State.Save();
 
-                InputString("Name Prefix", &State.NamePrefix);
-                InputString("Name Suffix", &State.NameSuffix);
+                InputString(i18n::Label("Name Prefix"), &State.NamePrefix);
+                InputString(i18n::Label("Name Suffix"), &State.NameSuffix);
                 if (State.UsePrefixAndSuffix) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("Note: Prefix and/or suffix will be cleared from the ends of the name if it contains them."));
                 if (State.UsePrefixAndSuffix) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("This is done to prevent name overflowing."));
 
@@ -447,35 +448,35 @@ namespace SelfTab {
                 }
 
                 ImGui::SameLine();
-                ImGui::InputFloat("Name Size", &State.NameSize);
+                ImGui::InputFloat(i18n::Label("Name Size"), &State.NameSize);
 
                 if (ToggleButton("Indent", &State.IndentName)) {
                     State.Save();
                 }
 
                 ImGui::SameLine();
-                ImGui::InputFloat("Name Indent", &State.NameIndent);
+                ImGui::InputFloat(i18n::Label("Name Indent"), &State.NameIndent);
 
                 ToggleButton("Cspace", &State.CspaceName);
 
                 ImGui::SameLine();
-                ImGui::InputFloat("Name Cspace", &State.NameCspace);
+                ImGui::InputFloat(i18n::Label("Name Cspace"), &State.NameCspace);
 
                 ToggleButton("Mspace", &State.MspaceName);
 
                 ImGui::SameLine();
-                ImGui::InputFloat("Name Mspace", &State.NameMspace);
+                ImGui::InputFloat(i18n::Label("Name Mspace"), &State.NameMspace);
 
                 ToggleButton("Voffset", &State.VoffsetName);
 
                 ImGui::SameLine();
-                ImGui::InputFloat("Name Voffset", &State.NameVoffset);
+                ImGui::InputFloat(i18n::Label("Name Voffset"), &State.NameVoffset);
                 if (ToggleButton("Rotate", &State.RotateName)) {
                     State.Save();
                 }
 
                 ImGui::SameLine();
-                ImGui::InputFloat("Rotation Angle", &State.NameRotate);
+                ImGui::InputFloat(i18n::Label("Rotation Angle"), &State.NameRotate);
                 ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
             }
 
@@ -730,11 +731,11 @@ namespace SelfTab {
             if (!State.SafeMode && State.RotateEveryone && ToggleButton("Server-sided Rotation", &State.RotateServerSide)) {
                 State.Save();
             }
-            ImGui::InputFloat("Rotation Radius", &State.RotateRadius, 0.0f, 0.0f, "%.2f m");
+            ImGui::InputFloat(i18n::Label("Rotation Radius"), &State.RotateRadius, 0.0f, 0.0f, "%.2f m");
 
-            ImGui::InputFloat("X Coordinate", &State.xCoordinate, 0.0f, 0.0f, "%.4f X");
+            ImGui::InputFloat(i18n::Label("X Coordinate"), &State.xCoordinate, 0.0f, 0.0f, "%.4f X");
 
-            ImGui::InputFloat("Y Coordinate", &State.yCoordinate, 0.0f, 0.0f, "%.4f Y");
+            ImGui::InputFloat(i18n::Label("Y Coordinate"), &State.yCoordinate, 0.0f, 0.0f, "%.4f Y");
 
             if (ToggleButton("Relative Teleport", &State.RelativeTeleport)) {
                 State.Save();
@@ -931,29 +932,29 @@ namespace SelfTab {
             if (ToggleButton("No Ladder/Zipline Cooldown", &State.NoLadderZiplineCooldown)) State.Save();
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-            ImGui::TextColored(State.EngineerColor, "Engineer");
+            ImGui::TextColored(State.EngineerColor, i18n::Tr("Engineer"));
             if (ToggleButton("No Vent Cooldown", &State.Engineer_NoVentCooldown)) State.Save();
             ImGui::SameLine();
             if (ToggleButton("Infinite Vent Time", &State.Engineer_InfiniteVentTime)) State.Save();
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-            ImGui::TextColored(State.ScientistColor, "Scientist");
+            ImGui::TextColored(State.ScientistColor, i18n::Tr("Scientist"));
             if (ToggleButton("No Vitals Cooldown", &State.Scientist_NoVitalsCooldown)) State.Save();
             ImGui::SameLine();
             if (ToggleButton("Infinite Battery", &State.Scientist_InfiniteBattery)) State.Save();
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-            ImGui::TextColored(State.TrackerColor, "Tracker");
+            ImGui::TextColored(State.TrackerColor, i18n::Tr("Tracker"));
             if (ToggleButton("No Tracking Cooldown", &State.Tracker_NoTrackingCooldown)) State.Save();
             ImGui::SameLine();
             if (ToggleButton("Infinite Tracking", &State.Tracker_InfiniteTracking)) State.Save();
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-            ImGui::TextColored(State.DetectiveColor, "Detective");
+            ImGui::TextColored(State.DetectiveColor, i18n::Tr("Detective"));
             if (ToggleButton("No Interrogate Cooldown", &State.Detective_NoInterrogateCooldown)) State.Save();
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-            ImGui::TextColored(State.JudgeColor, "Judge");
+            ImGui::TextColored(State.JudgeColor, i18n::Tr("Judge"));
             if (ToggleButton("No Task Requirement", &State.Judge_NoTaskRequirement)) State.Save();
             if (!State.SafeMode) {
                 ImGui::SameLine();
@@ -962,16 +963,16 @@ namespace SelfTab {
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
             if (IsHost() || !State.SafeMode) {
-                ImGui::TextColored(State.GuardianAngelColor, "Guardian Angel");
+                ImGui::TextColored(State.GuardianAngelColor, i18n::Tr("Guardian Angel"));
                 if (ToggleButton("No Protect Cooldown", &State.GuardianAngel_NoProtectCooldown)) State.Save();
                 ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
             }
 
-            ImGui::TextColored(State.InfluencerColor, "Influencer");
+            ImGui::TextColored(State.InfluencerColor, i18n::Tr("Influencer"));
             if (ToggleButton("No Refresh Cooldown", &State.Influencer_NoRefreshCooldown)) State.Save();
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-            ImGui::TextColored(State.ImpostorColor, "Impostor");
+            ImGui::TextColored(State.ImpostorColor, i18n::Tr("Impostor"));
             if (ToggleButton("Kill Other Impostors", &State.KillImpostors)) State.Save();
             ImGui::SameLine();
             if (ToggleButton("Kill Reach", &State.InfiniteKillRange)) State.Save();
@@ -985,7 +986,7 @@ namespace SelfTab {
             }
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-            ImGui::TextColored(State.ShapeshifterColor, "Shapeshifter");
+            ImGui::TextColored(State.ShapeshifterColor, i18n::Tr("Shapeshifter"));
             if (ToggleButton("No Shapeshift Animation", &State.AnimationlessShapeshift)) State.Save();
             ImGui::SameLine();
             if (ToggleButton("Infinite Shapeshift Duration", &State.Shapeshifter_InfiniteShapeshiftDuration)) State.Save();
@@ -1007,12 +1008,12 @@ namespace SelfTab {
             }
 
             if (IsHost())
-                SteppedSliderFloat("Cycle Timer (Host)", &State.HostCycleTimer, 0.1f, 1.f, 0.02f, "%.2fs", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+                SteppedSliderFloat(i18n::Label("Cycle Timer (Host)"), &State.HostCycleTimer, 0.1f, 1.f, 0.02f, "%.2fs", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
             else
-                SteppedSliderFloat("Cycle Timer", &State.CycleTimer, 0.25f, 1.f, 0.02f, "%.2fs", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+                SteppedSliderFloat(i18n::Label("Cycle Timer"), &State.CycleTimer, 0.25f, 1.f, 0.02f, "%.2fs", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
 
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
-            if (ImGui::CollapsingHeader("Cycler Options")) {
+            if (ImGui::CollapsingHeader(i18n::Label("Cycler Options"))) {
                 ImGui::Dummy(ImVec2(4, 2) * State.dpiScale);
                 if (!State.SafeMode) {
                     if (ToggleButton("Cycle Name", &State.CycleName)) {
@@ -1056,15 +1057,15 @@ namespace SelfTab {
 
             ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
-            if (!State.SafeMode && ImGui::CollapsingHeader("Cycler Name Options")) {
+            if (!State.SafeMode && ImGui::CollapsingHeader(i18n::Label("Cycler Name Options"))) {
                 if (CustomListBoxInt("Cycler Name Generation", &State.cyclerNameGeneration, NAMEGENERATION, 75 * State.dpiScale)) {
                     State.Save();
                 }
                 if (State.cyclerNameGeneration == 2) {
                     if (State.cyclerUserNames.empty())
-                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username generation will fall back to word combo as you have no names in the cycler.");
+                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Username generation will fall back to word combo as you have no names in the cycler."));
                     static std::string newName = "";
-                    InputString("New Name", &newName, ImGuiInputTextFlags_EnterReturnsTrue);
+                    InputString(i18n::Label("New Name"), &newName, ImGuiInputTextFlags_EnterReturnsTrue);
                     ImGui::SameLine();
                     if (AnimatedButton("Add Name")) {
                         State.cyclerUserNames.push_back(newName);
@@ -1072,7 +1073,7 @@ namespace SelfTab {
                         newName = "";
                     }
                     if (!(IsHost() || !State.SafeMode) && !IsNameValid(newName)) {
-                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username will be detected by anticheat. This name will be ignored.");
+                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Username will be detected by anticheat. This name will be ignored."));
                     }
                     if (!State.cyclerUserNames.empty()) {
                         static int selectedNameIndex = 0;
@@ -1089,7 +1090,7 @@ namespace SelfTab {
                 }
             }
 
-            if (ImGui::CollapsingHeader("Confuser", ImGuiTreeNodeFlags_DefaultOpen)) {
+            if (ImGui::CollapsingHeader(i18n::Label("Confuser"), ImGuiTreeNodeFlags_DefaultOpen)) {
                 ImGui::Dummy(ImVec2(4, 2) * State.dpiScale);
                 if (ToggleButton("Confuser (Randomize Appearance at Will)", &State.confuser)) {
                     State.Save();
@@ -1138,7 +1139,7 @@ namespace SelfTab {
                     }
                 }
 
-                ImGui::Text("Confuse when:");
+                ImGui::Text(i18n::Tr("Confuse when:"));
                 if (ToggleButton("Joining Lobby", &State.confuseOnJoin)) {
                     State.Save();
                 }
@@ -1159,15 +1160,15 @@ namespace SelfTab {
                     State.Save();
                 }
             }
-            if (!State.SafeMode && ImGui::CollapsingHeader("Confuser Name Options")) {
+            if (!State.SafeMode && ImGui::CollapsingHeader(i18n::Label("Confuser Name Options"))) {
                 if (CustomListBoxInt("Confuser Name Generation", &State.confuserNameGeneration, NAMEGENERATION, 75 * State.dpiScale)) {
                     State.Save();
                 }
                 if (State.confuserNameGeneration == 2) {
                     if (State.cyclerUserNames.empty())
-                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username generation will fall back to word combo as you have no names in the cycler.");
+                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Username generation will fall back to word combo as you have no names in the cycler."));
                     static std::string newName = "";
-                    InputString("New Name ", &newName, ImGuiInputTextFlags_EnterReturnsTrue);
+                    InputString(i18n::Label("New Name "), &newName, ImGuiInputTextFlags_EnterReturnsTrue);
                     ImGui::SameLine();
                     if (AnimatedButton("Add Name ")) {
                         State.cyclerUserNames.push_back(newName);
@@ -1175,7 +1176,7 @@ namespace SelfTab {
                         newName = "";
                     }
                     if (!(IsHost() || !State.SafeMode) && !IsNameValid(newName)) {
-                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username will be detected by anticheat. This name will be ignored.");
+                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Username will be detected by anticheat. This name will be ignored."));
                     }
                     if (!State.cyclerUserNames.empty()) {
                         static int selectedNameIndex = 0;
@@ -1193,7 +1194,7 @@ namespace SelfTab {
             }
             ImGui::Dummy(ImVec2(4, 2)* State.dpiScale);
             bool isPresetDeleted = false;
-            if (ImGui::CollapsingHeader("Cosmetic Presets", ImGuiTreeNodeFlags_DefaultOpen)) {
+            if (ImGui::CollapsingHeader(i18n::Label("Cosmetic Presets"), ImGuiTreeNodeFlags_DefaultOpen)) {
                 ImGui::Dummy(ImVec2(4, 2) * State.dpiScale);
                 if (ToggleButton("Auto Apply on Join", &State.AutoApplyCosmeticPreset))
                     State.Save();
@@ -1232,14 +1233,14 @@ namespace SelfTab {
                     }
                 }
                 else {
-                    ImGui::TextDisabled("No cosmetic presets saved.");
+                    ImGui::TextDisabled(i18n::Tr("No cosmetic presets saved."));
                 }
 
                 if (!isPresetDeleted) {
                     ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
                     static std::string newCosmeticName = "My Outfit";
                     ImGui::SetNextItemWidth(160 * State.dpiScale);
-                    InputString("Preset Name##cosmetic", &newCosmeticName);
+                    InputString(i18n::Label("Preset Name##cosmetic"), &newCosmeticName);
                     ImGui::SameLine();
                     if (AnimatedButton("Save Current##cosmeticpreset")) {
                         auto outfit = GetPlayerOutfit(GetPlayerData(*Game::pLocalPlayer));
@@ -1269,7 +1270,7 @@ namespace SelfTab {
             if (ToggleButton("Resist Attempt to Ban", &State.AntiExploit_AttemptToBan)) State.Save();
 
             ImGui::NewLine();
-            ImGui::Text("Anti-Exploits for Hosts");
+            ImGui::Text(i18n::Tr("Anti-Exploits for Hosts"));
             if (ToggleButton("Resist Votekicks Against Self", &State.AntiExploit_VotekicksAgainstSelfHost)) State.Save();
             if (ToggleButton("Prevent Attempt to Crash Lobby", &State.AntiExploit_CrashLobbyHost)) State.Save();
             if (ToggleButton("Prevent Vent TP Exploit Against Anyone", &State.AntiExploit_VentTeleportHost)) State.Save();
@@ -1277,9 +1278,9 @@ namespace SelfTab {
         }
 
         if (openTextEditor) {
-            InputString("Input", &originalText);
+            InputString(i18n::Label("Input"), &originalText);
             editedText = GetTextEditorName(originalText);
-            InputString("Output", &editedText);
+            InputString(i18n::Label("Output"), &editedText);
             ImGui::SameLine();
             if (AnimatedButton("Copy")) ClipboardHelper_PutClipboardString(convert_to_string(editedText), NULL);
 
@@ -1293,9 +1294,9 @@ namespace SelfTab {
             ImGui::SameLine();
             ToggleButton("Nobr", &nobrName);
 
-            ImGui::ColorEdit4("Starting Gradient Color", (float*)&nameColor1, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+            ImGui::ColorEdit4(i18n::Label("Starting Gradient Color"), (float*)&nameColor1, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
             ImGui::SameLine();
-            ImGui::ColorEdit4("Ending Gradient Color", (float*)&nameColor2, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
+            ImGui::ColorEdit4(i18n::Label("Ending Gradient Color"), (float*)&nameColor2, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
             ImGui::SameLine();
             ToggleButton("Colored", &coloredName);
 
@@ -1321,37 +1322,37 @@ namespace SelfTab {
             ToggleButton("Size", &resizeName);
 
             ImGui::SameLine();
-            ImGui::InputFloat("Name Size", &nameSize);
+            ImGui::InputFloat(i18n::Label("Name Size"), &nameSize);
 
             ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
             ToggleButton("Indent", &indentName);
 
             ImGui::SameLine();
-            ImGui::InputFloat("Name Indent", &indentLevel);
+            ImGui::InputFloat(i18n::Label("Name Indent"), &indentLevel);
 
             ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
             ToggleButton("Cspace", &cspaceName);
 
             ImGui::SameLine();
-            ImGui::InputFloat("Name Cspace", &cspaceLevel);
+            ImGui::InputFloat(i18n::Label("Name Cspace"), &cspaceLevel);
 
             ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
             ToggleButton("Mspace", &mspaceName);
 
             ImGui::SameLine();
-            ImGui::InputFloat("Name Mspace", &mspaceLevel);
+            ImGui::InputFloat(i18n::Label("Name Mspace"), &mspaceLevel);
 
             ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
             ToggleButton("Voffset", &voffsetName);
 
             ImGui::SameLine();
-            ImGui::InputFloat("Name Voffset", &voffsetLevel);
+            ImGui::InputFloat(i18n::Label("Name Voffset"), &voffsetLevel);
 
             ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
             ToggleButton("Rotate", &rotateName);
 
             ImGui::SameLine();
-            ImGui::InputFloat("Rotation Angle", &rotateAngle);
+            ImGui::InputFloat(i18n::Label("Rotation Angle"), &rotateAngle);
         }
         ImGui::EndChild();
         ImGui::EndChild();

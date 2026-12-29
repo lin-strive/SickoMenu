@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "doors_tab.h"
 #include "game.h"
 #include "gui-helpers.hpp"
@@ -75,8 +76,8 @@ namespace DoorsTab {
 			ImGui::BeginChild("doors#options", ImVec2(300, 0) * State.dpiScale, false, ImGuiWindowFlags_NoBackground);
 
 			if (IsHost() && State.DisableSabotages) {
-				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Sabotages have been disabled.");
-				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Nothing can be sabotaged.");
+				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Sabotages have been disabled."));
+				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Nothing can be sabotaged."));
 			}
 
 			if (AnimatedButton("Close All Doors"))

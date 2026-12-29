@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "DirectX.h"
 #include "Renderer.hpp"
 #include "imgui/imgui.h"
@@ -251,41 +252,8 @@ bool ImGuiInitialization(IDXGISwapChain* pSwapChain) {
     return false;
 }
 
-static const ImWchar* GetAllGlyphRanges(ImGuiIO& io) {
-    static ImVector<ImWchar> ranges;
-
-    if (ranges.empty()) {
-        auto add = [&](const ImWchar* r)
-            {
-                while (r[0] != 0 || r[1] != 0)
-                {
-                    ranges.push_back(r[0]);
-                    ranges.push_back(r[1]);
-                    r += 2;
-                }
-            };
-
-        static const ImWchar allCharsRanges[] =
-        {
-            0x0020, 0xFFFF,
-            0,
-        };
-
-        add(&allCharsRanges[0]);
-        ranges.push_back(0);
-        ranges.push_back(0);
-    }
-
-    return ranges.Data;
-}
-
 static void RebuildFont() {
-    ImGuiIO& io = ImGui::GetIO();
-    io.Fonts->Clear();
-    io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\Arial.ttf", 14 * State.dpiScale, nullptr,
-        GetAllGlyphRanges(io));
-
-    io.Fonts->Build();
+    i18n::BuildFonts(*ImGui::GetIO().Fonts, 14 * State.dpiScale);
 }
 
 std::once_flag init_d3d;
@@ -347,6 +315,7 @@ HRESULT __stdcall dPresent(IDXGISwapChain* __this, UINT SyncInterval, UINT Flags
         ImGui_ImplDX11_InvalidateDeviceObjects();
         RebuildFont();
     }
+    i18n::Select(State.ChineseUI);
 
     il2cpp_gc_disable();
 

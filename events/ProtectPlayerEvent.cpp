@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "_events.h"
 #include "utility.h"
 
@@ -21,13 +22,13 @@ void ProtectPlayerEvent::Output() {
 		ImGui::Text(("(" + GetColorName(target.colorId) + ")").c_str());
 	}
 	ImGui::SameLine();
-	ImGui::Text("[%s ago]", std::format("{:%OM:%OS}", (std::chrono::system_clock::now() - this->timestamp)).c_str());
+	ImGui::Text(i18n::Tr("[%s ago]"), std::format("{:%OM:%OS}", (std::chrono::system_clock::now() - this->timestamp)).c_str());
 }
 
 void ProtectPlayerEvent::ColoredEventOutput() {
 	ImGui::Text("[");
 	ImGui::SameLine();
-	ImGui::TextColored(ImVec4(0.1f, 0.75f, 0.75f, 1.f), "PROTECT");
+	ImGui::TextColored(ImVec4(0.1f, 0.75f, 0.75f, 1.f), i18n::Tr("PROTECT"));
 	ImGui::SameLine();
 	ImGui::Text("]");
 }

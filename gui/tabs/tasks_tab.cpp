@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "tasks_tab.h"
 #include "game.h"
 #include "state.hpp"
@@ -7,16 +8,16 @@
 
 namespace TasksTab {
 	static void RenderTaskEnforcer() {
-		if (ImGui::CollapsingHeader("Task Enforcer", ImGuiTreeNodeFlags_DefaultOpen)) {
+		if (ImGui::CollapsingHeader(i18n::Label("Task Enforcer"), ImGuiTreeNodeFlags_DefaultOpen)) {
 			ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
 			if (ToggleButton("Auto Kick Slackers", &State.AutoKickSlackers))
 				State.Save();
 			ImGui::SameLine();
 			if (ToggleButton("Ignore Whitelisted Players", &State.AutoKickSlackersIgnoreWhitelist))
 				State.Save();
-			ImGui::Text("Kicks players below task threshold after grace period.");
-			SliderIntV2("Task Threshold %", &State.AutoKickSlackersThreshold, 1, 100, "%d%%", ImGuiSliderFlags_NoInput);
-			SliderIntV2("Grace Period (sec)", &State.AutoKickSlackersGrace, 50, 500, "%ds", ImGuiSliderFlags_NoInput);
+			ImGui::Text(i18n::Tr("Kicks players below task threshold after grace period."));
+			SliderIntV2(i18n::Label("Task Threshold %"), &State.AutoKickSlackersThreshold, 1, 100, "%d%%", ImGuiSliderFlags_NoInput);
+			SliderIntV2(i18n::Label("Grace Period (sec)"), &State.AutoKickSlackersGrace, 50, 500, "%ds", ImGuiSliderFlags_NoInput);
 		}
 	}
 
@@ -44,8 +45,8 @@ namespace TasksTab {
 	}
 
 	static void RenderDisableTasks() {
-		if (ImGui::CollapsingHeader("Disable Tasks", ImGuiTreeNodeFlags_DefaultOpen)) {
-			ImGui::TextDisabled("Disabled tasks won't be assigned next game.");
+		if (ImGui::CollapsingHeader(i18n::Label("Disable Tasks"), ImGuiTreeNodeFlags_DefaultOpen)) {
+			ImGui::TextDisabled(i18n::Tr("Disabled tasks won't be assigned next game."));
 			ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 			if (AnimatedButton("Clear All##disabletasks"))
 				State.DisabledTaskTypes.clear();
@@ -61,16 +62,16 @@ namespace TasksTab {
 			default: break;
 			}
 
-			ImGui::Text("Map: %s", mapName);
+			ImGui::Text(i18n::Tr("Map: %s"), mapName);
 			ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-			ImGui::Text("Common Tasks");
+			ImGui::Text(i18n::Tr("Common Tasks"));
 			RenderDisableTaskButtons(GetMapCommonTasks(), "disabledCommonTasksCols");
 
-			ImGui::Text("Short Tasks");
+			ImGui::Text(i18n::Tr("Short Tasks"));
 			RenderDisableTaskButtons(GetMapShortTasks(), "disabledShortTasksCols");
 
-			ImGui::Text("Long Tasks");
+			ImGui::Text(i18n::Tr("Long Tasks"));
 			RenderDisableTaskButtons(GetMapLongTasks(), "disabledLongTasksCols");
 		}
 	}
@@ -211,11 +212,11 @@ namespace TasksTab {
 				State.Save();
 
 			if (!State.BypassVisualTasks && options.GetGameMode() == GameModes__Enum::Normal && !options.GetBool(app::BoolOptionNames__Enum::VisualTasks, false)) {
-				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Visual tasks are turned OFF in this lobby.");
-				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Any animations (other than cameras) are client-sided only!");
+				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Visual tasks are turned OFF in this lobby."));
+				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Any animations (other than cameras) are client-sided only!"));
 			}
 			else if (!State.BypassVisualTasks && options.GetGameMode() == GameModes__Enum::HideNSeek)
-				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Animations other than cameras are client-sided only in Hide n Seek!");
+				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Animations other than cameras are client-sided only in Hide n Seek!"));
 
 			if (State.mapType == Settings::MapType::Ship) {
 				if (!State.BypassVisualTasks && !options.GetBool(app::BoolOptionNames__Enum::VisualTasks, false)) {
@@ -296,7 +297,7 @@ namespace TasksTab {
 
 			if (IsInMultiplayerGame() && IsInGame()) {
 				float taskPercentage = (*Game::pGameData)->fields.TotalTasks == 0 ? 1.f : (float)(*Game::pGameData)->fields.CompletedTasks / (float)(*Game::pGameData)->fields.TotalTasks;
-				ImGui::TextColored(ImVec4(1.0f - taskPercentage, 1.0f, 1.0f - taskPercentage, 1.0f), "%.2f%% Total Tasks Completed", taskPercentage * 100);
+				ImGui::TextColored(ImVec4(1.0f - taskPercentage, 1.0f, 1.0f - taskPercentage, 1.0f), i18n::Tr("%.2f%% Total Tasks Completed"), taskPercentage * 100);
 			}
 		}
 

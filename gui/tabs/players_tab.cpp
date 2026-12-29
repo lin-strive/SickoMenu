@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "players_tab.h"
 #include "game.h"
 #include "state.hpp"
@@ -526,12 +527,12 @@ namespace PlayersTab {
 
                     if (!selectedPlayer.get_PlayerControl()->fields.notRealPlayer && selectedPlayer.get_PlayerData() != NULL) {
                         bool isUsingMod = (selectedPlayer.is_LocalPlayer() && State.ModDetection) || State.modUsers.count(selectedPid);
-                        ImGui::Text("Is using Modified Client: %s", isUsingMod ? "Yes" : "No");
-                        if (isUsingMod) ImGui::Text("Mod Name: %s", selectedPlayer.is_LocalPlayer() ? "SickoMenu" : RemoveHtmlTags(State.modUsers.at(selectedPid)[0]).c_str());
+                        ImGui::Text(i18n::Tr("Is using Modified Client: %s"), isUsingMod ? i18n::Tr("Yes") : i18n::Tr("No"));
+                        if (isUsingMod) ImGui::Text(i18n::Tr("Mod Name: %s"), selectedPlayer.is_LocalPlayer() ? "SickoMenu" : RemoveHtmlTags(State.modUsers.at(selectedPid)[0]).c_str());
                         if (isUsingMod && ((selectedPlayer.is_LocalPlayer() && State.ModDetection) || !State.modUsers.at(selectedPid)[1].empty()))
-                            ImGui::Text("Mod Version: %s", selectedPlayer.is_LocalPlayer() ? State.SickoVersion.c_str() : RemoveHtmlTags(State.modUsers.at(selectedPid)[1]).c_str());
+                            ImGui::Text(i18n::Tr("Mod Version: %s"), selectedPlayer.is_LocalPlayer() ? State.SickoVersion.c_str() : RemoveHtmlTags(State.modUsers.at(selectedPid)[1]).c_str());
 
-                        ImGui::Text("Player ID: %d", selectedPid);
+                        ImGui::Text(i18n::Tr("Player ID: %d"), selectedPid);
 
                         /*std::string puid = cachedDetails.puid;
                         std::string puidText = std::format("PUID:\n{}", (!IsStreamerMode()) ? puid : ((puid != "") ? puid.substr(0, 1) + "..." : ""));
@@ -540,9 +541,9 @@ namespace PlayersTab {
                         }*/
 
                         uint32_t playerLevel = selectedPlayer.get_PlayerData()->fields.PlayerLevel + 1;
-                        ImGui::Text("Level: %d", playerLevel);
+                        ImGui::Text(i18n::Tr("Level: %d"), playerLevel);
 
-                        ImGui::TextWrapped("Platform: %s", cachedDetails.platform.c_str());
+                        ImGui::TextWrapped(i18n::Tr("Platform: %s"), cachedDetails.platform.c_str());
 
                         std::string friendCode = cachedDetails.friendCode;
                         std::string puid = cachedDetails.puid;
@@ -564,18 +565,18 @@ namespace PlayersTab {
                             }
 
                             if (!cachedDetails.platformName.empty() && cachedDetails.platformName != "TESTNAME")
-                                ImGui::TextWrapped("Platform Name: %s", cachedDetails.platformName.c_str());
+                                ImGui::TextWrapped(i18n::Tr("Platform Name: %s"), cachedDetails.platformName.c_str());
                             if (cachedDetails.psnId != 0)
-                                ImGui::TextWrapped("PSN Platform ID: %llu", cachedDetails.psnId);
+                                ImGui::TextWrapped(i18n::Tr("PSN Platform ID: %llu"), cachedDetails.psnId);
                             if (cachedDetails.xboxId != 0)
-                                ImGui::TextWrapped("Xbox Platform ID: %llu", cachedDetails.xboxId);
+                                ImGui::TextWrapped(i18n::Tr("Xbox Platform ID: %llu"), cachedDetails.xboxId);
                         }
                     }
                     else {
-                        ImGui::Text("Is using Modified Client: No");
-                        ImGui::Text("Player ID: %d", selectedPid);
+                        ImGui::Text(i18n::Tr("Is using Modified Client: No"));
+                        ImGui::Text(i18n::Tr("Player ID: %d"), selectedPid);
                         uint32_t playerLevel = selectedPlayer.get_PlayerData()->fields.PlayerLevel + 1;
-                        ImGui::Text("Level: %d", playerLevel);
+                        ImGui::Text(i18n::Tr("Level: %d"), playerLevel);
                     }
                 }
             }
@@ -620,7 +621,7 @@ namespace PlayersTab {
                 ImGui::BeginChild("players#actions", ImVec2(300, 0) * State.dpiScale, true, ImGuiWindowFlags_NoBackground);
                 if (openPlayer && selectedPlayer.has_value())
                 {
-                    if (State.DisableMeetings && IsHost()) ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Meetings have been disabled.");
+                    if (State.DisableMeetings && IsHost()) ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("Meetings have been disabled."));
                     GameOptions options;
                     if (IsInGame() && !GetPlayerData(*Game::pLocalPlayer)->fields.IsDead && (!State.DisableMeetings || !IsHost())) { //Player selection doesn't matter
                         if (!State.InMeeting) {
@@ -998,7 +999,7 @@ namespace PlayersTab {
 
                             std::vector<const char*> candidateNamesRaw;
                             for (auto& n : candidateNames) candidateNamesRaw.push_back(n.c_str());
-                            ImGui::Text("Redirect Votes To:");
+                            ImGui::Text(i18n::Tr("Redirect Votes To:"));
                             if (CustomListBoxInt("Redirect Votes To", &curIndex, candidateNamesRaw))
                                 State.VoteRedirectTargets[pid] = candidates[curIndex];
                         }
@@ -1121,7 +1122,7 @@ namespace PlayersTab {
                         }
 
                         if (State.mapType == Settings::MapType::Fungle && !State.SafeMode) {
-                            ImGui::Text("Force Climb Zipline from:");
+                            ImGui::Text(i18n::Tr("Force Climb Zipline from:"));
                             if (AnimatedButton("Bottom to Top")) {
                                 for (auto p : selectedPlayers) {
                                     if (!p.has_value()) break;
@@ -1233,18 +1234,18 @@ namespace PlayersTab {
 
                             if (State.RevealRoles && PlayerIsImpostor(selectedPlayer.get_PlayerData()))
                             {
-                                ImGui::TextColored(ImVec4(0.8F, 0.2F, 0.0F, 1.0F), "Fake Tasks:");
+                                ImGui::TextColored(ImVec4(0.8F, 0.2F, 0.0F, 1.0F), i18n::Tr("Fake Tasks:"));
                             }
                             else
                             {
-                                ImGui::Text("Tasks:");
+                                ImGui::Text(i18n::Tr("Tasks:"));
                             }
 
                             bool shouldEndListBox = ImGui::ListBoxHeader("###tasks#list"/*, ImVec2(181, 94) * State.dpiScale*/);
 
                             if (selectedPlayer.get_PlayerControl()->fields.myTasks == nullptr)
                             {
-                                ImGui::Text("ERROR: Could not load tasks.");
+                                ImGui::Text(i18n::Tr("ERROR: Could not load tasks."));
                             }
                             else
                             {
@@ -1279,12 +1280,12 @@ namespace PlayersTab {
                         bool cooldownActive = (State.NotifyWarned && (currentTime - State.LastWarnTime < 3.0));
 
                         ImVec2 buttonSize = ImVec2(0, 0);
-                        buttonSize = ImGui::CalcTextSize("Add Warn");
+                        buttonSize = ImGui::CalcTextSize(i18n::Tr("Add Warn"));
                         buttonSize.x += ImGui::GetStyle().FramePadding.x * 2;
                         buttonSize.y += ImGui::GetStyle().FramePadding.y * 2;
 
                         if (!cooldownActive) {
-                            if (ImGui::Button("Add Warn")) {
+                            if (ImGui::Button(i18n::Label("Add Warn"))) {
                                 if (strlen(warnReasonBuf) > 0) {
                                     std::string reasonStr = warnReasonBuf;
                                     State.WarnedFriendCodes[WarnedfriendCode] = warnCount + 1;
@@ -1315,16 +1316,16 @@ namespace PlayersTab {
                         }
 
                         ImGui::SameLine();
-                        ImGui::Text("Total Warns: %d", warnCount);
+                        ImGui::Text(i18n::Tr("Total Warns: %d"), warnCount);
 
-                        ImGui::InputText("Warn Reason", warnReasonBuf, IM_ARRAYSIZE(warnReasonBuf));
-                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "Requirement: Enter Warn Reason.");
+                        ImGui::InputText(i18n::Label("Warn Reason"), warnReasonBuf, IM_ARRAYSIZE(warnReasonBuf));
+                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), i18n::Tr("Requirement: Enter Warn Reason."));
 
                         ImGui::NewLine();
 
                         auto& warnReasons = State.WarnReasons[WarnedfriendCode];
                         if (!warnReasons.empty()) {
-                            ImGui::Text("Warn Reasons:");
+                            ImGui::Text(i18n::Tr("Warn Reasons:"));
 
                             static int selectedReason = 0;
                             selectedReason = std::clamp(selectedReason, 0, (int)warnReasons.size() - 1);
@@ -1343,7 +1344,7 @@ namespace PlayersTab {
                             ImGui::PopItemWidth();
 
                             ImGui::SameLine();
-                            if (ImGui::Button("Delete")) {
+                            if (ImGui::Button(i18n::Label("Delete"))) {
                                 if (selectedReason >= 0 && selectedReason < (int)warnReasons.size()) {
                                     warnReasons.erase(warnReasons.begin() + selectedReason);
                                     selectedReason = 0;
@@ -1445,7 +1446,7 @@ namespace PlayersTab {
                                     }
                                 }
                                 ImGui::SetNextItemWidth(300 * State.dpiScale);
-                                if (ImGui::CollapsingHeader("Cosmetics Stealer")) {
+                                if (ImGui::CollapsingHeader(i18n::Label("Cosmetics Stealer"))) {
                                     if (!State.SafeMode) {
                                         if (AnimatedButton("Name"))
                                             ImpersonateName(selectedPlayer.get_PlayerData());
@@ -1474,7 +1475,7 @@ namespace PlayersTab {
                             }
 
                             ImGui::SetNextItemWidth(300 * State.dpiScale);
-                            if (ImGui::CollapsingHeader("Cosmetics Resetter")) {
+                            if (ImGui::CollapsingHeader(i18n::Label("Cosmetics Resetter"))) {
                                 if (!State.SafeMode) {
                                     if (AnimatedButton("Name ", true, ImVec2(0, 0)) && queue != nullptr)
                                         queue->push(new RpcSetName(State.originalName));
@@ -1987,7 +1988,7 @@ namespace PlayersTab {
                                 State.ColorCycledPlayers.push_back(pid);
                         }
 
-                        ImGui::Text("Change cycling interval in Self > Randomizers!");
+                        ImGui::Text(i18n::Tr("Change cycling interval in Self > Randomizers!"));
                     }
 
                     if (IsHost() && (IsInGame() || IsInLobby()) && !selectedPlayer.is_LocalPlayer() && selectedPlayers.size() == 1) {
@@ -2023,7 +2024,7 @@ namespace PlayersTab {
                                 if (IsInLobby()) State.lobbyRpcQueue.push(new RpcForceSickoChat(selectedPlayer, scMessage));
                             }
 
-                            InputString("SC Message", &scMessage);
+                            InputString(i18n::Label("SC Message"), &scMessage);
                         }
 
 
@@ -2052,9 +2053,9 @@ namespace PlayersTab {
                         State.Save();
                     }
                     ImGui::Dummy(ImVec2(15, 15) * State.dpiScale);
-                    InputString("PUID", &State.StealedPUID);
+                    InputString(i18n::Label("PUID"), &State.StealedPUID);
                     ImGui::Dummy(ImVec2(2, 2) * State.dpiScale);
-                    InputString("Friend Code", &State.StealedFC);
+                    InputString(i18n::Label("Friend Code"), &State.StealedFC);
                     ImGui::Dummy(ImVec2(10, 10) * State.dpiScale);
                     {
                         if (convert_from_string(selectedPlayer.get_PlayerData()->fields.Puid) != "" && AnimatedButton("Copy PUID"))
@@ -2072,7 +2073,7 @@ namespace PlayersTab {
                         if (IsInLobby()) State.lobbyRpcQueue.push(new ReportPlayer(selectedPlayer.get_PlayerControl(), (ReportReasons__Enum)reportReason));
                     }
 
-                    ImGui::Text("Reason");
+                    ImGui::Text(i18n::Tr("Reason"));
 
                     const std::vector<const char*> REPORTREASONS = { "Inappropriate Name", "Inappropriate Chat", "Cheating/Hacking", "Harassment/Misconduct" };
 
@@ -2084,13 +2085,13 @@ namespace PlayersTab {
                         static int banDays = 0, banHours = 0, banMinutes = 0, banSeconds = 0;
 
                         ImGui::PushItemWidth(200);
-                        ImGui::InputInt("Days", &banDays);     banDays = std::max<int>(0, banDays);
-                        ImGui::InputInt("Hours", &banHours);   banHours = std::clamp(banHours, 0, 23);
-                        ImGui::InputInt("Minutes", &banMinutes); banMinutes = std::clamp(banMinutes, 0, 59);
-                        ImGui::InputInt("Seconds", &banSeconds); banSeconds = std::clamp(banSeconds, 0, 59);
+                        ImGui::InputInt(i18n::Label("Days"), &banDays);     banDays = std::max<int>(0, banDays);
+                        ImGui::InputInt(i18n::Label("Hours"), &banHours);   banHours = std::clamp(banHours, 0, 23);
+                        ImGui::InputInt(i18n::Label("Minutes"), &banMinutes); banMinutes = std::clamp(banMinutes, 0, 59);
+                        ImGui::InputInt(i18n::Label("Seconds"), &banSeconds); banSeconds = std::clamp(banSeconds, 0, 59);
                         ImGui::PopItemWidth();
 
-                        if (ImGui::Button("Confirm TempBan")) {
+                        if (ImGui::Button(i18n::Label("Confirm TempBan"))) {
                             std::string targetFC = convert_from_string(selectedPlayer.get_PlayerData()->fields.FriendCode);
                             std::string selfFC = convert_from_string((*Game::pLocalPlayer)->fields.FriendCode);
                             if (!targetFC.empty() && targetFC != selfFC) {
@@ -2128,10 +2129,10 @@ namespace PlayersTab {
                         ImGui::Dummy(ImVec2(0, 8) * State.dpiScale);
                         std::string targetFC = convert_from_string(selectedPlayer.get_PlayerData()->fields.FriendCode);
                         if (targetFC.empty()) {
-                            ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No friend code available for this player.");
+                            ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("No friend code available for this player."));
                         }
                         else if (State.Mod_RoleNames.size() <= 1) { 
-                            ImGui::TextDisabled("No roles created yet - add some in the Host tab.");
+                            ImGui::TextDisabled(i18n::Tr("No roles created yet - add some in the Host tab."));
                         }
                         else {
                             static int addRoleIndex = 0; // index into the assignable roles only (excludes "Everyone")
@@ -2140,7 +2141,7 @@ namespace PlayersTab {
                             std::vector<const char*> roleVector(assignableCount, nullptr);
                             for (int i = 0; i < assignableCount; i++) roleVector[i] = State.Mod_RoleNames[i + 1].c_str();
 
-                            ImGui::Text("Add Role:");
+                            ImGui::Text(i18n::Tr("Add Role:"));
                             ImGui::SameLine();
                             CustomListBoxInt("  ", &addRoleIndex, roleVector, 130.0f * State.dpiScale, ImVec4(0, 0, 0, 0), ImGuiComboFlags_None);
                             ImGui::SameLine();
@@ -2150,7 +2151,7 @@ namespace PlayersTab {
 
                             auto currentRoles = GetFriendCodeRoleIndices(targetFC);
                             if (!currentRoles.empty()) {
-                                ImGui::Text("Current Roles:");
+                                ImGui::Text(i18n::Tr("Current Roles:"));
                                 ImVec4 themeCol = State.RgbMenuTheme ? State.RgbColor : (State.GradientMenuTheme ? State.MenuGradientColor : State.MenuThemeColor);
                                 for (int roleIdx : currentRoles) {
                                     if (roleIdx < 0 || roleIdx >= (int)State.Mod_RoleNames.size()) continue;
@@ -2170,7 +2171,7 @@ namespace PlayersTab {
                         ImGui::NewLine(); //force a new line
 
                         if (!State.SafeMode) {
-                            if (InputString("Username", &forcedName)) {
+                            if (InputString(i18n::Label("Username"), &forcedName)) {
                                 State.Save();
                             }
                             if (AnimatedButton("Force Name"))
@@ -2184,7 +2185,7 @@ namespace PlayersTab {
 
                         if (!State.SafeMode && (IsInGame() || IsInLobby())) {
                             static int level = 0;
-                            ImGui::InputInt("Level", &level);
+                            ImGui::InputInt(i18n::Label("Level"), &level);
                             if (AnimatedButton("Force Level")) {
                                 if (IsInGame())
                                     State.rpcQueue.push(new RpcSetLevel(selectedPlayer.get_PlayerControl(), level));

@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "toasts.hpp"
 #include "imgui/imgui.h"
 #include "gui-helpers.hpp"
@@ -43,7 +44,7 @@ namespace Toasts
 			bool clearToast = false;
 
 			toastHeight = 50.f * State.dpiScale +
-				ImGui::CalcTextSize(toast.body.c_str(), 0, false, toastWidth - 15.f * State.dpiScale).y;
+				ImGui::CalcTextSize(i18n::Tr(toast.body.c_str()), 0, false, toastWidth - 15.f * State.dpiScale).y;
 
 			std::string windowName = std::format("###Toast_{}", offsetIndex);
 			float toastXPos, toastYPos;
@@ -76,7 +77,7 @@ namespace Toasts
 
 			ImGui::Begin(windowName.c_str(), &showToast, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove);
 			
-			ImGui::TextColored(toast.headerColor, toast.header.c_str());
+			ImGui::TextColored(toast.headerColor, "%s", i18n::Tr(toast.header.c_str()));
 			ImGui::SameLine(toastWidth - 87.f * State.dpiScale);
 			if (ImGui::Button(("Clear All" + windowName).c_str())) {
 				pendingToasts.clear();
@@ -103,7 +104,7 @@ namespace Toasts
 
 			ImGui::BeginChild(("child" + windowName).c_str(), ImVec2(toastWidth - 15.f * State.dpiScale, 0.f), false, ImGuiWindowFlags_NoBackground);
 
-			ImGui::TextWrapped(toast.body.c_str());
+			ImGui::TextWrapped("%s", i18n::Tr(toast.body.c_str()));
 
 			ImGui::EndChild();
 

@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "host_tab.h"
 #include "utility.h"
 #include "game.h"
@@ -224,7 +225,7 @@ namespace HostTab {
                     ImGui::Dummy(ImVec2(0, 2) * State.dpiScale);
                     ImGui::BeginChild("host#list", ImVec2(200, 0) * State.dpiScale, true, ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
                     if (!State.DisableRoleManager && (!hideRolesList || !State.TournamentMode)) {
-                        bool shouldEndListBox = ImGui::ListBoxHeader("Choose Roles", ImVec2(200, 290) * State.dpiScale);
+                        bool shouldEndListBox = ImGui::ListBoxHeader(i18n::Label("Choose Roles"), ImVec2(200, 290) * State.dpiScale);
                         auto allPlayers = GetAllPlayerData();
                         auto playerAmount = allPlayers.size();
                         auto maxImpostorAmount = GetMaxImpostorAmount((int)playerAmount);
@@ -418,12 +419,12 @@ namespace HostTab {
 
                             if (State.HostRoleToSet == RoleType::Impostor || State.HostRoleToSet == RoleType::Shapeshifter || State.HostRoleToSet == RoleType::Phantom || State.HostRoleToSet == RoleType::Viper) {
                                 if (sumOfImpostorRoles > maxImpostors) {
-                                    ImGui::TextWrapped("Role will not be assigned due to role assignment limits.");
+                                    ImGui::TextWrapped(i18n::Tr("Role will not be assigned due to role assignment limits."));
                                 }
                             }
                             else {
                                 if (sumOfCrewmateRoles > (int)GetAllPlayerData().size() - maxImpostors) {
-                                    ImGui::TextWrapped("Role will not be assigned due to role assignment limits.");
+                                    ImGui::TextWrapped(i18n::Tr("Role will not be assigned due to role assignment limits."));
                                 }
                             }
                         }
@@ -449,7 +450,7 @@ namespace HostTab {
                 const int32_t minPlayers = 4, maxAllowedPlayers = static_cast<int32_t>(Game::MAX_PLAYERS);
                 int32_t newMaxPlayers = std::clamp(currentMaxPlayers, minPlayers, maxAllowedPlayers);
 #define LocalInLobby (((*Game::pAmongUsClient)->fields._.NetworkMode == NetworkModes__Enum::LocalGame) && ((*Game::pAmongUsClient)->fields._.GameState == InnerNetClient_GameStates__Enum::Joined))
-                if ((LocalInLobby || !State.SafeMode) && IsInLobby() && ImGui::InputInt("Max Players", &newMaxPlayers)) {
+                if ((LocalInLobby || !State.SafeMode) && IsInLobby() && ImGui::InputInt(i18n::Label("Max Players"), &newMaxPlayers)) {
                     newMaxPlayers = std::clamp(newMaxPlayers, minPlayers, maxAllowedPlayers);
                     GameOptions().SetInt(app::Int32OptionNames__Enum::MaxPlayers, newMaxPlayers);
                     SyncAllSettings();
@@ -484,12 +485,12 @@ namespace HostTab {
                 if (State.ModifyStartCountdown) {
                     ImGui::SameLine();
                     ImGui::SetNextItemWidth(75.f * State.dpiScale);
-                    if (ImGui::InputInt("sec ", &State.StartCountdown)) {
+                    if (ImGui::InputInt(i18n::Label("sec "), &State.StartCountdown)) {
                         State.StartCountdown = std::clamp(State.StartCountdown, 0, 127);
                     }
 
                     if (State.SafeMode && !LocalInLobby && State.StartCountdown > 5) {
-                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "Countdowns above 5s aren't shown to others!\n(Only you can see them on the button)");
+                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), i18n::Tr("Countdowns above 5s aren't shown to others!\n(Only you can see them on the button)"));
                     }
                 }
 
@@ -524,7 +525,7 @@ namespace HostTab {
 
                     if (State.UseGameModeDuration) {
                         ImGui::SetNextItemWidth(100 * State.dpiScale);
-                        if (ImGui::InputInt("Game Duration", &State.GameModeDuration)) {
+                        if (ImGui::InputInt(i18n::Label("Game Duration"), &State.GameModeDuration)) {
                             State.GameModeDuration = std::clamp(State.GameModeDuration, 100, 1000);
                         }
                     }
@@ -540,9 +541,9 @@ namespace HostTab {
                     State.Save();
 
                 if (State.AutoStartGame) {
-                    ImGui::Text("Start After");
+                    ImGui::Text(i18n::Tr("Start After"));
                     ImGui::SameLine();
-                    ImGui::InputInt("sec", &State.AutoStartTimer);
+                    ImGui::InputInt(i18n::Label("sec"), &State.AutoStartTimer);
                 }
 
                 /*if (ToggleButton("Auto Start Game (By Player Count)", &State.AutoStartGamePlayers))
@@ -660,7 +661,7 @@ namespace HostTab {
                     if (ToggleButton("Force Name for Everyone", &State.ForceNameForEveryone)) {
                         State.Save();
                     }
-                    InputString("Username", &State.hostUserName);
+                    InputString(i18n::Label("Username"), &State.hostUserName);
                 }
 
                 /*if (IsHost() && IsInGame() && GetPlayerData(*Game::pLocalPlayer)->fields.IsDead && AnimatedButton("Revive Yourself"))
@@ -718,7 +719,7 @@ namespace HostTab {
                     }
                     if (State.farmLoop) {
                         ImGui::SameLine();
-                        ImGui::Text("(%d Kills)", (5000 - State.farmCount) * maxPackedRpcs);
+                        ImGui::Text(i18n::Tr("(%d Kills)"), (5000 - State.farmCount) * maxPackedRpcs);
                     }
                     else {
                         ImGui::SameLine();
@@ -742,11 +743,11 @@ namespace HostTab {
                 }
                 else {
                     ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
-                    if (ImGui::CollapsingHeader("Disable Sabotages", ImGuiTreeNodeFlags_DefaultOpen)) {
+                    if (ImGui::CollapsingHeader(i18n::Label("Disable Sabotages"), ImGuiTreeNodeFlags_DefaultOpen)) {
                         SabotageTab::RenderDisableSabotages();
                     }
                     ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
-                    if (ImGui::CollapsingHeader("Host Presets", ImGuiTreeNodeFlags_DefaultOpen)) {
+                    if (ImGui::CollapsingHeader(i18n::Label("Host Presets"), ImGuiTreeNodeFlags_DefaultOpen)) {
                         ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
                         if (ToggleButton("Auto Apply on Host", &State.AutoApplyHostPreset))
                             State.Save();
@@ -780,7 +781,7 @@ namespace HostTab {
                             }
                         }
                         else {
-                            ImGui::TextDisabled("No presets saved.");
+                            ImGui::TextDisabled(i18n::Tr("No presets saved."));
                         }
 
                         ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
@@ -788,7 +789,7 @@ namespace HostTab {
                         // Save new preset
                         static std::string newPresetName = "My Preset";
                         ImGui::SetNextItemWidth(160 * State.dpiScale);
-                        InputString("Preset Name", &newPresetName);
+                        InputString(i18n::Label("Preset Name"), &newPresetName);
                         ImGui::SameLine();
                         if (AnimatedButton("Save Current##preset")) {
                             Settings::HostPreset p;
@@ -869,7 +870,7 @@ namespace HostTab {
                         MakeInt("Voting Time", votingTime, Int32OptionNames__Enum::VotingTime);
                         // MakeFloat("Player Speed", playerSpeed, FloatOptionNames__Enum::PlayerSpeedMod);
                         // player speed can be between 0 (not included) and 3 (included) in classic mode due to the anticheat, so we separate this float input
-                        if (ImGui::InputFloat("Player Speed", &playerSpeed)) {
+                        if (ImGui::InputFloat(i18n::Label("Player Speed"), &playerSpeed)) {
                             if (State.SafeMode) {
                                 if (playerSpeed <= 0.f) playerSpeed = 0.000001f;
                                 if (playerSpeed > 3.f) playerSpeed = 3.f;
@@ -899,7 +900,7 @@ namespace HostTab {
                         MakeFloat("Impostor Vision", impVision, FloatOptionNames__Enum::ImpostorLightMod);
                         // MakeFloat("Kill Cooldown", killCooldown, FloatOptionNames__Enum::KillCooldown);
                         // 0 or lesser kill cooldown leads to the impostors not being able to kill
-                        if (ImGui::InputFloat("Kill Cooldown", &killCooldown)) {
+                        if (ImGui::InputFloat(i18n::Label("Kill Cooldown"), &killCooldown)) {
                             if (killCooldown <= 0.f) killCooldown = 0.000001f;
                             options.SetFloat(FloatOptionNames__Enum::KillCooldown, killCooldown);
                             SyncAllSettings();
@@ -933,21 +934,21 @@ namespace HostTab {
                         MakeInt("# Long Tasks", longTasks, Int32OptionNames__Enum::NumLongTasks);
 #pragma endregion
 #pragma region Scientist
-                        ImGui::Text("Scientist");
+                        ImGui::Text(i18n::Tr("Scientist"));
                         static float vitalsCooldown = 1.f, batteryDuration = 1.f;
 
                         MakeFloat("Vitals Display Cooldown", vitalsCooldown, FloatOptionNames__Enum::ScientistCooldown);
                         MakeFloat("Battery Duration", batteryDuration, FloatOptionNames__Enum::ScientistBatteryCharge);
 #pragma endregion
 #pragma region Engineer
-                        ImGui::Text("Engineer");
+                        ImGui::Text(i18n::Tr("Engineer"));
                         static float ventCooldown = 1.f, ventDuration = 1.f;
 
                         MakeFloat("Vent Use Cooldown", ventCooldown, FloatOptionNames__Enum::EngineerCooldown);
                         MakeFloat("Max Time in Vents", ventDuration, FloatOptionNames__Enum::EngineerInVentMaxTime);
 #pragma endregion
 #pragma region Guardian Angel
-                        ImGui::Text("Guardian Angel");
+                        ImGui::Text(i18n::Tr("Guardian Angel"));
                         static float protectCooldown = 1.f, protectDuration = 1.f;
                         static bool protectVisible = false;
 
@@ -956,7 +957,7 @@ namespace HostTab {
                         MakeBool("Protect Visible to Impostors", protectVisible, BoolOptionNames__Enum::ImpostorsCanSeeProtect);
 #pragma endregion
 #pragma region Shapeshifter
-                        ImGui::Text("Shapeshifter");
+                        ImGui::Text(i18n::Tr("Shapeshifter"));
                         static float shapeshiftDuration = 1.f, shapeshiftCooldown = 1.f;
                         static bool shapeshiftEvidence = false;
 
@@ -965,7 +966,7 @@ namespace HostTab {
                         MakeBool("Leave Shapeshifting Evidence", shapeshiftEvidence, BoolOptionNames__Enum::ShapeshifterLeaveSkin);
 #pragma endregion
 #pragma region Noisemaker
-                        ImGui::Text("Noisemaker");
+                        ImGui::Text(i18n::Tr("Noisemaker"));
                         static float alertDuration = 1.f;
                         static bool alertImps = false;
 
@@ -973,7 +974,7 @@ namespace HostTab {
                         MakeBool("Noisemakers Alert Impostors", alertImps, BoolOptionNames__Enum::NoisemakerImpostorAlert);
 #pragma endregion
 #pragma region Tracker
-                        ImGui::Text("Tracker");
+                        ImGui::Text(i18n::Tr("Tracker"));
                         static float trackerDuration = 1.f, trackerCooldown = 1.f, trackerDelay = 1.f;
 
                         MakeFloat("Tracker Duration", trackerDuration, FloatOptionNames__Enum::TrackerDuration);
@@ -981,32 +982,32 @@ namespace HostTab {
                         MakeFloat("Tracker Delay", trackerDelay, FloatOptionNames__Enum::TrackerDelay);
 #pragma endregion
 #pragma region Phantom
-                        ImGui::Text("Phantom");
+                        ImGui::Text(i18n::Tr("Phantom"));
                         static float phantomDuration = 1.f, phantomCooldown = 1.f;
 
                         MakeFloat("Phantom Duration", phantomDuration, FloatOptionNames__Enum::PhantomDuration);
                         MakeFloat("Phantom Cooldown", phantomCooldown, FloatOptionNames__Enum::PhantomCooldown);
 #pragma endregion
 #pragma region Detective
-                        ImGui::Text("Detective");
+                        ImGui::Text(i18n::Tr("Detective"));
                         static float detectiveSuspectLimit = 1.f;
 
                         MakeFloat("Detective Suspect Limit", detectiveSuspectLimit, FloatOptionNames__Enum::DetectiveSuspectLimit);
 #pragma endregion
 #pragma region Viper
-                        ImGui::Text("Viper");
+                        ImGui::Text(i18n::Tr("Viper"));
                         static float viperDissolveTime = 1.f;
 
                         MakeFloat("Viper Dissolve Time", viperDissolveTime, FloatOptionNames__Enum::ViperDissolveTime);
 #pragma endregion
 #pragma region Judge
-                        ImGui::Text("Judge");
+                        ImGui::Text(i18n::Tr("Judge"));
                         static float judgeTaskRequirement = 50.f;
 
                         MakeFloat("Tasks Required %", judgeTaskRequirement, FloatOptionNames__Enum::JudgeTaskRequirementPercentage);
 #pragma endregion
 #pragma region SpiritGuide
-                        ImGui::Text("Influencer");
+                        ImGui::Text(i18n::Tr("Influencer"));
                         static float influencerMessageCooldown = 50.f;
 
                         MakeFloat("Message Cooldown", influencerMessageCooldown, FloatOptionNames__Enum::SpiritGuideCooldownSeconds);
@@ -1024,7 +1025,7 @@ namespace HostTab {
 
                         MakeFloat("Hider Vision", crewVision, FloatOptionNames__Enum::CrewLightMod);
                         MakeFloat("Seeker Vision", impVision, FloatOptionNames__Enum::ImpostorLightMod);
-                        if (ImGui::InputFloat("Kill Cooldown", &killCooldown)) {
+                        if (ImGui::InputFloat(i18n::Label("Kill Cooldown"), &killCooldown)) {
                             if (killCooldown <= 0.f) killCooldown = 0.000001f;
                             options.SetFloat(FloatOptionNames__Enum::KillCooldown, killCooldown);
                             SyncAllSettings();
@@ -1125,13 +1126,13 @@ namespace HostTab {
                     il2cpp::Array lobbyArr = app::Object_1_FindObjectsOfType(lbType, NULL);
                     il2cpp::Array shipArr = app::Object_1_FindObjectsOfType(ssType, NULL);
 
-                    ImGui::Text("Lobby Count: %d", lobbyArr.size());
+                    ImGui::Text(i18n::Tr("Lobby Count: %d"), lobbyArr.size());
                     ImGui::SameLine(100.f * State.dpiScale);
                     if (AnimatedButton("Despawn All Lobbies")) {
                         queue->push(new DespawnLobby(true));
                     }
 
-                    ImGui::Text("Map Count: %d", shipArr.size());
+                    ImGui::Text(i18n::Tr("Map Count: %d"), shipArr.size());
                     ImGui::SameLine(100.f * State.dpiScale);
                     if (AnimatedButton("Despawn All Maps")) {
                         for (size_t i = 0; i < MAP_NAMES.size(); ++i) {
@@ -1186,7 +1187,7 @@ namespace HostTab {
                 }
                 else {
                     ImGui::Dummy(ImVec2(0, 2) * State.dpiScale);
-                    if (ImGui::CollapsingHeader("Roles", ImGuiTreeNodeFlags_DefaultOpen)) {
+                    if (ImGui::CollapsingHeader(i18n::Label("Roles"), ImGuiTreeNodeFlags_DefaultOpen)) {
                         ImGui::Dummy(ImVec2(0, 2) * State.dpiScale);
                         static const std::vector<std::pair<const char*, const char*>> ROLE_COMMANDS = {
             { "/color", "color" }, { "/preset", "preset" },
@@ -1202,7 +1203,7 @@ namespace HostTab {
                         static bool isRoleDeleted = false;
 
                         if (isRoleDeleted) isRoleDeleted = false;
-                        ImGui::Text("Create Role:");
+                        ImGui::Text(i18n::Tr("Create Role:"));
                         ImGui::SameLine();
                         ImGui::SetNextItemWidth(140.0f * State.dpiScale);
                         InputString("##NewRoleName", &newRoleName, ImGuiInputTextFlags_EnterReturnsTrue);
@@ -1229,7 +1230,7 @@ namespace HostTab {
                             selectedRole = std::clamp(selectedRole, 0, (int)State.Mod_RoleNames.size() - 1);
                             std::vector<const char*> roleVector(State.Mod_RoleNames.size(), nullptr);
                             for (size_t i = 0; i < State.Mod_RoleNames.size(); i++) roleVector[i] = State.Mod_RoleNames[i].c_str();
-                            ImGui::Text("Select Role:");
+                            ImGui::Text(i18n::Tr("Select Role:"));
                             ImGui::SameLine();
                             CustomListBoxInt(" ", &selectedRole, roleVector, 150.0f * State.dpiScale, ImVec4(0, 0, 0, 0), ImGuiComboFlags_None);
                             if (selectedRole != 0) {
@@ -1245,7 +1246,7 @@ namespace HostTab {
                             }
                         }
                         else {
-                            ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No roles created yet.");
+                            ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), i18n::Tr("No roles created yet."));
                         }
 
                         if (!State.Mod_RoleNames.empty()) {
@@ -1274,7 +1275,7 @@ namespace HostTab {
 
                             if (!isRoleDeleted) {
                                 ImGui::Dummy(ImVec2(0, 6) * State.dpiScale);
-                                ImGui::Text("Permissions for %s:", State.Mod_RoleNames[selectedRole].c_str());
+                                ImGui::Text(i18n::Tr("Permissions for %s:"), State.Mod_RoleNames[selectedRole].c_str());
                                 ImVec4 themeCol = State.RgbMenuTheme ? State.RgbColor : (State.GradientMenuTheme ? State.MenuGradientColor : State.MenuThemeColor);
                                 ImVec4 themeColDark = ImVec4(themeCol.x * 0.7f, themeCol.y * 0.7f, themeCol.z * 0.7f, themeCol.w);
                                 ImVec4 themeColDarker = ImVec4(themeCol.x * 0.5f, themeCol.y * 0.5f, themeCol.z * 0.5f, themeCol.w);
@@ -1294,10 +1295,10 @@ namespace HostTab {
                                 ImGui::Columns(1);
                                 ImGui::Dummy(ImVec2(0, 6) * State.dpiScale);
                                 if (selectedRole == 0) {
-                                    ImGui::Text("These permissions apply to everyone, regardless of their role!");
+                                    ImGui::Text(i18n::Tr("These permissions apply to everyone, regardless of their role!"));
                                 }
                                 else {
-                                    ImGui::Text("Members:");
+                                    ImGui::Text(i18n::Tr("Members:"));
                                     ImGui::SetNextItemWidth(150.0f * State.dpiScale);
                                     InputString("##NewMemberCode", &newMemberCode, ImGuiInputTextFlags_EnterReturnsTrue);
                                     ImGui::SameLine();

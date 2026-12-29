@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "debug_tab.h"
 #include "imgui/imgui.h"
 #include "state.hpp"
@@ -60,9 +61,9 @@ namespace DebugTab {
 
 		ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-		if (ImGui::CollapsingHeader("Experiments##debug")) {
-			ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "These features are in development and can break at any time.");
-			ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "Use these at your own risk.");
+		if (ImGui::CollapsingHeader(i18n::Label("Experiments##debug"))) {
+			ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), i18n::Tr("These features are in development and can break at any time."));
+			ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), i18n::Tr("Use these at your own risk."));
 			if (ToggleButton("Point System (Only for Hosting)", &State.TournamentMode)) State.Save();
 			ToggleButton("April Fools' Mode", &State.AprilFoolsMode);
 			ToggleButton("Winter Mode", &State.WinterMode);
@@ -80,17 +81,17 @@ namespace DebugTab {
 			}
 
 			if (safeModeWarnState) {
-				BoldText("Warning", ImVec4(1.f, 0.f, 0.f, 1.f));
-				ImGui::Text("By turning off Safe Mode, you can unlock functions");
-				ImGui::Text("that are usually detected by the anticheat.");
+				BoldText(i18n::Tr("Warning"), ImVec4(1.f, 0.f, 0.f, 1.f));
+				ImGui::Text(i18n::Tr("By turning off Safe Mode, you can unlock functions"));
+				ImGui::Text(i18n::Tr("that are usually detected by the anticheat."));
 				ImGui::Text(" ");
-				ImGui::Text("However, you NEED to ensure that the lobby host has a reduced");
-				ImGui::Text("anticheat (host authority), so the other functions work.");
+				ImGui::Text(i18n::Tr("However, you NEED to ensure that the lobby host has a reduced"));
+				ImGui::Text(i18n::Tr("anticheat (host authority), so the other functions work."));
 				ImGui::Text(" ");
-				ImGui::Text("Otherwise, you will get banned from the lobby by the anticheat!");
-				ImGui::Text("NOTE: The developers will NOT be held responsible for this.");
+				ImGui::Text(i18n::Tr("Otherwise, you will get banned from the lobby by the anticheat!"));
+				ImGui::Text(i18n::Tr("NOTE: The developers will NOT be held responsible for this."));
 				ImGui::Text(" ");
-				ImGui::Text("Are you sure that you want to turn it off?");
+				ImGui::Text(i18n::Tr("Are you sure that you want to turn it off?"));
 
 				if (ColoredButton(ImVec4(0.f, 1.f, 0.f, 1.f), "Yes")) {
 					safeModeWarnState = false;
@@ -122,23 +123,23 @@ namespace DebugTab {
 
 		ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-		if (ImGui::CollapsingHeader("Replay##debug"))
+		if (ImGui::CollapsingHeader(i18n::Label("Replay##debug")))
 		{
 			synchronized(Replay::replayEventMutex) {
 				size_t numWalkPoints = 0;
 				for (const auto& pair : State.replayWalkPolylineByPlayer) {
 					numWalkPoints += pair.second.pendingPoints.size() + pair.second.simplifiedPoints.size();
 				}
-				ImGui::Text("Num Walk Points: %d", numWalkPoints);
-				ImGui::Text("Num Live Replay Events: %d", State.liveReplayEvents.size());
-				ImGui::Text("Num Live Console Events: %d", State.liveConsoleEvents.size());
+				ImGui::Text(i18n::Tr("Num Walk Points: %d"), numWalkPoints);
+				ImGui::Text(i18n::Tr("Num Live Replay Events: %d"), State.liveReplayEvents.size());
+				ImGui::Text(i18n::Tr("Num Live Console Events: %d"), State.liveConsoleEvents.size());
 			}
 
-			ImGui::Text("ReplayMatchStart: %s", std::format("{:%OH:%OM:%OS}", State.MatchStart).c_str());
-			ImGui::Text("ReplayMatchCurrent: %s", std::format("{:%OH:%OM:%OS}", State.MatchCurrent).c_str());
-			ImGui::Text("ReplayMatchLive: %s", std::format("{:%OH:%OM:%OS}", std::chrono::system_clock::now()).c_str());
-			ImGui::Text("ReplayIsLive: %s", (State.Replay_IsLive) ? "True" : "False");
-			ImGui::Text("ReplayIsPlaying: %s", (State.Replay_IsPlaying) ? "True" : "False");
+			ImGui::Text(i18n::Tr("ReplayMatchStart: %s"), std::format("{:%OH:%OM:%OS}", State.MatchStart).c_str());
+			ImGui::Text(i18n::Tr("ReplayMatchCurrent: %s"), std::format("{:%OH:%OM:%OS}", State.MatchCurrent).c_str());
+			ImGui::Text(i18n::Tr("ReplayMatchLive: %s"), std::format("{:%OH:%OM:%OS}", std::chrono::system_clock::now()).c_str());
+			ImGui::Text(i18n::Tr("ReplayIsLive: %s"), (State.Replay_IsLive) ? i18n::Tr("True") : i18n::Tr("False"));
+			ImGui::Text(i18n::Tr("ReplayIsPlaying: %s"), (State.Replay_IsPlaying) ? i18n::Tr("True") : i18n::Tr("False"));
 
 			if (AnimatedButton("Re-simplify polylines (check console)"))
 			{
@@ -155,7 +156,7 @@ namespace DebugTab {
 			}
 		}
 
-		if (ImGui::CollapsingHeader("Colors##debug"))
+		if (ImGui::CollapsingHeader(i18n::Label("Colors##debug")))
 		{
 			il2cpp::Array colArr = app::Palette__TypeInfo->static_fields->PlayerColors;
 			auto colArr_raw = colArr.begin();
@@ -169,7 +170,7 @@ namespace DebugTab {
 			}
 		}
 
-		if (ImGui::CollapsingHeader("Profiler##debug"))
+		if (ImGui::CollapsingHeader(i18n::Label("Profiler##debug")))
 		{
 			if (AnimatedButton("Clear Stats"))
 			{

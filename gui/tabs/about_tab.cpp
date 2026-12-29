@@ -1,4 +1,5 @@
 #include "pch-il2cpp.h"
+#include "i18n/Localization.h"
 #include "settings_tab.h"
 #include "utility.h"
 #include "gui-helpers.hpp"
@@ -46,7 +47,7 @@ namespace AboutTab {
 
         ImGui::BeginChild("###About", ImVec2(500 * State.dpiScale, 0), true, ImGuiWindowFlags_NoBackground);
         if (openWelcome) {
-            ImGui::Text(std::format("Welcome {}to ", State.HasOpenedMenuBefore ? "back " : "").c_str());
+            ImGui::TextUnformatted(State.HasOpenedMenuBefore ? i18n::Tr("Welcome back to ") : i18n::Tr("Welcome to "));
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::TextColored(SickoCol, "SickoMenu");
             ImGui::SameLine(0.0f, 0.0f);
@@ -55,7 +56,7 @@ namespace AboutTab {
             else
                 ImGui::TextColored(GoldCol, std::format(" {}", State.SickoVersion).c_str());
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" by ");
+            ImGui::Text(i18n::Tr(" by "));
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::TextColored(GoatCol, "g0aty");
             ImGui::SameLine(0.0f, 0.0f);
@@ -63,9 +64,9 @@ namespace AboutTab {
 
             ImGui::TextColored(SickoCol, "SickoMenu");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" is a powerful utility for Among Us.");
-            ImGui::Text("It aims to improve the game experience for all players!");
-            ImGui::Text("Use the \"Check for Updates\" button to download the latest release!");
+            ImGui::Text(i18n::Tr(" is a powerful utility for Among Us."));
+            ImGui::Text(i18n::Tr("It aims to improve the game experience for all players!"));
+            ImGui::Text(i18n::Tr("Use the \"Check for Updates\" button to download the latest release!"));
             if (ColoredButton(DevCol, "GitHub")) {
                 OpenLink("https://github.com/g0aty/SickoMenu");
             }
@@ -77,23 +78,23 @@ namespace AboutTab {
             if (ColoredButton(State.RgbColor, "Donate")) {
                 OpenLink("https://ko-fi.com/g0aty");
             }
-            ImGui::Text("Join the Discord server for support, bug reports, and sneak peeks!");
+            ImGui::Text(i18n::Tr("Join the Discord server for support, bug reports, and sneak peeks!"));
             if (ColoredButton(ContributorCol, "Join our Discord!")) {
                 OpenLink("https://dsc.gg/sickos"); //SickoMenu discord invite
             }
 
             ImGui::TextColored(SickoCol, "SickoMenu");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" is free and open-source software.");
+            ImGui::Text(i18n::Tr(" is free and open-source software."));
 
             if (State.SickoVersion.find("pr") != std::string::npos || State.SickoVersion.find("rc") != std::string::npos) {
-                if (State.SickoVersion.find("pr") != std::string::npos) ImGui::TextColored(State.RgbColor, "You have access to pre-releases, enjoy!");
-                else ImGui::TextColored(State.RgbColor, "You have access to the release candidate, enjoy!");
-                BoldText("If you don't have access to the pre-release builds channel on our Discord and haven't self-compiled, please report it to our support staff by making a ticket on our Discord server!", ImVec4(0.f, 1.f, 0.f, 1.f));
+                if (State.SickoVersion.find("pr") != std::string::npos) ImGui::TextColored(State.RgbColor, i18n::Tr("You have access to pre-releases, enjoy!"));
+                else ImGui::TextColored(State.RgbColor, i18n::Tr("You have access to the release candidate, enjoy!"));
+                BoldText(i18n::Tr("If you don't have access to the pre-release builds channel on our Discord and haven't self-compiled, please report it to our support staff by making a ticket on our Discord server!"), ImVec4(0.f, 1.f, 0.f, 1.f));
             }
             else {
-                ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "If you've paid for this menu, demand a refund immediately.");
-                BoldText("Make sure you have downloaded the latest version of SickoMenu from GitHub or our official Discord!", ImVec4(0.f, 1.f, 0.f, 1.f));
+                ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), i18n::Tr("If you've paid for this menu, demand a refund immediately."));
+                BoldText(i18n::Tr("Make sure you have downloaded the latest version of SickoMenu from GitHub or our official Discord!"), ImVec4(0.f, 1.f, 0.f, 1.f));
             }
             //hopefully stop people from reselling a foss menu for actual money
 
@@ -107,15 +108,15 @@ namespace AboutTab {
                     if (State.RizzUpEveryone) State.RizzUpEveryone = false;
                     State.Save();
                 }*/
-                ImGui::TextColored(DiddyCol, "Happy April Fools'!");
-                ImGui::TextColored(DiddyCol, "This is NOT a real update as the official release is not yet ready.");
-                ImGui::TextColored(DiddyCol, "Please wait for the official release to support the latest versions of Among Us!");
+                ImGui::TextColored(DiddyCol, i18n::Tr("Happy April Fools'!"));
+                ImGui::TextColored(DiddyCol, i18n::Tr("This is NOT a real update as the official release is not yet ready."));
+                ImGui::TextColored(DiddyCol, i18n::Tr("Please wait for the official release to support the latest versions of Among Us!"));
             }
 
             if (State.WinterMode) {
                 ImGui::Dummy(ImVec2(7, 7) * State.dpiScale);
-                ImGui::TextColored(ImVec4(1.f, 0.5f, 0.5f, 1.f), "Happy Holidays!");
-                ImGui::TextWrapped("For December, SickoMenu now has optional snow animations throughout the month!");
+                ImGui::TextColored(ImVec4(1.f, 0.5f, 0.5f, 1.f), i18n::Tr("Happy Holidays!"));
+                ImGui::TextWrapped(i18n::Tr("For December, SickoMenu now has optional snow animations throughout the month!"));
                 if (ToggleButton("Snow Animations in Menu", &State.MenuSnowAnimations)) State.Save();
             }
         }
@@ -123,23 +124,23 @@ namespace AboutTab {
         if (openCredits) {
             ImGui::TextColored(SickoCol, "SickoMenu");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" is a fork of");
+            ImGui::Text(i18n::Tr(" is a fork of"));
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::TextColored(AumCol, " AmongUsMenu");
+            ImGui::TextColored(AumCol, i18n::Tr(" AmongUsMenu"));
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::TextColored(RedCol, " (archived)");
+            ImGui::TextColored(RedCol, i18n::Tr(" (archived)"));
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(", go check it out!");
+            ImGui::Text(i18n::Tr(", go check it out!"));
 
             if (ColoredButton(AumCol, "AmongUsMenu")) {
                 OpenLink("https://github.com/BitCrackers/AmongUsMenu");
             }
-            BoldText("Lead Developer", GoldCol);
+            BoldText(i18n::Tr("Lead Developer"), GoldCol);
             if (ColoredButton(GoatCol, "g0aty")) {
                 OpenLink("https://github.com/g0aty");
             }
 
-            BoldText("Developers", DevCol);
+            BoldText(i18n::Tr("Developers"), DevCol);
             if (ColoredButton(DevCol, "GDjkhp")) {
                 OpenLink("https://github.com/GDjkhp");
             }
@@ -176,7 +177,7 @@ namespace AboutTab {
                 OpenLink("https://github.com/M4-sicko");
             }
 
-            BoldText("Contributors", ContributorCol);
+            BoldText(i18n::Tr("Contributors"), ContributorCol);
             if (ColoredButton(ContributorCol, "acer51-doctom")) {
                 OpenLink("https://github.com/acer51-doctom");
             }
@@ -185,49 +186,49 @@ namespace AboutTab {
                 OpenLink("https://github.com/ZamTDS");
             }
 
-            BoldText("Some people who contributed to AUM", AumCol);
+            BoldText(i18n::Tr("Some people who contributed to AUM"), AumCol);
             if (ColoredButton(AumCol, "KulaGGin")) {
                 OpenLink("https://github.com/KulaGGin");
             }
             ImGui::SameLine();
-            ImGui::Text("(Helped with some ImGui code for replay system)");
+            ImGui::Text(i18n::Tr("(Helped with some ImGui code for replay system)"));
 
             if (ColoredButton(AumCol, "tomsa000")) {
                 OpenLink("https://github.com/tomsa000");
             }
             ImGui::SameLine();
-            ImGui::Text("(Helped with fixing memory leaks and smart pointers)");
+            ImGui::Text(i18n::Tr("(Helped with fixing memory leaks and smart pointers)"));
 
             if (ColoredButton(AumCol, "cddjr")) {
                 OpenLink("https://github.com/cddjr");
             }
             ImGui::SameLine();
-            ImGui::Text("(Helped in updating to the Fungle release)");
+            ImGui::Text(i18n::Tr("(Helped in updating to the Fungle release)"));
 
-            ImGui::Text("Thanks to");
+            ImGui::Text(i18n::Tr("Thanks to"));
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::TextColored(AumCol, " v0idp");
+            ImGui::TextColored(AumCol, i18n::Tr(" v0idp"));
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" for originally creating");
+            ImGui::Text(i18n::Tr(" for originally creating"));
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::TextColored(AumCol, " AmongUsMenu");
+            ImGui::TextColored(AumCol, i18n::Tr(" AmongUsMenu"));
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::Text("!");
             if (ColoredButton(AumCol, "v0idp")) {
                 OpenLink("https://github.com/v0idp");
             }
 
-            ImGui::Text("Everyone else who contributed to");
+            ImGui::Text(i18n::Tr("Everyone else who contributed to"));
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::TextColored(AumCol, " AUM");
+            ImGui::TextColored(AumCol, i18n::Tr(" AUM"));
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" and I couldn't list here.");
+            ImGui::Text(i18n::Tr(" and I couldn't list here."));
 
-            ImGui::Text("Thank you for making ");
+            ImGui::Text(i18n::Tr("Thank you for making "));
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::TextColored(SickoCol, "SickoMenu");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" possible!");
+            ImGui::Text(i18n::Tr(" possible!"));
         }
         ImGui::EndChild();
         ImGui::EndChild();
